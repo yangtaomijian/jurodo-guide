@@ -254,7 +254,7 @@ twitter-card:
 
 狸丸仍在时，厕所会自动播放这段对白。读完登记 **#2955**，是「狸丸的秘密」所需的最后一次拜访。前一次在 [D29 大门前](d29-lunch.md#gate)。狸丸已消失时只会出现空厕所，随后回地图。
 
-首次开放番外还需此前 [14 次指定的大门拜访](../collectibles/achievements.md#tanukimaru-visits)。收齐后，在[官方表现规制解除补丁](d14.md#d14-language)生效的游戏里打开时间线。读完番外可以收[「狸丸教给文治的世界真相」](../collectibles/achievements.md#a3509){.achievement-ref}。
+在时间线开放番外还需此前 [14 次指定的大门拜访](../collectibles/achievements.md#tanukimaru-visits)。收齐后，在[官方表现规制解除补丁](d14.md#d14-language)生效的游戏里打开时间线。读完番外可以收[「狸丸教给文治的世界真相」](../collectibles/achievements.md#a3509){.achievement-ref}。
 :::
 
 ## 其他空地点 {#empty-locations}

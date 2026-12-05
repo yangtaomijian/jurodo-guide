@@ -313,7 +313,7 @@ hide-description: true
 
 装好官方表现规制解除补丁后，重新打开游戏，用原存档进时间线即可查看。[补丁安装](../guide/d14.md#d14-language)
 
-在补丁生效时保存过的旧档，换回原版文件后重开仍可见完成度和此前已开放的番外。
+换回原版文件后，旧档已经保存的完成度仍可显示。番外入口则要看补丁在当前存档中是否生效。
 
 选项按首次选过的答案计数。同一道题的不同答案可以各记 1 项，共用同一笔记录的答案合计只记 1 项。部分成就和午休地点也会计入。例如 D2 的现场上层和厕所，首次探索各记 1 项。[D2 午休地点](../guide/d2-lunch.md#other-locations)
 
@@ -325,7 +325,7 @@ hide-description: true
 
 ## 日期列表末尾 {#side-content data-lookup="时间线末尾 番外 日期之后 狸丸的秘密 毁灭的选择"}
 
-两个番外都在日期列表后方。首次解锁需要官方「表现规制解除」补丁生效。详见[「狸丸的秘密」](../guide/side-stories.md#tanukimaru-secret)和[「毁灭的选择」](../guide/side-stories.md#destruction-choice)。
+两个番外都在日期列表后方。即使之前已解锁，只要官方「表现规制解除」补丁在当前存档中未生效，入口就不会显示。[找不到番外入口？](../guide/side-stories.md#side-entry)详见[「狸丸的秘密」](../guide/side-stories.md#tanukimaru-secret)和[「毁灭的选择」](../guide/side-stories.md#destruction-choice)。
 
 ### 开发者的留言 {#developer-message data-lookup="开发者留言 开发者寄语 开发者的留言 开发者的话 制作者留言"}
 

@@ -1,6 +1,6 @@
 ---
 title: "成就"
-subtitle: "1.3.0 · 共 134 项"
+subtitle: "1.3.1 · 共 134 项"
 description: "按周和日期查找《兽劳动》的成就，查看获得条件、前置选择和时间线回跳入口。"
 hide-description: true
 ---
@@ -375,7 +375,7 @@ hide-description: true
 
 [D9 · 从午休开始 · 现场下层](../guide/d9-lunch.md#family-achievement)
 
-去「现场下层」听斗次郎聊父母和弟弟，读完自动登记。D18 有另一项同名成就。
+去「现场下层」听斗次郎聊父母和弟弟，读完自动登记。公园谈心对应的是 [D18「深入了解了斗次郎的家庭情况。」](#a1791)
 
 **回跳改选**　正常回跳改选时保留。
 
@@ -693,14 +693,14 @@ hide-description: true
 
 </details>
 
-<details id="a1791" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1791 了解了斗次郎的家庭状况">
-<summary><span class="lookup-name">得知了斗次郎的家庭情况</span> <small>#1791</small></summary>
+<details id="a1791" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1791 深入了解了斗次郎的家庭情况 得知了斗次郎的家庭情况 了解了斗次郎的家庭状况">
+<summary><span class="lookup-name">深入了解了斗次郎的家庭情况。</span> <small>#1791</small></summary>
 
 ::: {.achievement-body}
 
 [D18 · 从选择开始 · 斗次郎](../guide/d18.md#tojiro-family)
 
-选「斗次郎」，读到公园里的拥抱和谈心。听完斗次郎讲起家里的事后自动登记。D9 有另一项同名成就。
+选「斗次郎」，读到公园里的拥抱和谈心。听完斗次郎讲起家里的事后自动登记。午休时在现场下层取得的是 [D9「得知了斗次郎的家庭情况」](#a892)。
 
 **回跳改选**　正常回跳改选时保留。
 
@@ -2075,7 +2075,7 @@ hide-description: true
 
 [时间线末尾 · 毁灭的选择 · 从头开始](../guide/side-stories.md#destruction-choice)
 
-读完「狸丸的秘密」让狸丸离开，并取得「[统御因果之人](#a4013){.achievement-ref}」。在官方补丁生效时打开时间线、进入「毁灭的选择」。四道「继续前进」各自首次花 12、24、48、96 GP，全未解锁时共 180 GP。选「继续游戏」，按[番外页的七道题](../guide/side-stories.md#continue-game)推进，再在「Continue」画面确认以领取成就。
+读完「狸丸的秘密」让狸丸离开，并取得「[统御因果之人](#a4013){.achievement-ref}」。确认官方「表现规制解除」补丁仍然生效，再打开时间线进入「毁灭的选择」。四道「继续前进」各自首次花 12、24、48、96 GP，全未解锁时共 180 GP。选「继续游戏」，按[番外页的七道题](../guide/side-stories.md#continue-game)推进，再在「Continue」画面确认以领取成就。
 
 **回跳改选**　入场时可选「返回」回时间线补 GP，想在重开后沿用已解锁的题，可在时间线手动保存。「结束游戏」会保存[访问封锁](../guide/side-stories.md#restore-access)并退出，「关闭游戏」会直接退出。拿到通知后继续确认到返回标题。[图库回放](gallery.md#replay-side-destruction){.gallery-ref}可跳过四道付费题。
 

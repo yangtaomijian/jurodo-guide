@@ -95,7 +95,7 @@ twitter-card:
 <details class="kt-read-more">
 <summary>「狸丸的秘密」入口的显示条件</summary>
 
-使用官方表现规制解除补丁时，收齐[十五次午休拜访](../collectibles/achievements.md#tanukimaru-visits)后打开时间线，从日期列表末尾进入。[番外走法](side-stories.md#tanukimaru-secret)
+确认官方「表现规制解除」补丁在当前存档中生效，收齐[十五次午休拜访](../collectibles/achievements.md#tanukimaru-visits)后打开时间线，从日期列表末尾进入。[番外走法](side-stories.md#tanukimaru-secret)
 
 </details>
 :::

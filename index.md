@@ -1,15 +1,15 @@
 ---
 title: "兽劳动"
-subtitle: "非官方中文玩家攻略 · 1.3.0"
+subtitle: "非官方中文玩家攻略 · 1.3.1"
 description: "按日期查阅 35 天的剧情选项与自由午休，查找结局、成就、CG 和标题页立绘的解锁方法。"
 body-classes: guide-home
 toc: false
 toc-location: right
-pagetitle: "1.3.0 中文攻略"
+pagetitle: "1.3.1 中文攻略"
 open-graph:
-  title: "1.3.0 中文攻略 – 兽劳动"
+  title: "1.3.1 中文攻略 – 兽劳动"
 twitter-card:
-  title: "1.3.0 中文攻略 – 兽劳动"
+  title: "1.3.1 中文攻略 – 兽劳动"
 css: assets/jd-home.css
 include-after-body:
   - text: |
@@ -17,7 +17,7 @@ include-after-body:
 ---
 
 ```{=html}
-<div class="jd-home-visual"><div class="walk"><section class="scene"><div class="walk-bg" aria-hidden="true"></div><div class="mobile-bench" aria-hidden="true"></div><svg class="crew-hires" viewBox="0 0 1598 984" role="img" aria-label="文治、斗次郎与熊手在工地讨论" style="aspect-ratio:1598/984"><defs><clipPath id="tiger-1" clipPathUnits="userSpaceOnUse"><path d="M1099 299 Q1112 299 1128 306 L1132 325 Q1112 331 1100 322 Z M1175 308 Q1190 309 1211 314 L1213 337 Q1187 342 1170 329 L1170 316 Z"/></clipPath><clipPath id="canine-1" clipPathUnits="userSpaceOnUse"><path d="M416 291 Q439 290 461 300 L466 316 Q438 324 416 312 Z M488 307 L509 310 L510 333 L484 331 Z"/></clipPath></defs><image href="assets/home-visual/crew-approved-composite.webp" width="1598" height="984"/><image class="eye bunji" clip-path="url(#canine-1)" href="assets/home-visual/b2-bunji-closed.png" x="406" y="288" width="108" height="48"/><image class="eye tojiro" clip-path="url(#tiger-1)" href="assets/home-visual/b2-tojiro-closed.png" x="1090" y="296" width="126" height="46"/><image class="eye bear" href="assets/home-visual/b2-bear-closed.png" x="748" y="135" width="100" height="25"/></svg><div class="scene-inner"><div class="hero-copy"><div class="kicker">JURODO · CARAMBI GUIDE</div><h1>兽劳动</h1><p class="subtitle">非官方中文玩家攻略 · 1.3.0</p><p class="intro">按日期查阅 35 天的剧情与自由午休，<br>查找结局、成就和 CG 的解锁方法。</p><p class="hero-warning">攻略含路线结果、结局名、成就和图库标题等剧透；初次游玩可只查当前日期。</p><div class="hero-actions"><button class="direct-date" type="button">直接查日期 ↓</button><a href="#guide-index">全部攻略 ↓</a><a href="#getting-started">第一次玩，从这里开始 ↗</a></div></div><div class="board"><div class="clip" aria-hidden="true"></div><section class="paper" aria-label="日期快速入口"><div class="paper-top"><h2>暑假日程</h2><span>7.28 — 8.31</span></div><div class="weeks" role="group" aria-label="选择周次"></div><div class="days" aria-label="选择日期"></div><a class="picked" id="picked" href="./guide/d1.html"><span class="dtitle"><span id="day-title">D1 · 夏的开始</span><span>→</span></span><small id="day-date">7 月 28 日 · 打开当天攻略</small></a><div class="board-bottom"><a href="./guide/lunch-calendar.html">午休日历</a><a id="completion" href="./collectibles/timeline-completion.html#completion-d1">当天补收清单 ↗</a></div></section></div></div><div class="walk-controls"><a href="#guide-version" class="version-jump">版本与补丁说明 ↗</a><button id="crew-pause" type="button" aria-pressed="false">暂停眨眼</button><button id="motion" type="button">减少动态</button><span>向下滚动，抬起日程夹板</span></div><div class="scene-caption">35 DAYS / A SUMMER AT WORK</div></section></div>
+<div class="jd-home-visual"><div class="walk"><section class="scene"><div class="walk-bg" aria-hidden="true"></div><div class="mobile-bench" aria-hidden="true"></div><svg class="crew-hires" viewBox="0 0 1598 984" role="img" aria-label="文治、斗次郎与熊手在工地讨论" style="aspect-ratio:1598/984"><defs><clipPath id="tiger-1" clipPathUnits="userSpaceOnUse"><path d="M1099 299 Q1112 299 1128 306 L1132 325 Q1112 331 1100 322 Z M1175 308 Q1190 309 1211 314 L1213 337 Q1187 342 1170 329 L1170 316 Z"/></clipPath><clipPath id="canine-1" clipPathUnits="userSpaceOnUse"><path d="M416 291 Q439 290 461 300 L466 316 Q438 324 416 312 Z M488 307 L509 310 L510 333 L484 331 Z"/></clipPath></defs><image href="assets/home-visual/crew-approved-composite.webp" width="1598" height="984"/><image class="eye bunji" clip-path="url(#canine-1)" href="assets/home-visual/b2-bunji-closed.png" x="406" y="288" width="108" height="48"/><image class="eye tojiro" clip-path="url(#tiger-1)" href="assets/home-visual/b2-tojiro-closed.png" x="1090" y="296" width="126" height="46"/><image class="eye bear" href="assets/home-visual/b2-bear-closed.png" x="748" y="135" width="100" height="25"/></svg><div class="scene-inner"><div class="hero-copy"><div class="kicker">JURODO · CARAMBI GUIDE</div><h1>兽劳动</h1><p class="subtitle">非官方中文玩家攻略 · 1.3.1</p><p class="intro">按日期查阅 35 天的剧情与自由午休，<br>查找结局、成就和 CG 的解锁方法。</p><p class="hero-warning">攻略含路线结果、结局名、成就和图库标题等剧透；初次游玩可只查当前日期。</p><div class="hero-actions"><button class="direct-date" type="button">直接查日期 ↓</button><a href="#guide-index">全部攻略 ↓</a><a href="#getting-started">第一次玩，从这里开始 ↗</a></div></div><div class="board"><div class="clip" aria-hidden="true"></div><section class="paper" aria-label="日期快速入口"><div class="paper-top"><h2>暑假日程</h2><span>7.28 — 8.31</span></div><div class="weeks" role="group" aria-label="选择周次"></div><div class="days" aria-label="选择日期"></div><a class="picked" id="picked" href="./guide/d1.html"><span class="dtitle"><span id="day-title">D1 · 夏的开始</span><span>→</span></span><small id="day-date">7 月 28 日 · 打开当天攻略</small></a><div class="board-bottom"><a href="./guide/lunch-calendar.html">午休日历</a><a id="completion" href="./collectibles/timeline-completion.html#completion-d1">当天补收清单 ↗</a></div></section></div></div><div class="walk-controls"><a href="#guide-version" class="version-jump">版本与补丁说明 ↗</a><button id="crew-pause" type="button" aria-pressed="false">暂停眨眼</button><button id="motion" type="button">减少动态</button><span>向下滚动，抬起日程夹板</span></div><div class="scene-caption">35 DAYS / A SUMMER AT WORK</div></section></div>
 </div>
 ```
 
@@ -79,7 +79,7 @@ D14 的部分剧情、日期完成度及番外涉及补丁条件，详见[版本
 
 ## 版本与用语 {#guide-version data-lookup="精翻 官方汉化 翻译 用语 版本说明"}
 
-攻略对应公开发行的 **1.3.0**。游戏选项、时间线时段、成就和图库标题沿用官方简体中文，正文参考非官方精翻补丁。
+攻略对应公开发行的 **1.3.1**。游戏选项、时间线时段、成就和图库标题沿用官方简体中文，正文参考非官方精翻补丁。[更新记录](./updates.html)
 
 默认简中和繁中会跳过 D14 文治路线的一段出行。启用官方「表现规制解除」补丁后，可以补看这段出行、查看各日完成度，并在满足条件时开启两篇番外。[D14 的语言与补丁](./guide/d14.html#d14-language) · [日期完成度](./mechanics/timeline.html#percent)
 
