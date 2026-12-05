@@ -2152,7 +2152,7 @@ hide-description: true
 
 [小游戏 · 再打开时间线](../guide/d6.md#conquer-the-minigame)
 
-从 D6「从回家开始」读到文治打游戏，或走 [D7 客厅](../guide/d7.md#gaming)、[D18 采购后](../guide/d18.md#shop-with-bunji)、[D25 白天](../guide/d25.md#bunji-day)的文治路线。在「STORE」花小游戏的 100,000 分买下「困难模式」，到「CUSTOMIZE」装备，再打败困难模式第 100 波的便便。退出小游戏后打开时间线领取。
+从 D6「从回家开始」读到文治打游戏，或走 [D7 客厅](../guide/d7.md#gaming)、[D18 采购后](../guide/d18.md#shop-with-bunji)、[D25 白天](../guide/d25.md#bunji-day)的文治路线。在「STORE」花小游戏的 100,000 分买下「困难模式」，到「CUSTOMIZE」装备，再在困难模式第 200 波击败妖精便便。退出小游戏后打开时间线领取。
 
 **回跳改选**　普通回跳改选会保留。
 

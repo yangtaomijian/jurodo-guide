@@ -65,6 +65,8 @@ website:
         href: guide/index.md
       - text: 结局
         href: guide/endings.md
+      - text: 小游戏
+        href: guide/minigame.md
       - text: 收集
         menu:
           - text: 成就

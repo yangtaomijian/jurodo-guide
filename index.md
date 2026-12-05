@@ -47,6 +47,7 @@ include-after-body:
 
 - [[时间线机制]{.home-link-title}[查回跳位置，以及回跳后保留的记录。]{.home-link-note}](./mechanics/timeline.html)
 - [[GP]{.home-link-title}[查奖励、功能购买和全收集预算。]{.home-link-note}](./mechanics/gp.html)
+- [[《便便跳跃・改便》攻略]{.home-link-title}[玩家硫化氢投稿，感谢分享配件搭配和头目打法！]{.home-link-note}](./guide/minigame.html)
 :::
 ::::::
 
