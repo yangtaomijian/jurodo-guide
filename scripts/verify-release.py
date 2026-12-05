@@ -55,13 +55,14 @@ if (OUT/'CNAME').read_text().strip()!='jurodo.carambi.com':errors.append('CNAME'
 if any(p.name.endswith('fixtures.html') for p in OUT.rglob('*')):errors.append('fixtures in publication')
 runtime=(ROOT/'assets/jd-discussion-runtime.html').read_text()
 registry=json.loads(re.search(r"const pageKeys = Object.freeze\((\{.*?\})\);",runtime,re.S)[1])
-for path,key in {'/background/construction.html':'background.construction','/collectibles/timeline-completion.html':'collectibles.timeline-completion'}.items():
+for path,key in {'/guide/minigame.html':'guide.minigame','/background/construction.html':'background.construction','/collectibles/timeline-completion.html':'collectibles.timeline-completion'}.items():
     if registry.get(path)!=key:errors.append(f'missing independent discussion {path}')
 for path,key in registry.items():
     day=re.fullmatch(r'/guide/d(\d+)(-lunch)?\.html',path)
     if day and key!=f'guide.week-{(int(day[1])-1)//7+1}':errors.append(f'weekly discussion changed {path}')
 for path in ['/index.html','/','/guide/index.html','/guide/lunch-calendar.html','/discussions.html']:
     if path in registry:errors.append(f'unexpected discussion {path}')
-if len(set(registry.values()))!=13:errors.append('expected five weekly + eight topical discussion groups')
+if len(set(registry.values()))!=14:errors.append('expected five weekly + nine topical discussion groups')
+if [path for path,key in registry.items() if key == 'guide.minigame'] != ['/guide/minigame.html']:errors.append('minigame discussion must be exclusive to its article')
 if errors:raise SystemExit('\n'.join(errors[:30]))
 print(f'Publication checks passed: {len(pages)} pages, all local links and search targets, canonical URLs, CNAME, source boundary.')

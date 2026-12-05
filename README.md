@@ -33,4 +33,4 @@
 
 部分攻略页底部提供**公开讨论区**。每日剧情与午休按周共享讨论，可能涉及同周后续剧情；[全站讨论](https://jurodo.carambi.com/discussions.html)汇总各页留言。
 
-发现攻略错误、表述不清、链接或页面问题，可以在有讨论区的页面留言。小游戏攻略没有单独的讨论区，可用页脚的「私下反馈」联系本站，也可以使用 [GitHub Issues](https://github.com/yangtaomijian/jurodo-guide/issues)。
+发现攻略错误、表述不清、链接或页面问题，可以在有讨论区的页面留言。[小游戏攻略](https://jurodo.carambi.com/guide/minigame.html#jd-public-discussion)有单独的讨论区，不与 D6 剧情共用。也可用页脚的「私下反馈」联系本站，或使用 [GitHub Issues](https://github.com/yangtaomijian/jurodo-guide/issues)。
