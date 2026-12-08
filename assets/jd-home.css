@@ -98,3 +98,14 @@ body.guide-home #guide-index{padding-top:28px}
 @media (min-width: 761px) and (max-width: 991px) {
   .jd-home-visual .walk-controls { top: 64px; }
 }
+
+.jd-home-visual .hero-guide-hint { display: none; }
+@media (max-width: 760px) {
+  .jd-home-visual .hero-guide-hint {
+    display: block;
+    margin: 0;
+    color: #f0e9dc;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
