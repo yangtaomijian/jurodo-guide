@@ -24,6 +24,7 @@ project:
     - assets/timeline-finder.css
     - assets/jd-home.js
     - assets/home-visual/
+    - assets/vendor/opencc-js/
     - assets/guide-lookup.js
     - assets/jd-mobile-shell.js
     - assets/fonts/

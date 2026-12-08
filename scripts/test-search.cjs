@@ -5,10 +5,10 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'assets/guide-lookup.js'), 'utf8');
-const context = {};
+const context = { OpenCC: require("../assets/vendor/opencc-js/t2cn.js") };
 vm.createContext(context);
-vm.runInContext(source.slice(source.indexOf('const normalize ='), source.indexOf('async function updateResults()')) + '\nthis.search=(rows,q)=>findMatches(prepareIndex(rows),normalize(q));', context);
-const rows = JSON.parse(fs.readFileSync(path.join(root, '_site/guide-search.json')));
+vm.runInContext(source.slice(source.indexOf('const foldSearchScript ='), source.indexOf('async function updateResults()')) + '\nthis.search=(rows,q)=>findMatches(prepareIndex(rows),normalize(q));', context);
+const rows = JSON.parse(fs.readFileSync(process.env.GUIDE_SEARCH_INDEX || path.join(root, '_site/guide-search.json')));
 let count = 0;
 function top(query, href) {
   assert.equal(context.search(rows, query)[0]?.entry.href, href, query); count++;
@@ -30,6 +30,22 @@ for (const [query,href] of [
   ['D29 友好地腕力','guide/d29-lunch.html#arm-wrestle-tojiro'],
   ['你说吧','guide/d17.html#listen-to-mother'],
 ]) top(query,href);
+// Traditional and mixed-script input must preserve the same ranking and URLs.
+for (const [traditional, simplified] of [
+  ['獸勞動', '兽劳动'], ['時間線', '时间线'], ['圖庫 D7', '图库 D7'],
+  ['全成就', '全成就'], ['畫廊 D7', '画廊 D7'], ['結局', '结局'],
+  ['劇情縮短', '剧情缩短'], ['獸心', '兽心'], ['斗次郎', '斗次郎'], ['鬥次郎', '斗次郎'],
+  ['D29 友好地扳手腕', 'D29 友好地扳手腕'], ['你說吧', '你说吧'],
+  ['Ｄ１７ 時間線', 'D17 时间线'], ['不可能存在的測試詞xyz', '不可能存在的测试词xyz'],
+]) {
+  const hrefs = (q) => Array.from(context.search(rows, q), x => x.entry.href);
+  const expected = hrefs(simplified);
+  if (!['Ｄ１７ 時間線', '不可能存在的測試詞xyz'].includes(traditional)) {
+    assert(expected.length, simplified);
+  }
+  assert.deepEqual(hrefs(traditional), expected, traditional);
+  count++;
+}
 for (const q of ['', '不存在的关键词xyz', 'D999', 'D17 午休']) { assert.equal(context.search(rows,q).length,0,q);count++; }
 for (const q of ['D1','D2','D10','D35']) {
   assert(context.search(rows,q).every(x=>!x.entry.day || x.entry.day.toLowerCase()===q.toLowerCase()),q);count++;

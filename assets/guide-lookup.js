@@ -262,7 +262,9 @@ const status = document.querySelector("#kt-search-status");
 navTools.append(launcher);
 launcher.hidden = false;
 
-const normalize = (value) => value.normalize("NFKC").toLowerCase().trim().replace(/\s+/g, " ");
+// Fold both index text and queries; never rewrite labels or anchors shown to players.
+const foldSearchScript = globalThis.OpenCC?.Converter({ from: "tw", to: "cn" }) ?? ((value) => value);
+const normalize = (value) => foldSearchScript(value.normalize("NFKC").toLowerCase().trim().replace(/\s+/g, " "));
 const resultLimit = 30;
 let indexPromise;
 let queryVersion = 0;

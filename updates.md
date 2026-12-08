@@ -6,6 +6,12 @@ toc: false
 
 这里记录攻略站的内容更新。游戏补丁可在[《兽劳动》游戏官网](https://www.untendo.com/jurodo)下载。
 
+## 站内搜索支持繁体 {#traditional-search}
+
+<time datetime="2026-12-08">2026 年 12 月 8 日</time>
+
+- 站顶搜索现在可以直接输入繁体字。例如，搜「釣魚」也能找到简体的「钓鱼」攻略。正文和游戏版本不变。
+
 ## 1.3.1 · 攻略更新 {#version-1-3-1}
 
 <time datetime="2026-12-05">2026 年 12 月 5 日</time>

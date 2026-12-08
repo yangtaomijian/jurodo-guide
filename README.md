@@ -34,3 +34,10 @@
 部分攻略页底部提供**公开讨论区**。每日剧情与午休按周共享讨论，可能涉及同周后续剧情；[全站讨论](https://jurodo.carambi.com/discussions.html)汇总各页留言。
 
 发现攻略错误、表述不清、链接或页面问题，可以在有讨论区的页面留言。[小游戏攻略](https://jurodo.carambi.com/guide/minigame.html#jd-public-discussion)有单独的讨论区，不与 D6 剧情共用。也可用页脚的「私下反馈」联系本站，或使用 [GitHub Issues](https://github.com/yangtaomijian/jurodo-guide/issues)。
+
+
+## 站内搜索维护
+
+站顶搜索用 [OpenCC-JS 1.4.2](https://github.com/nk2028/opencc-js) 统一处理查询和索引中的简繁字形，正文、搜索结果显示文字以及链接锚点保持原样。新增内容照常构建索引，不用另加繁体锚点。仅当玩家搜索的是转换无法覆盖的不同用词时，在原条目的检索词里补别名。
+
+本地转换器和许可位于 `assets/vendor/opencc-js/`，运行时不访问第三方服务。`quarto render` 后运行 `node scripts/test-search.cjs`。
