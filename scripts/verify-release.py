@@ -47,6 +47,14 @@ for p,h in pages.items():
             errors.append(f'unversioned discussion style {p.name}: {name}')
         if not (css.parent/expected_style).exists() or (css.parent/expected_style).read_bytes() != css.read_bytes():
             errors.append(f'discussion style content mismatch: {name}')
+    if p == OUT/'index.html':
+        home_css = OUT/'assets'/'jd-home.css'
+        version = hashlib.sha256(home_css.read_bytes()).hexdigest()[:12]
+        home_variant = home_css.with_name(f'jd-home.{version}.css')
+        if not any(urlsplit(link).path.endswith('/' + home_variant.name) for link in h.links) or any(urlsplit(link).path.endswith('/jd-home.css') for link in h.links):
+            errors.append('homepage must load its versioned stylesheet')
+        if not home_variant.exists() or home_variant.read_bytes() != home_css.read_bytes():
+            errors.append('versioned homepage stylesheet content mismatch')
     if PRIVATE_PATH.search(t):errors.append(f'private local path {p.name}')
     for bad in ('chatgpt-conversation://','../research/','../reference/','__pwDiscussion','site: \'password\''):
         if bad in t:errors.append(f'private or wrong site marker {p.name}: {bad}')

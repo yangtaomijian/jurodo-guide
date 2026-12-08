@@ -3,10 +3,10 @@ from pathlib import Path
 import re
 import hashlib
 root=Path(__file__).resolve().parents[1]/'_site'
-# Content-address changed discussion styles so cached older files cannot mix
+# Content-address changed styles so cached older files cannot mix
 # with newly published HTML. Keep original source filenames unchanged.
 style_versions = {}
-for name in ('jd-discussion.css', 'jd-feedback.css'):
+for name in ('jd-discussion.css', 'jd-feedback.css', 'jd-home.css'):
     source = root/'assets'/name
     data = source.read_bytes()
     versioned = f"{source.stem}.{hashlib.sha256(data).hexdigest()[:12]}.css"
