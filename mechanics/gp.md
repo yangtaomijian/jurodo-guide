@@ -50,8 +50,8 @@ hide-description: true
 [图库功能]{#unlock-gallery .lookup-name data-lookup="画廊功能 解锁图库 解锁画廊 解锁图库功能 解锁画廊功能"} **· 100 GP**\
 从时间线画面进入，回放已登记的场景。两项共需 200 GP。[查回放的解锁和补看方式](../collectibles/gallery.md)
 
-[隐藏分支检测功能]{#unlock-branch-detection .lookup-name data-lookup="里分支检测功能 隐藏分支检测 隐藏分支探测功能 解锁隐藏分支检测功能"} **· 100 GP**\
-遇到有隐藏分支的地方时，提示所需成就。
+[隐藏分支检测功能]{#unlock-branch-detection .lookup-name data-lookup="里分支检测功能 隐藏分支检测 隐藏分支探测功能 解锁隐藏分支检测功能 检测到分支 检测到分支是什么意思 前置成就 当前持有"} **· 100 GP**\
+遇到有隐藏分支的地方时，提示所需成就。「检测到分支」是在提醒这里有隐藏路线。请在成就列表核对前置当前是否仍持有，部分成就会随回跳改选撤销。例如 [D35 孩子线](../guide/d35.md#change-child-decision)在前置缺项时，会列出该路线的全部三项要求。
 
 [无限午休功能]{#unlock-unlimited-lunch .lookup-name data-lookup="无限午休 解锁无限午休功能"} **· 100 GP**\
 一次午休里可以重进地点。和「时间线功能」一起买共 200 GP，选项解锁费另算。
