@@ -296,7 +296,8 @@ function loadIndex() {
 function findMatches(entries, query) {
   // Accept the date forms players type, without changing displayed guide text.
   query = query.replace(/第?\s*0*(\d+)\s*天/g, "d$1")
-    .replace(/\bd0+(\d+)\b/g, "d$1");
+    .replace(/\bd0+(\d+)\b/g, "d$1")
+    .replace(/^(?:为什么\s*)?(d\d+)\s*只有\s*(\d+%)\??$/, "$1 $2");
   const parts = (query.match(/d\d+|#\d+|(?:(?!d\d+)[^\s#])+/g) ?? []).filter((part) => part !== "·");
   if (!parts.length) return [];
   const day = parts.find((part) => /^d\d+$/.test(part));
@@ -305,6 +306,13 @@ function findMatches(entries, query) {
   const terms = galleryQuery ? parts.filter((part) => part !== "图库" && part !== "画廊") : parts;
   const phrase = terms.filter((part) => part !== day).join(" ");
   const wholePhrase = " " + phrase + " ";
+  // Match whole questions only. Adding these as searchable substrings would
+  // also add the display rule to unrelated searches for 进度 or 条件.
+  const question = query.replaceAll(" ", "").replace(/\?$/, "").replace(/^为什么/, "").replace(/^时间线/, "");
+  const percentOverview = !day && (query === "完成度" ||
+    /^(?:百分比|(?:当天)?进度百分比|百分比进度)$/.test(question) ||
+    /^(?:没有显示|没有|看不到|怎么显示)(?:百分比|完成度)$/.test(question) ||
+    /^(?:百分比|完成度)(?:不显示|怎么显示|显示条件|怎么看)$/.test(question));
   const rules = terms.map((part) => /^(?:d|#)\d+$/.test(part)
     ? new RegExp("(?:^|[^a-z0-9])" + part + "(?![a-z0-9])")
     : part);
@@ -313,7 +321,8 @@ function findMatches(entries, query) {
     if (galleryQuery && !entry.gallery) continue;
     if (day && entry.day && entry.day.toLowerCase() !== day) continue;
     const contains = (field) => rules.every((rule) => typeof rule === "string" ? field.includes(rule) : rule.test(field));
-    if (!contains(entry.words)) continue;
+    const displayRule = percentOverview && entry.href === "mechanics/timeline.html#percent";
+    if (!displayRule && !contains(entry.words)) continue;
     const exactLabel = phrase && entry.label === phrase;
     const exactAlias = phrase && (" " + entry.aliases + " ").includes(wholePhrase);
     // An exact directory name or alias is navigation intent, ahead of
@@ -324,6 +333,7 @@ function findMatches(entries, query) {
       : entry.gallery && exactLabel ? 7
       : entry.href === dayPage && (parts.length === 1 || exactLabel) ? 6
       : exactLabel ? 5
+      : displayRule ? 4
       : exactAlias ? 3
       : phrase && entry.label.includes(phrase) ? 2
       : contains(entry.locator) ? 1 : 0;
