@@ -1,0 +1,76 @@
+<script>
+(() => {
+  "use strict";
+  const main = document.getElementById("quarto-document-content");
+  if (!main) return;
+  const page = location.pathname;
+  if (/\/background\//.test(page)) document.body.classList.add("jd-essay");
+
+  // Lunch maps and reference pages have their own navigation.
+  const day = page.match(/\/guide\/d(\d+)(?:\.html)?\/?$/);
+  if (!day) return;
+  document.body.classList.add("jd-workday");
+  main.querySelectorAll(".choice-row > p:first-child").forEach(choice => {
+    if (choice.querySelector(".gp-in, .gp-out")) choice.parentElement.classList.add("choice-scored");
+  });
+
+  function graphic(name, pathData) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("class", name);
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("fill", "currentColor");
+    path.setAttribute("fill-rule", "evenodd");
+    if (pathData) path.setAttribute("d", pathData);
+    svg.append(path);
+    return svg;
+  }
+
+  // One filled contour, including the full baseline. Measure actual glyph advance
+  // after font changes. The inner slope is offset perpendicular to the outer one.
+  function draw(heading) {
+    const rail = heading.querySelector(".tab-rule");
+    const number = heading.querySelector(".day-number");
+    const width = parseFloat(getComputedStyle(rail).width);
+    const height = parseFloat(getComputedStyle(rail).height);
+    const advance = parseFloat(getComputedStyle(number).width);
+    if (!(advance && width > advance && height > 10)) return;
+    const stroke = 2, slope = .46, floor = height - stroke;
+    const x = advance - 1, dx = floor * slope;
+    const inner = x - stroke * Math.hypot(1, slope);
+    const outline = [
+      "M0 0 H", x, "L", x + dx, floor, "H", width, "V", height, "H0 Z",
+      "M", stroke, stroke, "H", inner + slope * stroke, "L", inner + dx, floor, "H", stroke, "Z"
+    ].join(" ");
+    if (rail.firstChild.getAttribute("d") === outline) return;
+    rail.setAttribute("viewBox", [0, 0, width, height].join(" "));
+    rail.firstChild.setAttribute("d", outline);
+  }
+  const resize = new ResizeObserver(entries => {
+    const changed = new Set(entries.map(({target}) => target.closest("h2")));
+    changed.forEach(draw);
+  });
+  const headings = main.querySelectorAll("section.level2 > h2");
+  headings.forEach(heading => {
+    const number = document.createElement("span");
+    number.className = "reading-label day-number";
+    number.textContent = "D" + day[1];
+    number.setAttribute("aria-hidden", "true");
+    const end = document.createElement("span");
+    end.className = "work-stripes";
+    const stripes = graphic("stripes", "M0 10L5 0H9L4 10ZM9 10L14 0H18L13 10ZM18 10L23 0H27L22 10Z");
+    stripes.setAttribute("viewBox", "0 0 27 10");
+    end.append(stripes);
+    const rail = graphic("tab-rule");
+    rail.setAttribute("preserveAspectRatio", "none");
+    heading.classList.add("workday");
+    heading.prepend(number);
+    heading.append(end, rail);
+    resize.observe(heading);
+    resize.observe(number);
+  });
+  document.fonts.ready.then(() => headings.forEach(draw));
+})();
+</script>

@@ -45,7 +45,7 @@ hide-description: true
 
 ::: {.feature-list}
 [时间线功能]{#unlock-timeline .lookup-name data-lookup="时间轴功能 解锁时间线 解锁时间线功能"} **· 100 GP**\
-从游戏菜单进入，回到已开放的日期和时段。[查正式片尾](../guide/endings.md) · [回 D2 的操作](timeline.md#back-to-d2)
+从游戏菜单进入，回到已开放的日期和时段。[查正式片尾](../guide/endings.md) · [回 D2 的操作](timeline.md#back-to-d2) · [查完成度显示条件](timeline.md#percent)
 
 [图库功能]{#unlock-gallery .lookup-name data-lookup="画廊功能 解锁图库 解锁画廊 解锁图库功能 解锁画廊功能"} **· 100 GP**\
 从时间线画面进入，回放已登记的场景。两项共需 200 GP。[查回放的解锁和补看方式](../collectibles/gallery.md)

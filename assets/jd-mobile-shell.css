@@ -6,7 +6,7 @@
  html.jd-mobile-panel-open #quarto-header { top:0!important;transition:none; }
  html.jd-mobile-shell #quarto-header .navbar { padding:0; }
  html.jd-mobile-shell #quarto-header .navbar-container { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .4rem;padding:0 1rem; }
- html.jd-mobile-shell #quarto-header .navbar-brand-container { grid-column:1;grid-row:1;min-width:0;min-height:60px;display:flex;align-items:center; }
+ html.jd-mobile-shell #quarto-header .navbar-brand-container { grid-column:1;grid-row:1;min-width:0;max-width:none;min-height:60px;display:flex;align-items:center; }
  html.jd-mobile-shell #quarto-header .navbar-brand { max-width:100%; }
  html.jd-mobile-shell #quarto-header .navbar-title .kt-brand-name { font-size:1.05rem; }
  html.jd-mobile-shell #quarto-header .quarto-navbar-tools { grid-column:2;grid-row:1;order:initial;margin:0;gap:0; }

@@ -1,0 +1,423 @@
+/* Jurodo · Reading surfaces. Keep the footer and service controls on their own tokens. */
+body.nav-fixed:not(.guide-home) {
+  --jd-read-roman: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "STSong", serif;
+  --jd-read-sans: -apple-system, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  --jd-read-fixed: "SFMono-Regular", Menlo, Consolas, monospace;
+  --jd-read-narrow: "Avenir Next Condensed", "Arial Narrow", var(--jd-read-sans);
+  --jd-read-paper: #faf9f5;
+  --jd-read-ink: #2d2a27;
+  --jd-read-ink2: #57544e;
+  --jd-read-deep: #201f1c;
+  --jd-read-fine: #d1cfc7;
+  --jd-read-rule: #8e8c84;
+  --jd-read-wash: #f1f0ea;
+  --jd-read-mark: #7a421b;
+  --jd-read-link: #774215;
+  --jd-read-pencil: #b07a1e;
+  background: var(--jd-read-paper) !important;
+  color: var(--jd-read-ink) !important;
+}
+body.nav-fixed:not(.guide-home).quarto-dark {
+  --jd-read-paper: #1b1b1a;
+  --jd-read-ink: #e4e2dc;
+  --jd-read-deep: #f7f5ec;
+  --jd-read-ink2: #bdbab0;
+  --jd-read-fine: #43433f;
+  --jd-read-rule: #87877f;
+  --jd-read-wash: #242422;
+  --jd-read-mark: #e1bc80;
+  --jd-read-link: #ebc490;
+  --jd-read-pencil: #dba749;
+}
+body.nav-fixed:not(.guide-home) :is(#quarto-header, #quarto-sidebar, #quarto-margin-sidebar, #kt-page-toc-panel, #quarto-document-content) {
+  --kt-bg: var(--jd-read-paper);
+  --kt-surface: var(--jd-read-paper);
+  --kt-surface-muted: var(--jd-read-wash);
+  --kt-heading: var(--jd-read-deep);
+  --kt-text: var(--jd-read-ink);
+  --kt-text-muted: var(--jd-read-ink2);
+  --kt-border: var(--jd-read-fine);
+  --kt-accent: var(--jd-read-link);
+}
+body.nav-fixed:not(.guide-home) :is(#quarto-header .navbar, #kt-page-toc-panel, #quarto-sidebar, #quarto-margin-sidebar) {
+  background: var(--jd-read-paper) !important;
+  border-color: var(--jd-read-fine) !important;
+}
+body.nav-fixed:not(.guide-home) #quarto-header .navbar :is(.navbar-brand, .navbar-title, .nav-link.active) { color: var(--jd-read-deep) !important; }
+body.nav-fixed:not(.guide-home) :is(#kt-page-toc-panel, #quarto-sidebar, #quarto-margin-sidebar) #TOC a.active {
+  color: var(--jd-read-deep) !important;
+  border-left-color: var(--jd-read-mark) !important;
+  background: transparent !important;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* Article headings, links and tables. */
+body.nav-fixed:not(.guide-home) #quarto-document-content { color: var(--jd-read-ink); }
+body.nav-fixed:not(.guide-home) #quarto-document-content :is(h1, h2, h3, h4) {
+  color: var(--jd-read-deep) !important;
+  text-shadow: none !important;
+  letter-spacing: .01em;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+body.nav-fixed:not(.guide-home) #quarto-document-content h1 { font: 600 clamp(1.74rem, 3.7vw, 2.45rem)/1.27 var(--jd-read-roman) !important; }
+body.nav-fixed:not(.guide-home) #quarto-document-content :is(p, li, td) > a[href]:not([class*=btn], [class*=stage], .anchorjs-link) {
+  color: var(--jd-read-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+body.nav-fixed:not(.guide-home) #quarto-document-content :is(.subtitle, .description, .kt-page-breadcrumb, figcaption) {
+  color: var(--jd-read-ink2) !important;
+}
+body.nav-fixed:not(.guide-home) #quarto-document-content .level2 > h2 {
+  font-size: 1.44rem !important;
+  padding: .42em 0 .28em !important;
+  margin: 1.7em 0 .72em !important;
+  border: 0 !important;
+  border-top: 1px solid var(--jd-read-rule) !important;
+  position: relative;
+  background: none !important;
+}
+body.nav-fixed:not(.guide-home) #quarto-document-content .level2 > h2::before, body.nav-fixed:not(.guide-home) #quarto-document-content .level3 > h3::before {
+  content: none !important;
+}
+body.nav-fixed:not(.guide-home) #quarto-document-content .level3 > h3 {
+  font-size: 1.15rem !important;
+  font-weight: 670;
+  margin: 1.36em 0 .5em !important;
+  padding: 0 !important;
+}
+body.nav-fixed:not(.guide-home) #quarto-document-content :is(.level2, .level3) > p { line-height: 1.78; margin-bottom: .86em; }
+body.nav-fixed:not(.guide-home) #quarto-document-content :is(.callout-note, .callout-header, .event-record, .choice-list) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  border-color: var(--jd-read-rule) !important;
+}
+body.nav-fixed:not(.guide-home) #quarto-document-content table.table {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: transparent;
+  --bs-table-color: var(--jd-read-ink);
+  font-variant-numeric: tabular-nums;
+}
+body.nav-fixed:not(.guide-home) #quarto-document-content table.table :is(th, td) {
+  color: var(--jd-read-ink) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: var(--jd-read-fine) !important;
+}
+body.nav-fixed:not(.guide-home) #quarto-document-content table.table th {
+  background: var(--jd-read-wash) !important;
+  font-weight: 640 !important;
+  color: var(--jd-read-deep) !important;
+}
+body.nav-fixed:not(.guide-home) #quarto-document-content table.table tbody tr:hover td { background: var(--jd-read-wash) !important; }
+body.nav-fixed:not(.guide-home) #quarto-document-content a:focus-visible, body.nav-fixed:not(.guide-home) #quarto-document-content summary:focus-visible {
+  outline: 2px solid var(--jd-read-link);
+  outline-offset: 4px;
+}
+body.nav-fixed:not(.guide-home) #quarto-document-content .level2 > h2, body.nav-fixed:not(.guide-home) #quarto-document-content .level3 > h3 {
+  font-kerning: normal;
+  text-wrap: pretty;
+  scroll-margin-top: 8rem;
+}
+body.nav-fixed:not(.guide-home) #quarto-document-content :is(h2, h3) > .anchorjs-link {
+  position: absolute !important;
+  right: 0 !important;
+  top: .3em;
+  float: none !important;
+  margin: 0 !important;
+}
+body.nav-fixed:not(.guide-home) #quarto-document-content :is(h2, h3).anchored { position: relative; padding-right: 1.05rem !important; }
+body.nav-fixed:not(.guide-home) #quarto-document-content :is(td, th, .gp-in, .gp-out) { font-variant-numeric: tabular-nums; }
+body.nav-fixed:not(.guide-home) #quarto-document-content :is(summary, a, button):focus-visible { outline-offset: 3px; }
+body.nav-fixed:not(.guide-home) #quarto-document-content .reading-label {
+  display: inline-block !important;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+  text-indent: 0;
+}
+
+/* Day plan. The date, slant and baseline are one SVG outline. */
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .quarto-title {
+  display: flex;
+  align-items: baseline;
+  gap: .42em 1em;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--jd-read-ink);
+  padding-bottom: .46em;
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .quarto-title :is(h1, .subtitle) { margin: 0 !important; }
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .quarto-title .subtitle {
+  font: 500 .88rem/1.5 var(--jd-read-fixed);
+  letter-spacing: .04em;
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .day-stages { margin-block: .8em !important; width: 100% !important; }
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .day-stages p {
+  margin: 0 !important;
+  display: flex;
+  gap: 0;
+  border-block: 1px solid var(--jd-read-fine);
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .day-stages p > a {
+  flex: 1 0 auto;
+  justify-content: center;
+  padding: .45em .3em;
+  min-height: 36px;
+  background: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: var(--jd-read-ink) !important;
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .day-stages p > a:is([aria-current], .active) {
+  box-shadow: inset 0 -3px var(--jd-read-pencil) !important;
+  font-weight: 750 !important;
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .day-stages p > a.day-stage-map { color: var(--jd-read-link) !important; }
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .day-pager a {
+  border: none !important;
+  background: none !important;
+  color: var(--jd-read-ink2) !important;
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .choice-row {
+  border-color: var(--jd-read-fine) !important;
+  background: none !important;
+  padding: .64em .25em;
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .lookup-name { color: var(--jd-read-ink) !important; }
+@media (max-width: 640px) {
+  body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .day-stages p {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+  body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .day-stages p > a {
+    font-size: .83rem !important;
+    padding: .45em 0 !important;
+  }
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .quarto-title h1 {
+  font: 750 clamp(1.68rem, 3.3vw, 2.32rem)/1.25 var(--jd-read-sans) !important;
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .day-stages p { border-top-color: var(--jd-read-ink); }
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content section.level2 > h2.workday {
+  display: flex;
+  --jd-read-high: 2.04rem;
+  position: relative;
+  min-height: var(--jd-read-high);
+  gap: 1.51rem;
+  align-items: flex-end;
+  isolation: isolate;
+  margin: 1.58em 0 .73em !important;
+  padding: 0 0 0 !important;
+  border: none !important;
+  background: transparent !important;
+  font: 720 1.33rem/1.38 var(--jd-read-sans) !important;
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content h2.workday .day-number {
+  height: var(--jd-read-high);
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  position: relative;
+  display: inline-flex !important;
+  font: 650 1rem/1 var(--jd-read-narrow) !important;
+  letter-spacing: .046em;
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 0 .53rem 0 .68rem !important;
+  color: var(--jd-read-deep);
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content h2.workday .lookup-name { padding-bottom: .23rem; line-height: 1.38; }
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content h2.workday .work-stripes {
+  margin: 0 0 0 auto !important;
+  height: var(--jd-read-high);
+  display: flex !important;
+  align-items: center;
+  justify-content: end;
+  align-self: flex-end;
+  width: 1.65rem;
+  font: 600 0/1 var(--jd-read-fixed);
+  letter-spacing: normal;
+  flex: none;
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content h2.workday .stripes {
+  display: block !important;
+  width: 1.54rem;
+  height: .57rem;
+  color: var(--jd-read-pencil);
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content h2.workday .tab-rule {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: block !important;
+  width: 100%;
+  height: var(--jd-read-high);
+  z-index: -1;
+  pointer-events: none;
+  color: var(--jd-read-deep);
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .level3 > h3 {
+  font: 700 1.06rem/1.6 var(--jd-read-sans) !important;
+  margin: 1.3rem 0 .53em !important;
+  display: flex;
+  align-items: center;
+  gap: .56em;
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .level3 > h3:before {
+  content: "" !important;
+  flex-shrink: 0;
+  background: var(--jd-read-ink);
+  width: .25rem;
+  height: .82em;
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .choice-list {
+  border: none !important;
+  border-top: 1px solid var(--jd-read-ink) !important;
+  border-bottom: 1px solid var(--jd-read-rule) !important;
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .choice-row { padding: .72em .2em !important; line-height: 1.64; }
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .choice-row > p:first-child { font-weight: 670; }
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .choice-row > p:nth-child(2) { font-size: .965em; }
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .choice-row.choice-scored > p:first-child:after {
+  content: "";
+  flex: 1;
+  min-width: 10px;
+  height: 0;
+  border-bottom: 1px dotted var(--jd-read-rule);
+  align-self: center;
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .choice-row.choice-scored :is(.gp-in, .gp-out) { order: 2; }
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .event-record {
+  border: 0 !important;
+  padding: .85em 0 !important;
+  color: var(--jd-read-ink2);
+  font-size: .93em;
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .event-record > p:first-of-type { letter-spacing: .035em; }
+@media (min-width: 800px) {
+  body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content :is(.choice-row, .event-record) {
+    display: grid !important;
+    grid-template-columns: minmax(10em, 29%) 1fr;
+    column-gap: 1.5em;
+    align-items: baseline;
+  }
+  body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content :is(.choice-row, .event-record) > p:not(:first-child) { grid-column: 2; }
+  body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .event-record { border-block: 1px dotted var(--jd-read-rule) !important; }
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .choice-row.choice-scored > p:first-child {
+  column-gap: .57rem;
+  align-items: baseline;
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .choice-row.choice-scored > p:first-child:after {
+  align-self: flex-start;
+  transform: none;
+  margin-top: .95em;
+  border-bottom: 1px dotted var(--jd-read-rule);
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .choice-row .gp-in {
+  font: 650 .89rem/1.4 var(--jd-read-narrow);
+  color: var(--jd-read-mark) !important;
+  letter-spacing: .012em;
+}
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .choice-row .gp-out { font-variant-numeric: tabular-nums; }
+body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .day-stages p > a:is(.active, [aria-current="location"]) {
+  box-shadow: inset 0 -2px var(--jd-read-pencil) !important;
+}
+
+/* Background essays use a slower serif measure. */
+body.nav-fixed:not(.guide-home).jd-essay #quarto-document-content .level2 > h2 {
+  border-top: 1px solid var(--jd-read-ink) !important;
+  font: 600 clamp(1.4rem, 2.5vw, 1.72rem)/1.48 var(--jd-read-roman) !important;
+  font-size: clamp(1.24rem, 2.15vw, 1.57rem) !important;
+  letter-spacing: .012em;
+  padding-top: .69em !important;
+  max-width: none;
+}
+body.nav-fixed:not(.guide-home).jd-essay #quarto-document-content .level2 > p strong { font-family: var(--jd-read-sans); font-size: .91em; }
+body.nav-fixed:not(.guide-home).jd-essay #quarto-document-content .level2 > p a[href^="http"] {
+  font: 500 .8rem/1.6 var(--jd-read-sans);
+  color: var(--jd-read-ink2);
+  font-size: .86rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+body.nav-fixed:not(.guide-home).jd-essay #quarto-document-content .quarto-figure {
+  margin: 1.6rem auto;
+  border-block: 1px solid var(--jd-read-fine);
+  padding: 1em 0;
+}
+body.nav-fixed:not(.guide-home).jd-essay #quarto-document-content table.table th {
+  background: none !important;
+  border-bottom: 1.5px solid var(--jd-read-ink) !important;
+}
+body.nav-fixed:not(.guide-home).jd-essay #quarto-document-content .level2 > p {
+  font: 400 1rem/1.82 var(--jd-read-roman);
+  text-align: start;
+  margin: .67em 0 .8em;
+  max-width: 47em;
+  line-height: 1.82;
+  letter-spacing: .004em;
+}
+body.nav-fixed:not(.guide-home).jd-essay #quarto-document-content .level2 { padding-left: 0; }
+body.nav-fixed:not(.guide-home).jd-essay #quarto-document-content .quarto-title .subtitle {
+  color: var(--jd-read-ink2) !important;
+  font-size: .92rem;
+}
+body.nav-fixed:not(.guide-home).jd-essay #quarto-document-content .description { max-width: 47em; line-height: 1.8; }
+
+@media (min-width: 1150px) {
+  body.nav-fixed:not(.guide-home).jd-essay #quarto-document-content .level2 > p { max-width: 49em; }
+}
+
+/* Worksite masthead. */
+body.nav-fixed:not(.guide-home):is(.jd-essay, .jd-workday) #quarto-document-content .quarto-title {
+  isolation: isolate;
+  position: relative;
+  padding: 1.3rem 27% 1.15rem 0 !important;
+  min-height: 6.1rem;
+  display: flex;
+  flex-flow: column;
+  gap: .47rem;
+  align-items: flex-start;
+  justify-content: center;
+}
+body.nav-fixed:not(.guide-home):is(.jd-essay, .jd-workday) #quarto-document-content .quarto-title:after {
+  position: absolute;
+  content: "";
+  inset: 0 0 0 auto;
+  width: 47%;
+  background: url(home-visual/worksite-empty-v13.webp) 78% 47%/cover no-repeat;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent 0, #0006 46%, black 93%);
+  filter: grayscale(.82) sepia(.17);
+  opacity: .67;
+}
+body.nav-fixed:not(.guide-home):is(.jd-essay, .jd-workday) #quarto-document-content .quarto-title h1 { margin: 0 !important; }
+body.nav-fixed:not(.guide-home):is(.jd-essay, .jd-workday) #quarto-document-content .quarto-title .subtitle {
+  margin: 0 !important;
+  font-size: .95rem !important;
+}
+@media (max-width: 480px) {
+  body.nav-fixed:not(.guide-home):is(.jd-essay, .jd-workday) #quarto-document-content .quarto-title {
+    padding-right: 22% !important;
+    min-height: 5.6rem;
+  }
+  body.nav-fixed:not(.guide-home):is(.jd-essay, .jd-workday) #quarto-document-content .quarto-title .subtitle { font-size: .82rem !important; }
+  body.nav-fixed:not(.guide-home):is(.jd-essay, .jd-workday) #quarto-document-content .quarto-title:after { width: 38%; opacity: .53; }
+}
+body.nav-fixed:not(.guide-home).jd-essay #quarto-document-content .quarto-title {
+  min-height: 8rem;
+  border-bottom: 1px solid var(--jd-read-rule);
+  padding-right: 24% !important;
+}
+body.nav-fixed:not(.guide-home).quarto-dark #quarto-document-content .quarto-title:after {
+  filter: grayscale(.78) sepia(.13) brightness(.72);
+  opacity: .72;
+}
+@media (max-width: 520px) {
+  body.nav-fixed:not(.guide-home).jd-essay #quarto-document-content .quarto-title h1 { font-size: clamp(1.28rem, 5.7vw, 1.63rem) !important; }
+  body.nav-fixed:not(.guide-home).jd-essay #quarto-document-content .quarto-title { min-height: 6.5rem; }
+}

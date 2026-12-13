@@ -6,6 +6,15 @@ toc: false
 
 这里记录攻略站的内容更新。游戏补丁可在[《兽劳动》游戏官网](https://www.untendo.com/jurodo)下载。
 
+## 每日攻略与背景文章排版 {#guide-layout}
+
+<time datetime="2026-12-14">2026 年 12 月 14 日</time>
+
+- 每天的攻略开头加上了工地题图。各时段的标题旁都标有当天的编号，从搜索结果直接跳到 [D27 上午](guide/d27.md#morning)，也能一眼看出是哪一天。
+- 选项和右侧的 GP 增减之间加了点线，方便逐项对照。
+- [《兽劳动》里的工地](background/construction.md)等背景文章重新排了小标题和段落，正文改用宋体。
+- 从 [GP 功能说明](mechanics/gp.md#unlock-timeline)的「时间线功能」可以直接查看[完成度显示条件](mechanics/timeline.md#percent)。
+
 ## 站内搜索与攻略说明 {#traditional-search}
 
 <time datetime="2026-12-08">2026 年 12 月 8 日</time>
