@@ -25,7 +25,9 @@ body.guide-home #quarto-content{display:block!important;padding:0!important}body
 .jd-home-visual .hero-actions a{color:#fff1d8!important}
 .jd-home-visual .board a{color:#344a51!important;text-decoration:none!important}
 .jd-home-visual .paper a.picked{color:#30302c!important}
-@media(min-width:761px){.jd-home-visual .walk .scene{top:70px}}
+@media (min-width: 761px) {
+  .jd-home-visual .walk:not(.walk-static) .scene { top: 70px; }
+}
 body.guide-home .jd-home-visual+p{margin-top:32px}
 body.guide-home main.content>section:last-of-type{margin-bottom:36px}
 body.guide-home .jd-home-visual .hero-copy h1{color:#fff8e9!important}

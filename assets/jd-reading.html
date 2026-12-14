@@ -6,6 +6,43 @@
   const page = location.pathname;
   if (/\/background\//.test(page)) document.body.classList.add("jd-essay");
 
+  const lunch = main.querySelector(".lunch-places");
+  if (lunch) {
+    document.body.classList.add("jd-lunch");
+    const title = main.querySelector("h1.title");
+    const parts = title?.textContent.trim().match(/^(D\d+)(\s+午休)$/);
+    if (parts && !title.childElementCount) {
+      const dayLabel = document.createElement("span");
+      dayLabel.className = "lunch-day";
+      dayLabel.textContent = parts[1];
+      const tab = graphic("lunch-tab", "M1 1H61L75 37H1Z");
+      tab.setAttribute("viewBox", "0 0 76 38");
+      tab.setAttribute("preserveAspectRatio", "none");
+      tab.firstChild.setAttribute("vector-effect", "non-scaling-stroke");
+      dayLabel.append(tab);
+      title.replaceChildren(dayLabel, parts[2]);
+    }
+  }
+
+  const weeks = main.querySelector('.day-stages:has(a[href$="#week-1"])');
+  if (weeks) {
+    document.body.classList.add("jd-week-index");
+    // Quarto reserves the header on :target and also scrolls by its height on
+    // non-smooth hash changes. Offset the native jump only for that transition.
+    weeks.addEventListener("click", event => {
+      const link = event.target.closest("a[href]");
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.altKey || event.shiftKey || !link.hash || link.hash === location.hash ||
+          link.origin !== location.origin || link.pathname !== location.pathname ||
+          getComputedStyle(document.documentElement).scrollBehavior === "smooth") return;
+      const section = document.getElementById(link.hash.slice(1));
+      const height = document.querySelector("header.fixed-top")?.clientHeight;
+      if (!height || !section?.matches("section.level2") || !document.getElementById("quarto-target-style")) return;
+      section.style.setProperty("--jd-week-offset", -height + "px");
+      requestAnimationFrame(() => section.style.removeProperty("--jd-week-offset"));
+    });
+  }
+
   // Both directories have a date grid directly under a section. The completion checklist nests its grids inside details.
   const day = page.match(/\/guide\/d(\d+)(?:\.html)?\/?$/);
   const calendar = main.querySelector("section.level2 > .day-index");
