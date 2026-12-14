@@ -6,11 +6,13 @@
   const page = location.pathname;
   if (/\/background\//.test(page)) document.body.classList.add("jd-essay");
 
-  // Use the existing week headings for the calendar. Individual lunch maps stay unchanged.
+  // Both directories have a date grid directly under a section. The completion checklist nests its grids inside details.
   const day = page.match(/\/guide\/d(\d+)(?:\.html)?\/?$/);
-  const calendar = main.querySelector("#lunch-map-key");
+  const calendar = main.querySelector("section.level2 > .day-index");
   if (!day && !calendar) return;
-  if (calendar) document.body.classList.add("jd-lunch-calendar");
+  if (calendar) {
+    document.body.classList.add("jd-calendar", main.querySelector("#lunch-map-key") ? "jd-lunch-calendar" : "jd-date-directory");
+  }
   document.body.classList.add("jd-workday");
   main.querySelectorAll(".choice-row > p:first-child").forEach(choice => {
     if (choice.querySelector(".gp-in, .gp-out")) choice.parentElement.classList.add("choice-scored");
@@ -54,7 +56,7 @@
     const changed = new Set(entries.map(({target}) => target.closest("h2")));
     changed.forEach(draw);
   });
-  const headings = main.querySelectorAll(calendar ? 'section[id^="lunch-week-"] > h2' : "section.level2 > h2");
+  const headings = main.querySelectorAll("section.level2 > h2");
   headings.forEach(heading => {
     const number = document.createElement("span");
     number.className = "reading-label day-number";

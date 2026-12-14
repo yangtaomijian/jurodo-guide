@@ -114,10 +114,9 @@
 
 #quarto-header #kt-search-launcher .bi::before { vertical-align: 0; }
 
-#quarto-header .navbar-nav .nav-link.active,
-#quarto-header .nav-link[aria-current="location"] {
+/* Keep the shared hover and open styles. Only the current section gets a line. */
+#quarto-header .navbar-nav .nav-link:is(.active, [aria-current="location"]) {
   color: var(--kt-heading);
-  border-radius: 0;
   box-shadow: inset 0 -2px var(--kt-accent);
 }
 
