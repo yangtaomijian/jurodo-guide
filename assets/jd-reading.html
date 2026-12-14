@@ -6,9 +6,11 @@
   const page = location.pathname;
   if (/\/background\//.test(page)) document.body.classList.add("jd-essay");
 
-  // Lunch maps and reference pages have their own navigation.
+  // Use the existing week headings for the calendar. Individual lunch maps stay unchanged.
   const day = page.match(/\/guide\/d(\d+)(?:\.html)?\/?$/);
-  if (!day) return;
+  const calendar = main.querySelector("#lunch-map-key");
+  if (!day && !calendar) return;
+  if (calendar) document.body.classList.add("jd-lunch-calendar");
   document.body.classList.add("jd-workday");
   main.querySelectorAll(".choice-row > p:first-child").forEach(choice => {
     if (choice.querySelector(".gp-in, .gp-out")) choice.parentElement.classList.add("choice-scored");
@@ -52,12 +54,16 @@
     const changed = new Set(entries.map(({target}) => target.closest("h2")));
     changed.forEach(draw);
   });
-  const headings = main.querySelectorAll("section.level2 > h2");
+  const headings = main.querySelectorAll(calendar ? 'section[id^="lunch-week-"] > h2' : "section.level2 > h2");
   headings.forEach(heading => {
     const number = document.createElement("span");
     number.className = "reading-label day-number";
-    number.textContent = "D" + day[1];
-    number.setAttribute("aria-hidden", "true");
+    if (calendar) {
+      number.append(...heading.childNodes);
+    } else {
+      number.textContent = "D" + day[1];
+      number.setAttribute("aria-hidden", "true");
+    }
     const end = document.createElement("span");
     end.className = "work-stripes";
     const stripes = graphic("stripes", "M0 10L5 0H9L4 10ZM9 10L14 0H18L13 10ZM18 10L23 0H27L22 10Z");

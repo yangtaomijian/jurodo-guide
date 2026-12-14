@@ -421,3 +421,48 @@ body.nav-fixed:not(.guide-home).quarto-dark #quarto-document-content .quarto-tit
   body.nav-fixed:not(.guide-home).jd-essay #quarto-document-content .quarto-title h1 { font-size: clamp(1.28rem, 5.7vw, 1.63rem) !important; }
   body.nav-fixed:not(.guide-home).jd-essay #quarto-document-content .quarto-title { min-height: 6.5rem; }
 }
+
+/* Lunch calendar uses the day directory grid and the workday tab outline. */
+.jd-lunch-calendar main.content #title-block-header { padding-bottom: 0; border-bottom: none; margin-bottom: .35rem; }
+.jd-lunch-calendar #lunch-map-key {
+  margin-block: .35rem 0;
+  padding: 0 .8rem;
+  border-color: var(--jd-read-fine);
+  border-radius: 0;
+  background: var(--jd-read-wash);
+}
+.jd-lunch-calendar #lunch-map-key > summary {
+  min-height: 44px;
+  padding-block: .6rem;
+  color: var(--jd-read-link);
+}
+.jd-lunch-calendar #lunch-map-key[open] > summary { margin-bottom: 0; }
+body.jd-lunch-calendar.jd-workday.nav-fixed #quarto-document-content section.level2 > h2.workday {
+  margin: 1.55rem 0 .8rem !important;
+}
+body.jd-lunch-calendar.jd-workday.nav-fixed #quarto-document-content h2.workday .day-number {
+  font-family: var(--jd-read-sans) !important;
+  font-weight: 700 !important;
+}
+.jd-lunch-calendar #quarto-document-content .day-index a[href]:not(.anchorjs-link) {
+  grid-template-rows: 1fr auto;
+  padding: .64rem .7rem;
+  background: transparent;
+  border-color: var(--jd-read-fine);
+  border-radius: 0;
+  color: var(--jd-read-ink);
+}
+.jd-lunch-calendar #quarto-document-content .day-index a[href]:not(.anchorjs-link):is(:hover, :focus-visible) {
+  background: var(--jd-read-wash);
+  border-color: var(--jd-read-link);
+  color: var(--jd-read-link);
+}
+.jd-lunch-calendar .day-index a::after { grid-row: 2; color: var(--jd-read-link); align-self: end; }
+.jd-lunch-calendar .day-index strong { grid-column: 1 / -1; text-wrap: balance; }
+.jd-lunch-calendar .day-card-date { grid-column: 1; font-variant-numeric: tabular-nums; align-self: end; }
+@media (max-width: 380px) {
+  .jd-lunch-calendar #quarto-document-content .day-index a[href]:not(.anchorjs-link) {
+    padding-inline: .48rem;
+    column-gap: .15rem;
+  }
+}
