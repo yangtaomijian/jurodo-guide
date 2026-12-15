@@ -29,6 +29,11 @@ def check(source,link):
     if target.is_dir():target=target/'index.html'
     if not target.exists():errors.append(f'missing {source.relative_to(OUT)}: {link}');return
     if u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:errors.append(f'anchor {link}')
+for shape in ('rest', 'knit', 'knit-down'):
+    for scale in ('', '@2x'):
+        asset = Path('assets/cursors') / f'{shape}{scale}.png'
+        if not (OUT/asset).is_file() or (OUT/asset).read_bytes() != (ROOT/asset).read_bytes():
+            errors.append(f'missing or changed cursor asset: {asset}')
 for p,h in pages.items():
     for link in h.links:check(p,link)
     for k,n in Counter(h.ids).items():
@@ -37,6 +42,8 @@ for p,h in pages.items():
     if h.canonical!=[expected]:errors.append(f'canonical {p.name} {h.canonical}')
     t=p.read_text()
     if t.count('class="jd-publication-footer"') != 1:errors.append(f'publication footer {p.name}')
+    if h.ids.count('cursor-style') != 1 or not any(urlsplit(link).path.endswith('assets/jd-cursor.css') for link in h.links):
+        errors.append(f'missing cursor switch or stylesheet: {p.name}')
     if 'class="jd-feedback-slot"' not in t or '__jdFeedbackDialog' not in t:errors.append(f'feedback entry/dialog {p.name}')
 
     for name in ('jd-discussion.css', 'jd-feedback.css'):
