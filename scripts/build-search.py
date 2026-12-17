@@ -146,7 +146,7 @@ def rebuild(output):
     for page in sorted(output.rglob("*.html")):
         href = page.relative_to(output)
         if any((Path.cwd() / href.with_suffix(ext)).is_file() for ext in (".md", ".qmd")):
-            records.extend(page_records(page, href.as_posix()))
+            records.extend(page_records(page, "/" if href == Path("index.html") else href.as_posix()))
 
     index = output / "guide-search.json"
     data = json.dumps(records, ensure_ascii=False, separators=(",", ":")) + "\n"

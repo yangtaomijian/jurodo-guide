@@ -3,11 +3,14 @@ import hashlib
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit, unquote
+from urllib.parse import urljoin, urlsplit, unquote
+from xml.etree import ElementTree
 import json
 import re
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'_site'
+SITE = "https://jurodo.carambi.com/"
+HOME_ALIAS = SITE + "index.html"
 PRIVATE_PATH = re.compile(r'(?:/(?:Users|home|tmp)/|/private/var/|file://|[A-Za-z]:[\\/](?:Users|Documents and Settings|Temp)[\\/])', re.IGNORECASE)
 class Page(HTMLParser):
     def __init__(self,text):
@@ -38,7 +41,12 @@ for p,h in pages.items():
     for link in h.links:check(p,link)
     for k,n in Counter(h.ids).items():
         if n>1 and k not in ('quarto-text-highlighting-styles','quarto-bootstrap'):errors.append(f'duplicate {p.name} {k}')
-    expected='https://jurodo.carambi.com/'+p.relative_to(OUT).as_posix()
+    relative = p.relative_to(OUT).as_posix()
+    expected = SITE if relative == "index.html" else SITE + relative
+    for link in h.links:
+        target = urlsplit(urljoin(SITE + relative, link))
+        if target.scheme == "https" and target.netloc == "jurodo.carambi.com" and target.path == "/index.html":
+            errors.append(f"legacy homepage link {relative}: {link}")
     if h.canonical!=[expected]:errors.append(f'canonical {p.name} {h.canonical}')
     t=p.read_text()
     if t.count('class="jd-publication-footer"') != 1:errors.append(f'publication footer {p.name}')
@@ -65,7 +73,15 @@ for p,h in pages.items():
     if PRIVATE_PATH.search(t):errors.append(f'private local path {p.name}')
     for bad in ('chatgpt-conversation://','../research/','../reference/','__pwDiscussion','site: \'password\''):
         if bad in t:errors.append(f'private or wrong site marker {p.name}: {bad}')
-for row in json.loads((OUT/'guide-search.json').read_text()):check(OUT/'index.html',row['href'])
+locs = [el.text for el in ElementTree.parse(OUT / "sitemap.xml").findall(".//{*}loc")]
+expected_locs = {SITE if p == OUT / "index.html" else SITE + p.relative_to(OUT).as_posix() for p in pages}
+if len(locs) != len(expected_locs) or set(locs) != expected_locs:
+    errors.append("sitemap URLs must match canonical pages without duplicates")
+for row in json.loads((OUT/'guide-search.json').read_text()):
+    href = row["href"]
+    if urlsplit(urljoin(SITE, href))._replace(query="", fragment="").geturl() == HOME_ALIAS:
+        errors.append(f"legacy home search target: {href}")
+    check(OUT/'index.html', href)
 if (OUT/'CNAME').read_text().strip()!='jurodo.carambi.com':errors.append('CNAME')
 if any(p.name.endswith('fixtures.html') for p in OUT.rglob('*')):errors.append('fixtures in publication')
 runtime=(ROOT/'assets/jd-discussion-runtime.html').read_text()

@@ -22,7 +22,7 @@ for (const [query,href] of [
   ['文治','guide/d18.html#with-bunji'],['斗次郎','guide/d18.html#with-tojiro'],['熊手','guide/d18.html#with-kumade'],['笹吉','guide/d18.html#with-sasakichi'],
   ['CG','collectibles/gallery.html'],['画廊','collectibles/gallery.html'],['图库','collectibles/gallery.html'],
   ['全成就','collectibles/achievements.html'],['成就','collectibles/achievements.html'],
-  ['结局','guide/endings.html'],['时间线','mechanics/timeline.html'],['精翻','index.html#guide-version'],
+  ['结局','guide/endings.html'],['时间线','mechanics/timeline.html'],['精翻','/#guide-version'],
   ['D2 午休','guide/d2-lunch.html'],['D02午休','guide/d2-lunch.html'],['第2天 午休','guide/d2-lunch.html'],
   ['Ｄ１７','guide/d17.html'],
   ['友好地腕力','guide/d29-lunch.html#arm-wrestle-tojiro'],

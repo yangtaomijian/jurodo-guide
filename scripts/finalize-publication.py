@@ -2,6 +2,18 @@
 from pathlib import Path
 import re
 import hashlib
+from urllib.parse import urljoin, urlsplit, urlunsplit
+
+SITE = "https://jurodo.carambi.com/"
+HOME_ALIAS = SITE + "index.html"
+ANCHOR_HREF = re.compile(r"""(<a\b[^>]*?\s+href=(["']))(.*?)\2""", re.IGNORECASE)
+
+def prefer_root_home(match, page_url):
+    target = urlsplit(urljoin(page_url, match[3]))
+    if target.scheme == "https" and target.netloc == "jurodo.carambi.com" and target.path == "/index.html":
+        return match[1] + urlunsplit(("", "", "/", target.query, target.fragment)) + match[2]
+    return match[0]
+
 root=Path(__file__).resolve().parents[1]/'_site'
 # Content-address changed styles so cached older files cannot mix
 # with newly published HTML. Keep original source filenames unchanged.
@@ -17,7 +29,10 @@ for page in root.rglob('*.html'):
     for name, versioned in style_versions.items():
         text = re.sub(r'(href=["\'][^"\']*assets/)' + re.escape(name) + r'(["\'])',
                       lambda match: match[1] + versioned + match[2], text)
-    canonical='https://jurodo.carambi.com/'+page.relative_to(root).as_posix()
+    relative = page.relative_to(root).as_posix()
+    page_url = SITE + relative
+    text = ANCHOR_HREF.sub(lambda match: prefer_root_home(match, page_url), text)
+    canonical = SITE if relative == "index.html" else page_url
     text=re.sub(r'<link\s+[^>]*rel=["\']canonical["\'][^>]*>\s*','',text)
     text=re.sub(r'<meta\s+[^>]*property=["\']og:(?:url|type)["\'][^>]*>\s*','',text)
     metadata = (
@@ -27,4 +42,8 @@ for page in root.rglob('*.html'):
     )
     text=text.replace('</head>',metadata+'</head>',1)
     page.write_text(text)
+# Keep the physical index.html for old links; advertise only the root URL.
+sitemap = root / "sitemap.xml"
+xml = sitemap.read_text()
+sitemap.write_text(xml.replace(f"<loc>{HOME_ALIAS}</loc>", f"<loc>{SITE}</loc>"))
 (root/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://jurodo.carambi.com/sitemap.xml\n')
