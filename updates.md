@@ -8,6 +8,16 @@ include-after-body:
 
 这里记录攻略站的内容更新。游戏补丁可在[《兽劳动》游戏官网](https://www.untendo.com/jurodo)下载。
 
+## 游戏背景 {#background-updates .update-group .major-update}
+
+### 现场人员资料与人物关系 {#character-profiles}
+
+<time datetime="2026-12-21">2026 年 12 月 21 日</time>
+
+- 顶栏「背景」里新增了[人物资料](background/characters.md)。从 [D4 午休的事务所](guide/d4-lunch.md#office)也能查到十个人的年龄、工龄、血型和学历。
+- 斗次郎比文治大一岁，做木工却比他晚了三年。人物页整理了[三人的入行经历](background/characters.md#apprentices)和[师徒、发小之间的关系](background/characters.md#relationships)。涉及后期剧情的段落默认折叠。
+- 站内搜「熊手年龄」「文治工龄」或「监督真名」，可以直接跳到对应那一行。
+
 ## 界面与排版 {#layout-updates .update-group}
 
 ### <time datetime="2026-12-15">2026 年 12 月 15 日</time> {#lunch-and-weekly-collections}

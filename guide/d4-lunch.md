@@ -101,10 +101,10 @@ twitter-card:
 左下。和熊手、笹吉、北野门左卫门一起闲聊。
 :::
 
-::: {#office .choice-row data-lookup="办公室 事务所 监督 资料 左侧"}
+::: {#office .choice-row data-lookup="办公室 事务所 监督 资料 左侧 新进场人员教育实施书 新进人员安全教育实施表"}
 [事务所]{.lookup-name} [+8 GP]{.gp-in}
 
-左侧靠边。监督给主角看现场资料，聊施工团队。
+左侧靠边。监督让主角翻看大家进场时填的表，上面有[姓名、年龄、工龄、血型和学历](../background/characters.md#roster)。最后还能看到监督本人的资料。狸丸离开后，他那份表也会消失。
 :::
 
 ::: {#site-upper .choice-row data-lookup="工地上层 中央偏上 雨 空地点"}

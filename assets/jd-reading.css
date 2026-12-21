@@ -329,6 +329,16 @@ body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .day-stages 
 }
 
 /* Background essays use a slower serif measure. */
+.crew-roster { font-family: var(--jd-read-sans); line-height: 1.45; }
+.crew-roster :is(th, td) { vertical-align: middle; }
+.crew-roster :is(th, td):not(:first-child) { white-space: nowrap; text-align: center; }
+.crew-roster .crew-name { display: block; color: var(--jd-read-ink2); font-size: .82em; }
+.crew-roster tr:target { background-color: var(--kt-target-bg); }
+@media (max-width: 600px) {
+  .crew-roster.table { font-size: clamp(.78rem, 3.75vw, .92rem); }
+  .crew-roster.table :is(th, td) { padding: .46rem .16rem; }
+  .crew-roster .lookup-name { text-wrap: balance; }
+}
 body.nav-fixed:not(.guide-home).jd-essay #quarto-document-content .level2 > h2 {
   border-top: 1px solid var(--jd-read-ink) !important;
   font: 600 clamp(1.4rem, 2.5vw, 1.72rem)/1.48 var(--jd-read-roman) !important;

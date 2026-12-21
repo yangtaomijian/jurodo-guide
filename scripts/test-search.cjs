@@ -29,6 +29,13 @@ for (const [query,href] of [
   ['友好地扳手腕','guide/d29-lunch.html#arm-wrestle-tojiro'],
   ['D29 友好地腕力','guide/d29-lunch.html#arm-wrestle-tojiro'],
   ['你说吧','guide/d17.html#listen-to-mother'],
+  ['人物资料','background/characters.html'],
+  ['熊手年龄','background/characters.html#kumade'],
+  ['斗次郎几岁','background/characters.html#tojiro'],
+  ['文治工龄','background/characters.html#bunji'],
+  ['监督真名','background/characters.html#anamori'],
+  ['熊手和北野门的关系','background/characters.html#neighbors'],
+  ['熊手退休','background/characters.html#handover'],
 ]) top(query,href);
 const displayRule = 'mechanics/timeline.html#percent';
 const checklist = 'collectibles/timeline-completion.html';

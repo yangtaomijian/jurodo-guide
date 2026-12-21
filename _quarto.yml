@@ -6,6 +6,7 @@ project:
     - discussions.md
     - updates.md
     - guide/*.md
+    - background/characters.md
     - background/construction.md
     - mechanics/timeline.md
     - mechanics/gp.md
@@ -85,7 +86,11 @@ website:
           - text: GP
             href: mechanics/gp.md
       - text: 背景
-        href: background/construction.md
+        menu:
+          - text: 人物资料
+            href: background/characters.md
+          - text: 工地与建筑
+            href: background/construction.md
       - text: 更新记录
         href: updates.md
 format:
