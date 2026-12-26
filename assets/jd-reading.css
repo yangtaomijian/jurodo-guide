@@ -400,7 +400,7 @@ body.nav-fixed:not(.guide-home):is(.jd-essay, .jd-workday) #quarto-document-cont
   content: "";
   inset: 0 0 0 auto;
   width: 47%;
-  background: url(home-visual/worksite-empty-v13.webp) 78% 47%/cover no-repeat;
+  background: url(home-visual/worksite-title-v13.webp) 78% 47%/cover no-repeat;
   z-index: -1;
   mask-image: linear-gradient(90deg, transparent 0, #0006 46%, black 93%);
   filter: grayscale(.82) sepia(.17);
