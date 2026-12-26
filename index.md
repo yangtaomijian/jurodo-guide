@@ -36,7 +36,7 @@ include-after-body:
 ::: {.section .jd-task-group}
 ### 补收内容
 
-- [[时间线 [100% 补收]{style="white-space:nowrap"}]{.home-link-title}[逐日核对易漏项、前置条件与回跳入口。]{.home-link-note}](./collectibles/timeline-completion.html)
+- [[时间线 [100% 补收]{style="white-space:nowrap"}]{.home-link-title}[用存档查缺项，或按日期手动核对。]{.home-link-note}](./collectibles/timeline-completion.html)
 - [[成就]{.home-link-title}[查取得条件和回跳后的状态。]{.home-link-note}](./collectibles/achievements.html)
 - [[图库]{.home-link-title}[查回放解锁条件与须回时间线补看的 CG。]{.home-link-note}](./collectibles/gallery.html)
 - [[标题页立绘]{.home-link-title}[按角色查常驻立绘的解锁条件。]{.home-link-note}](./collectibles/achievements.html#title-art)

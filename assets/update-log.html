@@ -9,9 +9,9 @@
 }
 #quarto-document-content .update-group > details > summary {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 1rem;
+  grid-template-columns: minmax(0, 1fr) auto 1rem;
   align-items: center;
-  gap: .6rem;
+  gap: .24rem .6rem;
   min-height: 48px;
   padding: .8rem .22rem .8rem 0;
   margin: 0;
@@ -26,6 +26,7 @@
 #quarto-document-content .update-group > details > summary h2::after { content: none !important; }
 #quarto-document-content .update-group > details > summary::after {
   content: "";
+  grid-area: 1 / 3;
   width: .55rem;
   height: .55rem;
   justify-self: center;
@@ -55,10 +56,20 @@
   line-height: 1.45;
 }
 #quarto-document-content section.level2.update-group > details > summary + section.level3 > h3 { margin-top: .18rem !important; }
-#quarto-document-content section.update-group h3 time {
-  font: 600 .98rem/1.55 var(--jd-read-sans);
+#quarto-document-content .update-group .update-meta,
+#quarto-document-content .update-group .update-latest,
+#quarto-document-content .update-group time {
+  font: 400 .9rem/1.55 var(--jd-read-sans);
   font-variant-numeric: tabular-nums;
   color: var(--jd-read-ink2);
+}
+#quarto-document-content .update-group .update-latest { grid-column: 1 / -1; text-wrap: balance; }
+#quarto-document-content .update-group details[open] .update-latest { display: none; }
+#quarto-document-content .update-group h3 + p:has(> time) { margin: -.35rem 0 .45rem; }
+#quarto-document-content .update-group h3 span[id] { scroll-margin-top: var(--guide-header-height, 6rem); }
+@media (max-width: 359px) {
+  #quarto-document-content .update-group .update-meta { font-size: .8rem; }
+  #quarto-document-content .update-group > details > summary { column-gap: .35rem; }
 }
 </style>
 <script>
@@ -68,9 +79,21 @@
     const heading = group.querySelector(":scope > h2");
     if (!heading) continue;
     const details = document.createElement("details");
-    details.open = group.classList.contains("major-update");
     const summary = document.createElement("summary");
     summary.append(heading);
+    // Entries are newest first. Keep the preview in sync with the article.
+    const entries = group.querySelectorAll(":scope > section.level3");
+    const title = entries[0]?.querySelector("h3");
+    const date = entries[0]?.querySelector("time");
+    if (title && date) {
+      const meta = document.createElement("span");
+      meta.className = "update-meta";
+      meta.textContent = entries.length + " 条 · " + date.dateTime.replaceAll("-", ".");
+      const latest = document.createElement("span");
+      latest.className = "update-latest";
+      latest.textContent = title.textContent;
+      summary.append(meta, latest);
+    }
     details.append(summary, ...group.childNodes);
     group.append(details);
   }

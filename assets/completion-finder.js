@@ -21,14 +21,37 @@
  }
  // Restore original nodes before the shared deep-link handler resolves their ancestors.
  window.addEventListener('hashchange',restore);
+ form.addEventListener('cp-filter',search);
+ form.addEventListener('cp-restore',restore);
  document.addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]');if(link&&mounted)restore()},true);
  function search(){
   restore();
-  const q=norm(input.value),tokens=q.split(' ').filter(Boolean),day=select.value;
+  const q=typeof normalize==='function'?normalize(input.value):norm(input.value),day=select.value;
+  const request=typeof completionQuery==='function' && completionQuery(q,day);
+  list.classList.toggle('finder-count',!!request);
+  const tokens=request ? [request.day.toLowerCase()] : q.replace(/第?0*(\d+)天/g,'d$1').replace(/^d0+(\d+)/,'d$1').split(' ').filter(Boolean);
   list.replaceChildren();
   if(!q&&!day&&!week.value){list.hidden=true;status.textContent='选周次后可细选日期，也可直接输入关键词。';return;}
-  const hits=days.filter(d=>(!week.value||Math.ceil(Number(d.day.slice(1))/7)===Number(week.value))&&(!day||d.day===day)&&tokens.every(t=>matches(d,t)));
+  const hits=days.filter(d=>!d.el.hidden&&(!week.value||Math.ceil(Number(d.day.slice(1))/7)===Number(week.value))&&(!day||d.day===day)&&tokens.every(t=>matches(d,t)));
   status.textContent=hits.length?'找到 '+hits.length+' 个日期，点击查看对应清单。':'没有匹配条目。可换用角色名、地点或较短的关键词。';
+  if(!hits.length&&document.getElementById('cp-only')?.checked){
+   status.textContent='当前缺项中没有匹配日期。取消「只看缺项」可查全部日期。';
+   list.hidden=true;return;
+  }
+  if(request){
+   const d=days.find(d=>d.day===request.day);
+   const answer=d && completionAnswer(request,d.title);
+   if(!answer || !hits.length){
+    status.textContent=!answer?completionMismatch(request):'所查日期不在当前筛选范围内，请调整周次或日期。';
+    list.hidden=true;
+    return;
+   }
+   status.textContent=d.day+' · '+answer;
+  }else if(/^\d+%$/.test(q)){
+   status.textContent='加上日期即可反查项数，例如 D18 98%。';
+   list.hidden=true;
+   return;
+  }
   list.hidden=!hits.length;
   for(const d of hits){
    const words=tokens.filter(t=>!/^d\d+$/.test(t));
@@ -38,6 +61,17 @@
    const target=words.length?p.target:d.el.id;a.type='button';a.className='finder-result-toggle';a.setAttribute('aria-expanded','false');strong.textContent=d.title;
    let text=p.text,at=words.length?Math.max(0,...words.map(t=>norm(text).indexOf(t))):0;
    let start=Math.max(0,at-24);small.textContent=(start?'…':'')+text.slice(start,start+95)+(text.length>start+95?'…':'');
+   if(request){
+    const tips={
+     D14:'原版中文按 15 项核对，官方解除补丁生效或使用日、英、韩语时按 20 项核对。',
+     D18:'建议先核对笹吉的普通房间与秘密房间，再看斗次郎打电话后出现的两个回答。',
+     D21:'卡在 97% 时，先查「从回家开始」的夜里上山。',
+     D27:'卡在 93% 时，先查拒绝文治、递梁底和午休地点。'
+    };
+    const full=request.percent===100||request.missing===0;
+    small.textContent=(full && d.day!=='D14'?'':(tips[d.day]||''))+
+     (full?'勾选记录与游戏进度相互独立。':'百分比只能推算项数，具体漏项请展开核对。');
+   }
    const hint=document.createElement('span');hint.className='finder-toggle-hint';hint.textContent='展开清单 ▾';a.append(strong,small,hint);li.append(a);list.append(li);
    a.onclick=()=>{
     const wasOpen=a.getAttribute('aria-expanded')==='true';

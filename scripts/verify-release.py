@@ -14,11 +14,14 @@ HOME_ALIAS = SITE + "index.html"
 PRIVATE_PATH = re.compile(r'(?:/(?:Users|home|tmp)/|/private/var/|file://|[A-Za-z]:[\\/](?:Users|Documents and Settings|Temp)[\\/])', re.IGNORECASE)
 class Page(HTMLParser):
     def __init__(self,text):
-        super().__init__(); self.ids=[]; self.links=[]; self.canonical=[]; self.feed(text)
+        super().__init__(); self.ids=[]; self.links=[]; self.canonical=[]; self.policies=[]; self.scripts=[]; self.feed(text)
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag=='meta' and a.get('http-equiv','').lower()=='content-security-policy':
+            self.policies.append(a.get('content',''))
+        if tag=='script':self.scripts.append(a.get('src') or '')
         if 'id' in a:self.ids.append(a['id'])
-        for key in ('href','src'):
+        for key in ('href','src','data-catalog'):
             if a.get(key):self.links.append(a[key])
         if tag=='link' and a.get('rel')=='canonical':self.canonical.append(a.get('href'))
 for f in OUT.rglob('.DS_Store'):f.unlink()
@@ -37,6 +40,42 @@ for shape in ('rest', 'knit', 'knit-down'):
         asset = Path('assets/cursors') / f'{shape}{scale}.png'
         if not (OUT/asset).is_file() or (OUT/asset).read_bytes() != (ROOT/asset).read_bytes():
             errors.append(f'missing or changed cursor asset: {asset}')
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+
+index_version = digest(OUT/'guide-search.json')
+versions = {}
+for source in (OUT/'assets').rglob('*'):
+    if source.suffix not in ('.css', '.js') or re.search(r'\.[a-f0-9]{12}\.', source.name):
+        continue
+    variant = source.with_name(f"{source.stem}.{digest(source)}{source.suffix}")
+    if not variant.is_file() or source.read_bytes() != variant.read_bytes():
+        errors.append(f'missing or incorrect asset: {variant.name}')
+    versions[source.relative_to(OUT/'assets').as_posix()] = variant.relative_to(OUT/'assets').as_posix()
+checker = OUT/'save-check/index.html'
+timeline = OUT/'collectibles/timeline-completion.html'
+if checker not in pages:errors.append('missing save checker')
+# The target catalogue is lazy-loaded, so the HTML link walk cannot see these IDs.
+def catalogue(script, name):
+    source=(OUT/'assets'/script).read_text()
+    return json.JSONDecoder().raw_decode(source.split(f'const {name} = ',1)[1])[0]
+days=catalogue('save-data.js','jdTimelineDays')
+groups=catalogue('save-data.js','jdTimelineGroups')
+targets=catalogue('save-targets.js','jdTimelineTargets')
+if len(groups)!=170 or len(targets)!=1019 or set(days)!=set(map(str,range(1,36))):
+    errors.append('unexpected 1.3.1 timeline catalogue size')
+if Counter(str(i) for ids in days.values() for i in ids)!=Counter(targets.keys()):
+    errors.append('timeline targets must match unique item IDs')
+for day,ids in days.items():
+    assigned=[i for key,row in groups.items() if key.startswith('D'+day+'/') for i in row]
+    if sorted(assigned)!=sorted(ids):errors.append(f'incorrect timeline groups D{day}')
+for ident,(place,label,href) in targets.items():
+    if not place or not label or not re.fullmatch(r'\.\./(?:guide/d[0-9]+(?:-lunch)?|collectibles/achievements)\.html#[a-zA-Z0-9_-]+',href):
+        errors.append(f'invalid timeline target {ident}')
+    else:
+        check(checker,href)
+if any(f.suffix.lower() in ('.rmmzsave','.rpgsave') for f in OUT.rglob('*')):
+    errors.append('game save in publication')
 for p,h in pages.items():
     for link in h.links:check(p,link)
     for k,n in Counter(h.ids).items():
@@ -47,34 +86,61 @@ for p,h in pages.items():
         target = urlsplit(urljoin(SITE + relative, link))
         if target.scheme == "https" and target.netloc == "jurodo.carambi.com" and target.path == "/index.html":
             errors.append(f"legacy homepage link {relative}: {link}")
+    if p==checker:expected=SITE+'save-check/'
     if h.canonical!=[expected]:errors.append(f'canonical {p.name} {h.canonical}')
     t=p.read_text()
-    if t.count('class="jd-publication-footer"') != 1:errors.append(f'publication footer {p.name}')
-    if h.ids.count('cursor-style') != 1 or not any(urlsplit(link).path.endswith('assets/jd-cursor.css') for link in h.links):
-        errors.append(f'missing cursor switch or stylesheet: {p.name}')
-    if 'class="jd-feedback-slot"' not in t or '__jdFeedbackDialog' not in t:errors.append(f'feedback entry/dialog {p.name}')
-
-    for name in ('jd-discussion.css', 'jd-feedback.css'):
-        css = OUT/'assets'/name
-        version = hashlib.sha256(css.read_bytes()).hexdigest()[:12]
-        expected_style = f"{css.stem}.{version}.css"
-        if expected_style not in t or f'/assets/{name}"' in t:
-            errors.append(f'unversioned discussion style {p.name}: {name}')
-        if not (css.parent/expected_style).exists() or (css.parent/expected_style).read_bytes() != css.read_bytes():
-            errors.append(f'discussion style content mismatch: {name}')
-    if p == OUT/'index.html':
-        home_css = OUT/'assets'/'jd-home.css'
-        version = hashlib.sha256(home_css.read_bytes()).hexdigest()[:12]
-        home_variant = home_css.with_name(f'jd-home.{version}.css')
-        if not any(urlsplit(link).path.endswith('/' + home_variant.name) for link in h.links) or any(urlsplit(link).path.endswith('/jd-home.css') for link in h.links):
-            errors.append('homepage must load its versioned stylesheet')
-        if not home_variant.exists() or home_variant.read_bytes() != home_css.read_bytes():
-            errors.append('versioned homepage stylesheet content mismatch')
     if PRIVATE_PATH.search(t):errors.append(f'private local path {p.name}')
     for bad in ('chatgpt-conversation://','../research/','../reference/','__pwDiscussion','site: \'password\''):
         if bad in t:errors.append(f'private or wrong site marker {p.name}: {bad}')
+    if p in (checker, timeline):
+        if any(token in t for token in ('data-jd-analytics','cloudflareinsights.com','data-cf-beacon')):
+            errors.append(f'analytics on file reader: {relative}')
+        if any(urlsplit(src).scheme or urlsplit(src).netloc for src in h.scripts):
+            errors.append(f'external script on file reader: {relative}')
+    elif any('save-core.' in link or 'save-targets.' in link or 'save-data.' in link for link in h.links):
+        errors.append(f'unrelated page loads save reader data: {relative}')
+    if p==checker:
+        # Standalone file reader. No Quarto UI, analytics or remote transports.
+        scripts = ['save-data.js', 'save-targets.js', 'save-core.js', 'save-check.js']
+        allowed = ['../assets/'+versions[name] for name in scripts]
+        if re.findall(r'<script defer src="([^"]+)"></script>',t)!=allowed or t.count('<script')!=len(scripts):
+            errors.append('unexpected save checker scripts')
+        if '../assets/'+versions['save-check.css'] not in h.links:
+            errors.append('missing versioned checker stylesheet')
+        policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+        if not any(link.startswith('data:image/png;base64,') for link in h.links):
+            errors.append('missing inline reader icon')
+        if (h.policies != [policy] or t.index(policy) > t.index('<script') or
+            'noindex,nofollow' not in t or '<meta name="referrer" content="no-referrer">' not in t):
+            errors.append('missing save checker privacy restrictions')
+        continue
+    if t.count('class="jd-publication-footer"') != 1:errors.append(f'publication footer {p.name}')
+    if h.ids.count('cursor-style') != 1:errors.append(f'missing cursor switch: {p.name}')
+    if 'class="jd-feedback-slot"' not in t or '__jdFeedbackDialog' not in t:errors.append(f'feedback entry/dialog {p.name}')
+    required = ['jd-cursor.css', 'jd-discussion.css', 'jd-feedback.css', 'guide-lookup.js']
+    if p == timeline:
+        required.extend(['save-data.js','save-core.js','save-targets.js','completion-progress.js','completion-progress.css'])
+    if p == OUT/'index.html':
+        required.extend(['jd-home.css', 'jd-home.js'])
+    linked = set()
+    for link in h.links:
+        u = urlsplit(link)
+        if u.scheme or u.netloc or not u.path.endswith(('.css','.js')): continue
+        asset = (OUT/u.path[1:] if u.path.startswith('/') else p.parent/u.path).resolve()
+        if OUT/'assets' in asset.parents:
+            linked.add(asset.relative_to(OUT/'assets').as_posix())
+    for name in required:
+        if versions.get(name) not in linked:errors.append(f'missing versioned asset {name}: {relative}')
+    for path in linked.difference(versions.values()):
+        errors.append(f'unversioned asset {path}: {relative}')
+    for name in ('jd-discussion-article.js', 'jd-discussion-hub.js'):
+        if name not in versions or f"'/assets/{versions[name]}'" not in t:
+            errors.append(f'missing lazy discussion bundle {name}: {relative}')
+    if f'data-guide-index="{index_version}"' not in t:errors.append(f'stale search index: {relative}')
+    if 'window.__jdQuartoStorage =' not in t or 'window.localStorage.' in t:
+        errors.append(f'unguarded Quarto storage: {relative}')
 locs = [el.text for el in ElementTree.parse(OUT / "sitemap.xml").findall(".//{*}loc")]
-expected_locs = {SITE if p == OUT / "index.html" else SITE + p.relative_to(OUT).as_posix() for p in pages}
+expected_locs = {SITE if p == OUT / "index.html" else SITE + p.relative_to(OUT).as_posix() for p in pages if p!=checker}
 if len(locs) != len(expected_locs) or set(locs) != expected_locs:
     errors.append("sitemap URLs must match canonical pages without duplicates")
 for row in json.loads((OUT/'guide-search.json').read_text()):

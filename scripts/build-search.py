@@ -142,7 +142,10 @@ def page_records(page, href):
 
 
 def rebuild(output):
-    records = []
+    # The isolated checker is static HTML, outside Quarto's article renderer.
+    records = [dict(href="save-check/", name="存档体检", context="时间线补收",
+                    terms="在浏览器中读取 file1.rmmzsave，查看缺项并同步补收进度。",
+                    aliases="存档检测 检查存档 读取存档 导入存档 游戏存档 file1.rmmzsave file1 rmmzsave", day="")]
     for page in sorted(output.rglob("*.html")):
         href = page.relative_to(output)
         if any((Path.cwd() / href.with_suffix(ext)).is_file() for ext in (".md", ".qmd")):

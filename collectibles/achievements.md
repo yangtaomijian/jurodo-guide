@@ -813,9 +813,7 @@ hide-description: true
 
 </details>
 
-### D19 · 野营的灯火 {#day-19}
-
-<details id="a1800" class="kt-read-more achievement-entry" data-day="D19" data-lookup="#1800 在秘密房间里与笹吉培养了感情">
+<details id="a1800" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1800 在秘密房间里与笹吉培养了感情">
 <summary><span class="lookup-name">在秘密房间与笹吉培养了爱</span> <small>#1800 · 束缚情节 · 提前片尾</small></summary>
 
 ::: {.achievement-body}
@@ -829,6 +827,8 @@ hide-description: true
 :::
 
 </details>
+
+### D19 · 野营的灯火 {#day-19}
 
 <details id="a1890" class="kt-read-more achievement-entry" data-day="D19" data-lookup="#1890 在咖喱里混入了熊手的精液">
 <summary><span class="lookup-name">把熊手的精液混入了咖喱</span> <small>#1890</small></summary>
@@ -2043,7 +2043,7 @@ hide-description: true
 
 ## 番外 {#side-stories}
 
-### 十五次午休拜访 {#tanukimaru-visits data-lookup="狸丸的秘密 拜访前置 狸丸 大门前 厕所 #4974"}
+### 十五次午休拜访 {#tanukimaru-visits data-lookup="狸丸的秘密 拜访前置 狸丸 狸丸拜访 狸丸15次 狸丸十五次 15次拜访 狸丸 15次 大门前 厕所 #4974"}
 
 各日从「从午休开始」进入。**趁狸丸在场**去下列地点，把对话读到收尾才会算一次。收齐后，在官方表现规制解除补丁生效的游戏里打开时间线。番外入口在日期列表后方。
 

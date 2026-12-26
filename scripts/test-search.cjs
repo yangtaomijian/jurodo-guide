@@ -57,9 +57,39 @@ assert.deepEqual(Array.from(context.search(rows, 'D27 93%'), x => x.entry.href),
 for (const q of ['进度','解锁条件','D14 条件','D27 百分比','D27 完成度']) {
   assert(!context.search(rows, q).some(x => x.entry.href === displayRule), q); count++;
 }
-for (const q of ['D999 百分比','D27 只有58%','D27 为什么看不到百分比','百分比进度xyz','D27 百分比进度','时间线怎么解锁']) {
+// 17/29 floors to 58%. It now has an exact answer even though there is no dedicated FAQ.
+for (const q of ['D999 百分比','D27 只有59%','D18 99%','D18 差67项','D36 90%','D27 为什么看不到百分比','百分比进度xyz','D27 百分比进度','时间线怎么解锁']) {
   assert.equal(context.search(rows,q).length,0,q); count++;
 }
+const prepared = context.prepareIndex(rows);
+function checkAnswer(query, day, text) {
+  const hit = context.findMatches(prepared,query)[0]?.entry;
+  assert.equal(hit?.href, checklist + '#completion-d' + day,query);
+  assert(hit.context.includes(text),query + ' ' + hit.context);
+  count++;
+}
+checkAnswer('D27 只有58%',27,'17 / 29 项，还差 12 项');
+checkAnswer('Ｄ１８ 卡在９８％',18,'65 / 66 项，还差 1 项');
+checkAnswer('第18天 還差一項',18,'98%');
+checkAnswer('D14 80%',14,'原版中文 80% · 12 / 15 项，还差 3 项；完整剧情 80% · 16 / 20 项，还差 4 项');
+checkAnswer('D14 100%',14,'仍可能未满 20 项');
+checkAnswer('D14 95%',14,'19 / 20 项');
+const totals = [27,30,33,34,23,13,24,27,35,39,21,26,29,15,28,41,10,66,40,29,43,21,19,30,21,31,29,46,27,43,18,29,14,43,10];
+for (const [i,total] of [...totals,20].entries()) {
+  const day = i === 35 ? 14 : i + 1;
+  for(let done=0;done<=total;done++){
+    const ratio = Math.floor(100*done/total);
+    const text = day===14 && done===15 && total===15 ? '至少 15 项' : done+' / '+total+' 项';
+    checkAnswer('D'+day+' '+ratio+'%',day,text);
+  }
+  checkAnswer('D'+day+' 差一项',day,(total-1)+' / '+total+' 项');
+}
+for (const q of ['存档体检','存檔體檢','存档检测','导入存档','file1.rmmzsave']) top(q,'save-check/');
+top('D18 #1800', 'collectibles/achievements.html#a1800');
+for (const q of ['补收进度','导入进度','批量勾选']) top(q,checklist+'#completion-progress');
+for (const q of ['狸丸拜访','狸丸 15次']) top(q,'collectibles/achievements.html#tanukimaru-visits');
+for (const q of ['讨论区','攻略求助']) top(q,'discussions.html');
+for (const q of ['角色徽章','怎么撤回']) top(q,'updates.html#discussion-2026-12-26');
 // Traditional and mixed-script input must preserve the same ranking and URLs.
 for (const [traditional, simplified] of [
   ['為什麼沒有顯示完成度？','为什么没有显示完成度'], ['Ｄ２７ 還差兩項','D27 还差两项'],

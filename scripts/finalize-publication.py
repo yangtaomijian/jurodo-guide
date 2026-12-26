@@ -1,5 +1,6 @@
 """Add canonical links and page-specific sharing URLs to generated pages."""
 from pathlib import Path
+from base64 import b64encode
 import re
 import hashlib
 import json
@@ -13,30 +14,80 @@ def prefer_root_home(match, page_url):
     target = urlsplit(urljoin(page_url, match[3]))
     if target.scheme == "https" and target.netloc == "jurodo.carambi.com" and target.path == "/index.html":
         return match[1] + urlunsplit(("", "", "/", target.query, target.fragment)) + match[2]
+    if target.netloc == "jurodo.carambi.com" and target.path == "/save-check/index.html":
+        return match[1] + urlunsplit(("", "", "/save-check/", target.query, target.fragment)) + match[2]
     return match[0]
 
 root=Path(__file__).resolve().parents[1]/'_site'
-# Content-address changed styles so cached older files cannot mix
-# with newly published HTML. Keep original source filenames unchanged.
-style_versions = {}
-for name in ('jd-discussion.css', 'jd-feedback.css', 'jd-home.css'):
-    source = root/'assets'/name
-    data = source.read_bytes()
-    versioned = f"{source.stem}.{hashlib.sha256(data).hexdigest()[:12]}.css"
-    (source.parent/versioned).write_bytes(data)
-    style_versions[name] = versioned
+assets = root / 'assets'
+sources = root.parent / 'assets'
+# Reuse the existing, independently maintained script fragments. Only the
+# article UI needs the composer. Neither bundle owns the host/API checks.
+def discussion_script(name):
+    fragment = (sources / f'jd-discussion-{name}.html').read_text()
+    script, = re.findall(r'<script>(.*?)</script>', fragment, re.S)
+    return script.strip()
+
+for bundle, parts in [('article', ('expressions', 'badges', 'community', 'ui')),
+                      ('hub', ('badges', 'hub'))]:
+    (assets / f'jd-discussion-{bundle}.js').write_text(
+        '\n'.join(map(discussion_script, parts)) + '\n')
+
+# Keep stable filenames for old links. New pages use content-addressed copies.
+def digest(data):
+    return hashlib.sha256(data).hexdigest()[:12]
+
+def version(source, data):
+    variant = source.with_name(f"{source.stem}.{digest(data)}{source.suffix}")
+    variant.write_bytes(data)
+    return variant.name
+
+versions = {}
+for source in assets.rglob('*'):
+    if source.suffix not in ('.css', '.js') or re.search(r'\.[a-f0-9]{12}\.', source.name):
+        continue
+    versions[source.relative_to(root).as_posix()] = version(source, source.read_bytes())
+
+# Quarto 1.9.38 reads preferences outside try/catch, even on pages with no
+# tabsets. Patch generated copies only, keeping native Storage intact.
+libs = root / 'site_libs'
+for path in ('quarto-html/tabsets/tabsets.js', 'quarto-html/quarto.js', 'quarto-nav/quarto-nav.js'):
+    source = libs / path
+    script = re.sub(r'\b(?:window\.)?localStorage\.', 'window.__jdQuartoStorage.', source.read_text())
+    if path == 'quarto-html/quarto.js':
+        script = script.replace('./tabsets/tabsets.js', './tabsets/' + versions['site_libs/quarto-html/tabsets/tabsets.js'])
+    versions[source.relative_to(root).as_posix()] = version(source, script.encode())
+
+resource = re.compile(r"""(["'](?:[./]*))((?:assets|site_libs)/[\w./-]+\.(?:css|js))(?=["'])""")
+def version_link(match):
+    path = match[2]
+    original = re.sub(r'\.[a-f0-9]{12}(?=\.(css|js)$)', '', path)
+    if original not in versions:
+        return match[0]
+    return match[1] + original.rsplit('/', 1)[0] + '/' + versions[original]
+
+index_version = digest((root/'guide-search.json').read_bytes())
 # Inline the badge catalogue before the synchronous discussion UI starts.
 badges = json.loads((root.parent/'assets/jd-discussion-badges.json').read_text())
 catalog = json.dumps(badges, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
 for page in root.rglob('*.html'):
     text=page.read_text().replace('/* JD_BADGE_CATALOG */ null', catalog)
-    for name, versioned in style_versions.items():
-        text = re.sub(r'(href=["\'][^"\']*assets/)' + re.escape(name) + r'(["\'])',
-                      lambda match: match[1] + versioned + match[2], text)
+    text = resource.sub(version_link, text)
+    text = text.replace('window.localStorage.getItem("quarto-color-scheme"', 'window.__jdQuartoStorage.getItem("quarto-color-scheme"')
+    text = text.replace('window.localStorage.setItem("quarto-color-scheme"', 'window.__jdQuartoStorage.setItem("quarto-color-scheme"')
+    text = re.sub(r'data-guide-index="[^"]*"', f'data-guide-index="{index_version}"', text)
     relative = page.relative_to(root).as_posix()
+    # This guide also accepts local files. Keep the normal discussion UI,
+    # but don't inject the production analytics loader on the reader.
+    if relative == "collectibles/timeline-completion.html":
+        text = re.sub(r'<!-- Cloudflare Web Analytics -->.*?<!-- End Cloudflare Web Analytics -->', '', text, flags=re.S)
     page_url = SITE + relative
     text = ANCHOR_HREF.sub(lambda match: prefer_root_home(match, page_url), text)
     canonical = SITE if relative == "index.html" else page_url
+    if relative == "save-check/index.html":
+        canonical = SITE + "save-check/"
+        icon = b64encode((sources/'favicon-32x32.png').read_bytes()).decode('ascii')
+        text = text.replace('<!-- JD_INLINE_ICON -->', f'<link rel="icon" href="data:image/png;base64,{icon}">')
     text=re.sub(r'<link\s+[^>]*rel=["\']canonical["\'][^>]*>\s*','',text)
     text=re.sub(r'<meta\s+[^>]*property=["\']og:(?:url|type)["\'][^>]*>\s*','',text)
     metadata = (

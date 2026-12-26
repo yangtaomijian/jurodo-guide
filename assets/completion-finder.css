@@ -44,3 +44,10 @@
 @media(max-width:600px){.finder-inline-detail{padding:.5rem .35rem}.finder-detail-actions{gap:.6rem}}
 
 #completion-find-results .finder-toggle-hint{color:var(--kt-link);font-size:.8rem;font-weight:600;margin-top:.45rem}
+#completion-find-results.finder-count { grid-template-columns: minmax(0, 1fr); }
+#quarto-document-content #completion-find-status:has(+ .finder-count:not([hidden])) {
+  color: var(--jd-read-mark);
+  font-weight: 650;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}

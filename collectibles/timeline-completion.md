@@ -7,28 +7,49 @@ toc: false
 百分比栏空白时，先查[完成度显示条件](../mechanics/timeline.md#percent)。
 
 ```{=html}
-<section id="completion-progress" hidden aria-labelledby="progress-title">
-<div class="cp-line"><h2 id="progress-title">补收进度</h2><span id="cp-total" role="status"></span><a id="cp-resume" hidden></a></div>
+<section id="completion-progress" data-catalog="../assets/save-targets.js" data-lookup="同步存档 恢复备份 只看缺项 批量勾选 批量勾选日期 继续补收 继续核对 保存进度 导入进度 导出进度 进度备份 重置进度" hidden aria-labelledby="progress-title">
+<div class="cp-line cp-head"><h2 id="progress-title">补收进度</h2>
+<label class="cp-goal">收集目标<select id="cp-goal"><option value="base">原版中文 · 1014 项</option><option value="full">完整剧情 · 1019 项</option></select></label>
+<a id="cp-resume" hidden></a></div>
+<div id="cp-metrics" class="cp-line"><span>清单已核对　<span id="cp-total" role="status"></span></span><label class="cp-check" id="cp-only-wrap" hidden><input type="checkbox" id="cp-only">只看缺项</label></div>
 <progress id="cp-track" aria-label="已核对的组数"></progress>
-<div class="cp-line"><button id="cp-toggle" type="button" aria-expanded="false" aria-controls="cp-bulk">批量勾选日期</button><button id="cp-reset" type="button" disabled>重置进度</button></div>
+<div id="cp-filter-status" role="status" hidden></div>
+<div class="cp-line cp-menu"><button id="cp-pick" type="button">从游戏存档同步</button><button id="cp-toggle" type="button" aria-expanded="false" aria-controls="cp-bulk">批量勾选日期</button><a href="../save-check/">存档体检</a></div>
+<div id="cp-warning" role="alert" hidden></div>
+<div id="cp-guide">拖入 <b>file1.rmmzsave</b> 或 <b>.json</b> 备份，先预览再确认。</div>
+<div id="cp-storage">进度保存在此浏览器，不上传、不改游戏存档。</div>
+<input type="file" id="cp-file" accept=".rmmzsave,.json,application/json" aria-label="选择游戏存档或进度备份" hidden>
+<div id="cp-transfer" hidden tabindex="-1">
+<strong id="cp-kind"></strong>
+<div id="cp-preview" role="status"></div>
+<div id="cp-loss" hidden><strong></strong><label><input type="checkbox"> 我已核对进度，仍要替换逐项明细</label></div>
+<label id="cp-exact-wrap" class="cp-check" hidden><input id="cp-exact" type="checkbox"><span id="cp-exact-caption"></span></label>
+<details id="cp-changes" hidden><summary>查看勾选变化（含剧透）</summary><div id="cp-diff"></div></details>
+<div class="cp-line"><button type="button" id="cp-replace" hidden>确认同步</button><button type="button" id="cp-dismiss">取消</button></div>
+</div>
 <div id="cp-bulk" hidden>
 <div class="cp-line cp-range"><select id="cp-from" aria-label="起始日期"></select>至<select id="cp-to" aria-label="结束日期"></select><button type="button" id="cp-range">选中这段</button></div>
 <div id="cp-grid" role="group" aria-label="点选单日或整周"></div>
 <div class="cp-line cp-key"><span>✓ 已核对</span><span>◐ 部分核对</span><span>点周次可选整周</span></div>
 <div id="cp-d14" hidden></div>
-<div class="cp-line cp-actions"><button type="button" id="cp-apply" disabled>标为已核对</button><button type="button" id="cp-deselect" disabled>取消选择</button></div>
+<div class="cp-line cp-actions"><button type="button" id="cp-apply" disabled="">标为已核对</button><button type="button" id="cp-deselect" disabled="">取消选择</button></div>
 </div>
 <div class="cp-line" id="cp-receipt" hidden><span id="cp-notice" role="status"></span><button type="button" id="cp-undo">撤销</button></div>
-<div id="cp-storage">仅存于当前浏览器，不关联游戏存档。</div>
+<details id="cp-backup"><summary>备份与恢复进度</summary>
+<div>勾选备份包含勾选和 D14 设置。完整备份还包含逐项明细，可换设备恢复。两种备份都不含游戏存档。</div>
+<div class="cp-line"><button type="button" id="cp-export">导出勾选 (.json)</button><button type="button" id="cp-full-export" hidden>导出完整备份 (.json)</button><button type="button" id="cp-import">恢复备份 (.json)</button><button id="cp-reset" type="button" disabled>重置进度</button></div>
+<div id="cp-history" hidden><span id="cp-history-note"></span> <button type="button" id="cp-recover">预览恢复</button></div>
 <div id="cp-confirm" class="cp-line" hidden><strong>清空全部日期的勾选记录？</strong><button type="button" id="cp-cancel">取消</button><button type="button" id="cp-clear">确认清空</button></div>
+</details>
 </section>
-<section class="completion-finder" aria-labelledby="finder-title">
+<div id="cp-drop" hidden>松开文件，预览存档或进度备份</div>
+<section class="completion-finder" id="completion-finder" data-lookup="完成度反查 反查完成度 百分比反查 还差几项" aria-labelledby="finder-title">
 <h2 id="finder-title">快速查找补收条目</h2>
 <form id="completion-find-form" role="search">
-<div class="finder-query"><label for="completion-find-query">角色、地点或关键词</label><input id="completion-find-query" type="search" placeholder="例如 狸丸、D14、怀石料理" autocomplete="off"></div>
+<div class="finder-query"><label for="completion-find-query">日期与完成度，或角色、地点等关键词</label><input id="completion-find-query" type="search" placeholder="例如 D18 98%、D27 差两项、狸丸" autocomplete="off"></div>
 <div class="finder-scope"><label for="completion-find-week">周次</label><select id="completion-find-week"><option value="">全部</option><option value="1">第 1 周</option><option value="2">第 2 周</option><option value="3">第 3 周</option><option value="4">第 4 周</option><option value="5">第 5 周</option></select><label for="completion-find-day">日期</label><select id="completion-find-day" disabled><option value="">全部日期</option></select><button type="submit">查找</button><button type="button" id="completion-find-reset">清空</button></div>
 </form>
-<div class="finder-shortcuts" aria-label="常用查找"><span>常查：</span><button type="button" data-find="狸丸">狸丸拜访</button><button type="button" data-find="D14">D14 条件</button><button type="button" data-find="剧情缩短">剧情缩短</button></div>
+<div class="finder-shortcuts" aria-label="常用查找"><span>常查：</span><button type="button" data-find="D18 98%">D18 98%</button><button type="button" data-find="狸丸">狸丸拜访</button><button type="button" data-find="D14">D14 条件</button><button type="button" data-find="剧情缩短">剧情缩短</button></div>
 <p id="completion-find-status" role="status" aria-live="polite">选周次后可细选日期，也可直接输入关键词。</p>
 <ul id="completion-find-results" hidden></ul>
 </section>
@@ -1239,5 +1260,7 @@ toc: false
 <link rel="stylesheet" href="../assets/completion-finder.css">
 <link rel="stylesheet" href="../assets/completion-progress.css">
 <script src="../assets/completion-finder.js" defer></script>
+<script src="../assets/save-data.js" defer></script>
+<script src="../assets/save-core.js" defer></script>
 <script src="../assets/completion-progress.js" defer></script>
 ```

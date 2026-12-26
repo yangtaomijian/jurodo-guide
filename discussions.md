@@ -5,4 +5,4 @@ toc: false
 search: false
 ---
 
-<div id="jd-discussion-hub"></div>
+<div id="jd-discussion-hub" data-page-lookup="评论区 讨论区 攻略求助 攻略补充 剧情交流 待解答 全站评论"></div>

@@ -19,6 +19,7 @@
   // preserves labels, order, grouping and links without a separate mobile IA.
   const desktopNav=container.querySelector('.navbar-nav');
   let saved={};try{saved=JSON.parse(localStorage.getItem('jurodo-mobile-nav-groups')||'{}');}catch{}
+  if(!saved || typeof saved!=='object' || Array.isArray(saved))saved={};
   function copyLink(source){const a=create('a','',source.textContent.trim());a.href=source.href;if(source.getAttribute('aria-current')==='page'||(!a.hash&&a.pathname.replace(/index\.html$/, '')===location.pathname.replace(/index\.html$/, '')))a.setAttribute('aria-current','page');return a;}
   for(const item of desktopNav?.children||[]){
     const source=item.querySelector(':scope > a');if(!source)continue;

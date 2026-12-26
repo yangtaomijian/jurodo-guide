@@ -177,6 +177,25 @@
       (localHost ? 'fixture' : stagingHost ? 'staging' : 'production') : 'inactive',
   });
   const context = getContext();
+  // Keep transport and feedback available immediately. The hub and the
+  // article composer use separate scripts built by finalize-publication.
+  function loadDiscussion(target, url) {
+    const script = document.createElement('script');
+    script.src = url;
+    script.onerror = () => {
+      script.remove();
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.textContent = '讨论区加载失败，点击重试';
+      retry.onclick = () => { retry.remove(); loadDiscussion(target, url); };
+      target.append(retry);
+    };
+    document.head.append(script);
+  }
+  const hub = document.getElementById('jd-discussion-hub');
+  if (hub && context && transport?.readSummary) {
+    loadDiscussion(hub, '/assets/jd-discussion-hub.js');
+  }
   if (!context?.pageKey) return;
   const main = document.querySelector('#quarto-content > main#quarto-document-content');
   if (!main || document.getElementById('jd-public-discussion')) return;
@@ -186,5 +205,31 @@
   mount.setAttribute('data-jd-discussion-mount', '');
   mount.dataset.pageKey = context.pageKey;
   main.after(mount);
+  if (!transport) return;
+  mount.hidden = false;
+  let observer, loading = false;
+  function loadArticle() {
+    if (loading) return;
+    loading = true;
+    observer?.disconnect();
+    window.removeEventListener('hashchange', checkHash);
+    window.removeEventListener('popstate', checkHash);
+    loadDiscussion(mount, '/assets/jd-discussion-article.js');
+  }
+  function checkHash() {
+    if (/^#(?:jd-comment-|jd-public-discussion(?:$|-)|jd-discussion-)/.test(location.hash)) loadArticle();
+  }
+  checkHash();
+  if (loading) return;
+  if (!('IntersectionObserver' in window)) return loadArticle();
+  window.addEventListener('hashchange', checkHash);
+  window.addEventListener('popstate', checkHash);
+  // The collapsed checklist can put comments inside the usual preload
+  // window before the player has even opened the local file picker.
+  const lead = context.pageKey === 'collectibles.timeline-completion' ? 160 : Math.round(window.innerHeight * 1.5);
+  observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) loadArticle();
+  }, {rootMargin: lead + 'px 0px'});
+  observer.observe(mount);
 })();
 </script>

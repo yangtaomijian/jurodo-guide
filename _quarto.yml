@@ -16,6 +16,12 @@ project:
   resources:
     - assets/cursors/
     - assets/ending-layout.css
+    - save-check/index.html
+    - assets/save-data.js
+    - assets/save-targets.js
+    - assets/save-core.js
+    - assets/save-check.js
+    - assets/save-check.css
     - assets/completion-progress.js
     - assets/completion-progress.css
     - assets/completion-finder.js
@@ -82,6 +88,8 @@ website:
             href: collectibles/gallery.md
           - text: 时间线 100% 补收
             href: collectibles/timeline-completion.md
+          - text: 存档体检
+            href: save-check/index.html
       - text: 机制
         menu:
           - text: 时间线
@@ -122,6 +130,7 @@ format:
       - assets/jd-reading.css
       - assets/jd-cursor.css
     include-in-header:
+      - assets/jd-storage.html
       - assets/jd-cursor.html
       - assets/jd-discussion-config.html
       - text: |
@@ -135,10 +144,5 @@ format:
       - assets/jd-discussion-remote.html
       - assets/jd-discussion-runtime.html
       - assets/jd-share.html
-      - assets/jd-discussion-expressions.html
-      - assets/jd-discussion-badges.html
-      - assets/jd-discussion-community.html
-      - assets/jd-discussion-ui.html
-      - assets/jd-discussion-hub.html
       - assets/jd-feedback-ui.html
     anchor-sections: false

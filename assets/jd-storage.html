@@ -1,0 +1,21 @@
+<script>
+// Only Quarto preferences may fall back to page memory. Progress and discussion
+// identities must still be able to detect when persistence is unavailable.
+window.__jdQuartoStorage = (() => {
+  const fallback = new Map();
+  return {
+    getItem(key) {
+      if (fallback.has(key)) return fallback.get(key);
+      try { return localStorage.getItem(key); } catch { return null; }
+    },
+    setItem(key, value) {
+      try { localStorage.setItem(key, value); fallback.delete(key); }
+      catch { fallback.set(key, String(value)); }
+    },
+    removeItem(key) {
+      try { localStorage.removeItem(key); fallback.delete(key); }
+      catch { fallback.set(key, null); }
+    }
+  };
+})();
+</script>

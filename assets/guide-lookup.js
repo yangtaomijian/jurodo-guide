@@ -3,6 +3,8 @@ const stages = Array.from(article?.querySelectorAll(".day-stages a") ?? []);
 const header = document.getElementById("quarto-header");
 const home = header.querySelector(".navbar-brand");
 const siteRoot = new URL("./", home.href);
+const guideIndexURL = new URL("guide-search.json", siteRoot);
+if (document.currentScript.dataset.guideIndex) guideIndexURL.searchParams.set("v", document.currentScript.dataset.guideIndex);
 const navTools = header.querySelector(".quarto-navbar-tools");
 
 const themeToggle = navTools.querySelector(".quarto-color-scheme-toggle");
@@ -14,15 +16,15 @@ if (themeToggle) {
     themeToggle.title = label;
     themeToggle.setAttribute("aria-label", label);
     try {
-      autoTheme.setAttribute("aria-pressed", String(localStorage.getItem(themePreference) === null));
+      autoTheme.setAttribute("aria-pressed", String(window.__jdQuartoStorage.getItem(themePreference) === null));
     } catch {
       autoTheme.setAttribute("aria-pressed", "true");
     }
   };
   autoTheme.addEventListener("click", () => {
     try {
-      if (localStorage.getItem(themePreference) === null) return;
-      localStorage.removeItem(themePreference);
+      if (window.__jdQuartoStorage.getItem(themePreference) === null) return;
+      window.__jdQuartoStorage.removeItem(themePreference);
     } catch {
       return;
     }
@@ -280,7 +282,7 @@ function prepareIndex(entries) {
 }
 
 function loadIndex() {
-  indexPromise ??= fetch(new URL("guide-search.json", siteRoot))
+  indexPromise ??= fetch(guideIndexURL)
     .then((response) => {
       if (!response.ok) throw new Error("Search index unavailable");
       return response.json();
@@ -293,7 +295,67 @@ function loadIndex() {
   return indexPromise;
 }
 
+// Shared with the checklist finder. Only interpret complete date + count queries.
+function completionQuery(value, selectedDay = "") {
+  const text = normalize(value).replace(/^为什么\s*/, "").replace(/\?$/, "")
+    .replace(/^第?\s*(\d+)\s*天/, "d$1 ");
+  const date = text.match(/^d\s*0*(\d+)/);
+  const day = date ? "D" + date[1] : selectedDay;
+  if (!day) return null;
+  const rest = text.slice(date?.[0].length || 0).replace(/\s/g, "").replace(/^(?:完成度|进度|百分比)/, "");
+  const percent = rest.match(/^(卡在|卡|只有|还停在|停在|是)?(\d{1,3})%(?:怎么办|还差几项|差几项|怎么补)?$/);
+  if (percent) return { day, percent: Number(percent[2]), stuck: !!percent[1]?.startsWith("卡") };
+  const missing = rest.match(/^(?:还)?(?:差|少|缺|漏了?)(\d{1,3}|[一二两三四五六七八九十])(?:个)?项(?:怎么办|怎么补)?$/);
+  if (!missing) return null;
+  const number = missing[1].replace("两", "二");
+  return { day, missing: /^\d+$/.test(number) ? Number(number) : "零一二三四五六七八九十".indexOf(number) };
+}
+
+function completionAnswer(request, title) {
+  // The two views use the same day heading. Never count checklist groups as game items.
+  const totals = title.normalize("NFKC").match(/([\d/]+)\s*项$/)?.[1].split("/").map(Number);
+  if (!totals) return null;
+  const lines = [];
+  for (const [index, total] of totals.entries()) {
+    const done = request.missing == null ? Math.ceil(request.percent * total / 100) : total - request.missing;
+    const percent = Math.floor(done * 100 / total);
+    if (done < 0 || done > total || (request.percent != null && percent !== request.percent)) continue;
+    const mode = totals.length === 1 ? "" : index ? "完整剧情 " : "原版中文 ";
+    if (mode && !index && percent === 100) {
+      lines.push("原版中文 100% 代表至少 15 项，切回中文后仍可能未满 20 项");
+    } else {
+      lines.push(mode + percent + "% · " + done + " / " + total + " 项" +
+        (done === total ? "，已满" : "，还差 " + (total - done) + " 项"));
+    }
+  }
+  return lines.join("；");
+}
+
+function completionMismatch(request) {
+  if (!/^D([1-9]|[12]\d|3[0-5])$/.test(request.day)) return "请输入 D1 到 D35 之间的日期。";
+  if (request.percent > 100) return "计数可能超过当天总数。超过 100% 时不推算缺项，请查看「日期完成度」。";
+  return request.day + " 的清单与这个数值不匹配，请核对日期、百分比和游戏版本。";
+}
+
 function findMatches(entries, query) {
+  const request = completionQuery(query);
+  if (request) {
+    const href = "collectibles/timeline-completion.html#completion-" + request.day.toLowerCase();
+    const day = entries.find(entry => entry.href === href);
+    const answer = day && completionAnswer(request, day.name);
+    if (!answer) return [];
+    const matches = [{ entry: { ...day, context: answer + " · 查看补收清单" }, score: 5 }];
+    if (request.day === "D27" && (request.percent === 93 || request.missing === 2)) {
+      const faq = entries.find(entry => entry.href === href + "-93");
+      if (faq) {
+        const first = request.stuck || request.missing === 2;
+        const hit = { entry: { ...faq, context: answer + " · 优先核对" }, score: first ? 6 : 4 };
+        if (first) matches.unshift(hit);
+        else matches.push(hit);
+      }
+    }
+    return matches;
+  }
   // Accept the date forms players type, without changing displayed guide text.
   query = query.replace(/第?\s*0*(\d+)\s*天/g, "d$1")
     .replace(/\bd0+(\d+)\b/g, "d$1")
@@ -371,7 +433,9 @@ async function updateResults() {
     if (matches.length > resultLimit) {
       status.textContent = "找到 " + matches.length + " 项，显示前 " + resultLimit + " 项。可加日期缩小范围。";
     } else {
-      status.textContent = matches.length ? "找到 " + matches.length + " 项" : "没有找到。试试游戏原话或日期。";
+      const request = !matches.length && completionQuery(query);
+      status.textContent = matches.length ? "找到 " + matches.length + " 项" :
+        request ? completionMismatch(request) : "没有找到。试试游戏原话或日期。";
     }
   } catch {
     if (version === queryVersion && dialog.open) status.textContent = "暂时无法搜索，请重试。";
