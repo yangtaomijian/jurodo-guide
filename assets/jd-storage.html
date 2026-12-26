@@ -18,4 +18,13 @@ window.__jdQuartoStorage = (() => {
     }
   };
 })();
+// Match Quarto's initial choice before first paint, including blocked storage.
+{
+  const pref = location.protocol === "file:" ? null : window.__jdQuartoStorage.getItem("quarto-color-scheme");
+  const dark = document.querySelector('link#quarto-bootstrap[data-mode="dark"]');
+  if (dark && (pref === "alternate" || (pref === null && matchMedia("(prefers-color-scheme: dark)").matches))) {
+    dark.setAttribute("blocking", "render");
+    dark.rel = "stylesheet";
+  }
+}
 </script>

@@ -1,25 +1,44 @@
-:root{color-scheme:light;--bg:#faf8f3;--fg:#292722;--dim:#655e54;--line:#dcd5cb;--panel:#fffefa;--accent:#77471f;--on:#fff;--tint:#f3e8d6;--ok:#31715d;--warn:#9d451e}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}
-:root[data-theme=dark]{color-scheme:dark}
-:root{--bg:light-dark(#faf8f3,#1c1c1b);--fg:light-dark(#292722,#f6f2e8);--dim:light-dark(#655e54,#c1bcb3);--line:light-dark(#dcd5cb,#4c4841);--panel:light-dark(#fffefa,#262521);--accent:light-dark(#77471f,#e5be81);--on:light-dark(white,#211a11);--tint:light-dark(#f3e8d6,#393025);--ok:light-dark(#31715d,#8dc9b6);--warn:light-dark(#9d451e,#f2a37d)}
+/* Use the guide's reading palette and navigation without Bootstrap or third-party scripts. */
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
-header{border-bottom:1px solid var(--line)}
-header>div,main{width:min(910px,92%);margin:auto}
-header>div,nav,.headline,.toolbar,#views,.help,#drop{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-header>div,.headline,.toolbar{justify-content:space-between}
-header>div{min-height:70px}
+body.nav-fixed{
+  --bg:var(--jd-read-paper);--fg:var(--jd-read-ink);--dim:var(--jd-read-ink2);
+  --line:var(--jd-read-fine);--accent:var(--jd-read-link);--panel:#fffefa;
+  --on:white;--tint:#f3e8d6;--ok:#31715d;--warn:#9d451e;
+  --kt-font-editorial:var(--jd-read-roman);--kt-link:var(--accent);
+  --kt-text:var(--fg);--kt-heading:var(--jd-read-deep);--kt-border:var(--line);
+  --kt-surface:var(--bg);--kt-accent:var(--accent);--kt-radius-sm:.3rem;--kt-radius-md:.5rem;
+  --kt-shadow-panel:0 .4rem 1.15rem rgb(48 46 41 / 12%);
+  --kt-surface-raised:var(--panel);--kt-accent-soft:var(--tint);
+  --kt-border-strong:var(--line);--kt-bg:var(--bg);--kt-text-muted:var(--dim);
+  --kt-surface-muted:var(--jd-read-wash);--kt-focus:var(--accent);
+  margin:0;font:16px/1.65 var(--jd-read-sans);font-variant-numeric:tabular-nums;
+  display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;
+}
+body.quarto-dark{color-scheme:dark;--panel:#262521;--on:#211a11;--tint:#393025;--ok:#8dc9b6;--warn:#f2a37d}
+html{scroll-padding-top:calc(var(--jd-mobile-header-height,72px) + 12px)}
+#quarto-header{position:sticky;top:0;z-index:1043}
+.navbar-container,.navbar-nav{display:flex;align-items:center}
+.navbar-nav,.dropdown-menu{list-style:none;margin:0;padding:0}
+.navbar-nav a,.navbar-brand{text-decoration:none}
+.dropdown{position:relative}
+.dropdown-toggle::after{content:"";border:5px solid transparent;border-top-color:currentColor;margin:6px 0 0 5px}
+.dropdown-menu{position:absolute;top:100%;display:none;width:max-content}
+.dropdown-toggle[aria-expanded=true]+.dropdown-menu,.dropdown-item{display:block}
+#quarto-header .quarto-color-scheme-toggle .bi::before{content:""}
+.jd-mobile-trigger .bi::before{content:"☰";font-style:normal}
+.jd-mobile-trigger{line-height:1}
+.jd-mobile-panel a{font-weight:600}
+.jd-mobile-panel[hidden]{display:none}
+@media(max-width:991.98px){.navbar-nav{display:none}}
+main{width:min(926px,calc(100% - 44px));margin:0 auto;padding:clamp(24px,5vh,55px) 0 60px}
+.headline,.toolbar,#views,.help,#drop,.file-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.headline,.toolbar{justify-content:space-between}
 a,summary{color:var(--accent);text-underline-offset:4px;cursor:pointer}
-nav a,.brand{text-decoration:none;font-weight:600}
-.brand,h1{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.25;color:var(--fg)}
-.brand{font-size:24px}
-.brand small{font:600 13px system-ui;color:var(--dim)}
-main{padding:clamp(24px,5vh,55px) 0 70px}
-.eyebrow{font-weight:600;font-size:14px;color:var(--accent);letter-spacing:.06em}
-h1{font-size:clamp(34px,5vw,46px);margin:9px 0}
+h1{font:600 clamp(1.74rem,3.7vw,2.45rem)/1.27 var(--jd-read-roman);color:var(--jd-read-deep);margin:9px 0}
+footer{margin-top:auto;border-top:1px solid var(--line);background:var(--jd-read-wash);padding:22px;text-align:center;font-size:14px;color:var(--dim)}
 h2,h3,p{margin:0}
 h2{font-size:23px}
-p,#summary,#total,.ratio,li span{color:var(--dim)}
+p,#summary,#total,.ratio,main li span{color:var(--dim)}
 .intro{font-size:17px}
 button{color:var(--accent);background:var(--panel);border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:600;cursor:pointer;padding:7px 17px;min-height:42px}
 button:hover{border-color:var(--accent)}
@@ -27,7 +46,9 @@ button:hover{border-color:var(--accent)}
 #theme{font-size:23px;padding:0 8px;background:none;border:0}
 #drop{background:var(--panel);border:1px dashed var(--accent);border-radius:14px;padding:25px;gap:14px;margin:26px 0 14px}
 #drop svg{color:var(--accent)}
-#drop div{flex:auto}
+#drop>div:first-of-type{flex:1 1 300px}
+.file-actions{gap:10px}
+.file-actions button:disabled{opacity:.6;cursor:wait}
 #drop strong{font-size:18px}
 #drop p,.help,#note,.detail,#status{font-size:15px}
 #drop.hover{background:var(--tint)}
@@ -56,21 +77,21 @@ progress::-moz-progress-bar{background:currentColor}
 .check progress{color:var(--warn)}
 article>a,article details{display:inline-block;margin:8px 22px 0 0;font-size:15px}
 article details[open]{display:block;margin-right:0}
-ul{list-style:none;margin:10px 0 0;padding:6px 16px;background:var(--panel);border-radius:10px}
-ul li{display:flex;gap:4px 24px;flex-wrap:wrap;padding:9px 0}
-ul li+li{border-top:1px solid var(--line)}
-li span{min-width:9em}
+main ul{list-style:none;margin:10px 0 0;padding:6px 16px;background:var(--panel);border-radius:10px}
+main ul li{display:flex;gap:4px 24px;flex-wrap:wrap;padding:9px 0}
+main ul li+li{border-top:1px solid var(--line)}
+main li span{min-width:9em}
 @media(max-width:620px){
- header>div{min-height:58px;gap:4px}nav{gap:4px}.brand small{display:none}
+
  #drop{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px;margin-top:18px}
- #drop svg{display:none}#drop div{grid-column:1/-1}button{padding:7px}
+ #drop svg{display:none}#drop div{grid-column:1/-1}.file-actions button{flex:1;white-space:nowrap}button{padding:7px}
  .line{grid-template-columns:auto auto auto 1fr;gap:6px 10px;font-size:14px}
  .line progress{grid-row:2;grid-column:1/-1;height:5px}
  .line strong{font-size:14px}
  #views button{font-size:15px;padding:6px 8px}
  .toolbar{gap:4px}#total{font-size:14px}
  article{padding:15px 1px}article>a,article details{margin-right:10px}
- li span{width:100%}
+ main li span{width:100%}
 }
 
 .steps{counter-reset:step;list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px}
@@ -78,7 +99,7 @@ li span{min-width:9em}
 .steps li::before{content:counter(step);display:inline-grid;place-items:center;width:23px;height:23px;background:var(--tint);color:var(--accent);border-radius:50%;margin-right:7px;font-weight:600}
 code{font:600 .94em ui-monospace,monospace;color:var(--accent)}
 #drop{margin-top:18px;padding:20px}
-#drop strong{font-size:17px}
+#drop strong{font-size:17px;text-wrap:balance}
 .help details[open]{background:var(--panel);padding:12px 16px;border-radius:8px}
 .help strong{color:var(--fg)}
 .jump,.goal{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
@@ -97,10 +118,10 @@ article:focus{outline:2px solid var(--accent);outline-offset:3px;border-radius:4
   .jump{gap:6px}
   #goal-note{flex-basis:100%}
   #sort,#jump{padding:6px;font-size:14px}
-  li span{min-width:0}
+  main li span{min-width:0}
 }
 [hidden]{display:none!important}
-.has-report .steps,.has-report .intro,.has-report #drop svg,.has-report #drop div{display:none}
+.has-report .steps,.has-report .intro,.has-report #drop svg,.has-report #drop>div:first-of-type{display:none}
 .has-report #drop{margin:0;padding:0;border:none;background:none;gap:9px}
 .has-report main{padding-top:26px}
 .has-report #choose{background:var(--panel);color:var(--accent);border-color:var(--line)}
@@ -123,7 +144,7 @@ article:focus{outline:2px solid var(--accent);outline-offset:3px;border-radius:4
 #receipt a,#current-link{font-weight:650}
 @media(min-width:680px){
  .has-report main{display:grid;grid-template-columns:1fr auto}
- .has-report #drop{grid-column:2;grid-row:1/3}
+ .has-report #drop{grid-column:2;grid-row:1}
  .has-report main>:is(#receipt,#status,#report){grid-column:1/-1;min-width:0}
 }
 @media(max-width:640px){

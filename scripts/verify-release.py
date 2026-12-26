@@ -21,7 +21,7 @@ class Page(HTMLParser):
             self.policies.append(a.get('content',''))
         if tag=='script':self.scripts.append(a.get('src') or '')
         if 'id' in a:self.ids.append(a['id'])
-        for key in ('href','src','data-catalog'):
+        for key in ('href','src','data-catalog','data-converter'):
             if a.get(key):self.links.append(a[key])
         if tag=='link' and a.get('rel')=='canonical':self.canonical.append(a.get('href'))
 for f in OUT.rglob('.DS_Store'):f.unlink()
@@ -55,6 +55,23 @@ for source in (OUT/'assets').rglob('*'):
 checker = OUT/'save-check/index.html'
 timeline = OUT/'collectibles/timeline-completion.html'
 if checker not in pages:errors.append('missing save checker')
+# The WOFF subset is built with fontTools.subset from Quarto's bundled
+# bootstrap-icons.woff using the code points in guide-icons.css. Catch
+# new icon classes and changes to upstream mappings before publishing.
+icons = (OUT/'assets/guide-icons.css').read_text()
+upstream = (OUT/'site_libs/bootstrap/bootstrap-icons.css').read_text()
+icon_rules = {line.split('::')[0][1:]: line for line in icons.splitlines() if line.startswith('.bi-')}
+if not icon_rules or not all(rule in upstream for rule in icon_rules.values()):
+    errors.append('check Bootstrap icon subset against upstream')
+font = OUT/'assets/fonts/bootstrap-icons-1.13.1-guide.woff'
+if not font.is_file() or font.name not in icons or not font.read_bytes().startswith(b'wOFF'):
+    errors.append('missing guide icon font')
+used_icons = set()
+for source in OUT.rglob('*'):
+    if source.suffix in ('.html', '.js', '.css') and source.name != 'bootstrap-icons.css' and not source.name.startswith('guide-icons.'):
+        used_icons.update(re.findall(r'(?<![\w-])bi-[a-z0-9-]+\b', source.read_text()))
+if used_icons.difference(icon_rules):
+    errors.append(f'extend guide icon subset: {sorted(used_icons.difference(icon_rules))}')
 # The target catalogue is lazy-loaded, so the HTML link walk cannot see these IDs.
 def catalogue(script, name):
     source=(OUT/'assets'/script).read_text()
@@ -100,13 +117,17 @@ for p,h in pages.items():
     elif any('save-core.' in link or 'save-targets.' in link or 'save-data.' in link for link in h.links):
         errors.append(f'unrelated page loads save reader data: {relative}')
     if p==checker:
-        # Standalone file reader. No Quarto UI, analytics or remote transports.
-        scripts = ['save-data.js', 'save-targets.js', 'save-core.js', 'save-check.js']
+        # Share local navigation only. No analytics or remote transports.
+        scripts = ['jd-mobile-shell.js', 'save-data.js', 'save-targets.js', 'save-core.js', 'save-check.js']
         allowed = ['../assets/'+versions[name] for name in scripts]
         if re.findall(r'<script defer src="([^"]+)"></script>',t)!=allowed or t.count('<script')!=len(scripts):
             errors.append('unexpected save checker scripts')
-        if '../assets/'+versions['save-check.css'] not in h.links:
-            errors.append('missing versioned checker stylesheet')
+        for css in ('kt-publication.css','guide.css','jd-mobile-shell.css','jd-reading.css','save-check.css'):
+            if '../assets/'+versions[css] not in h.links:
+                errors.append('missing versioned checker stylesheet: '+css)
+        if ('navbar-brand-container' not in t or 'kt-search-launcher' not in h.ids
+            or re.search(r'<[^>]+\son\w+\s*=', t, re.I)):
+            errors.append('invalid checker navigation or inline event handler')
         policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
         if not any(link.startswith('data:image/png;base64,') for link in h.links):
             errors.append('missing inline reader icon')
@@ -117,7 +138,11 @@ for p,h in pages.items():
     if t.count('class="jd-publication-footer"') != 1:errors.append(f'publication footer {p.name}')
     if h.ids.count('cursor-style') != 1:errors.append(f'missing cursor switch: {p.name}')
     if 'class="jd-feedback-slot"' not in t or '__jdFeedbackDialog' not in t:errors.append(f'feedback entry/dialog {p.name}')
-    required = ['jd-cursor.css', 'jd-discussion.css', 'jd-feedback.css', 'guide-lookup.js']
+    required = ['jd-cursor.css', 'jd-discussion.css', 'jd-feedback.css', 'guide-lookup.js', 'guide-icons.css', 'vendor/opencc-js/t2cn.js']
+    if not re.search(r'bootstrap-dark-[a-f0-9]+\.min\.css" rel="disabled-stylesheet"', t):
+        errors.append(f'missing lazy dark stylesheet: {relative}')
+    if sum('/vendor/opencc-js/' in src for src in h.scripts) != int(p == timeline):
+        errors.append(f'unexpected search converter loading: {relative}')
     if p == timeline:
         required.extend(['save-data.js','save-core.js','save-targets.js','completion-progress.js','completion-progress.css'])
     if p == OUT/'index.html':

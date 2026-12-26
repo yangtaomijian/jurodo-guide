@@ -288,10 +288,57 @@
   $('file').onchange=()=>read($('file').files);
   $('sample').onclick=()=>{clearResults();show(example(),true)};
   $('clear').onclick=()=>{clearResults('结果已清除。');progressSync.receiptState();$('choose').focus()};
-  $('theme').onclick=()=>{
-    const root=document.documentElement;
-    root.dataset.theme=getComputedStyle(root).colorScheme==='dark'?'light':'dark';
-  };
+  $('choose').disabled=$('sample').disabled=false;
+
+  // Use the same preference as Quarto. Changing mode must not reload a report.
+  const themeKey='quarto-color-scheme',system=matchMedia('(prefers-color-scheme: dark)');
+  let preference=null;
+  function paintTheme(){
+    const dark=preference===null?system.matches:preference==='alternate';
+    document.body.classList.toggle('quarto-dark',dark);
+    $('theme').title=dark?'切换至浅色模式':'切换至深色模式';
+    $('theme').setAttribute('aria-label',$('theme').title);
+    $('guide-theme-auto').setAttribute('aria-pressed',String(preference===null));
+  }
+  function readTheme(){
+    try{preference=localStorage.getItem(themeKey)}catch{}
+    paintTheme();
+  }
+  function setTheme(value){
+    preference=value;
+    try{if(value===null)localStorage.removeItem(themeKey);else localStorage.setItem(themeKey,value)}catch{}
+    paintTheme();
+  }
+  readTheme();
+  $('theme').onclick=()=>setTheme(document.body.classList.contains('quarto-dark')?'default':'alternate');
+  $('guide-theme-auto').onclick=()=>setTheme(null);
+  window.addEventListener('storage',e=>{if(e.key===themeKey||e.key===null)readTheme()});
+  window.addEventListener('pageshow',readTheme);
+  system.addEventListener('change',paintTheme);
+
+  // The reader has the guide's navigation markup but no Bootstrap runtime.
+  const header=$('quarto-header');
+  let expanded;
+  function closeMenu(){
+    expanded?.setAttribute('aria-expanded','false');
+    expanded=null;
+  }
+  header.querySelector('.dropdown-item[href="/save-check/"]')?.setAttribute('aria-current','page');
+  for(const toggle of header.querySelectorAll('.dropdown-toggle')){
+    toggle.setAttribute('role','button');
+    toggle.onclick=e=>{
+      e.preventDefault();
+      const open=toggle!==expanded;
+      closeMenu();
+      if(open){expanded=toggle;toggle.setAttribute('aria-expanded','true')}
+    };
+    toggle.onkeydown=e=>{if(e.key===' '){e.preventDefault();toggle.click()}};
+  }
+  function outside(e){if(!expanded?.parentNode.contains(e.target))closeMenu()}
+  document.addEventListener('click',outside);
+  document.addEventListener('focusin',outside);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&expanded){expanded.focus();closeMenu()}});
+  window.addEventListener('pagehide',closeMenu);
   for(const b of $('views').children) b.onclick=()=>filter(b.dataset.view);
   window.addEventListener('pagehide',()=>clearResults());
   window.ondragover=e=>{e.preventDefault();$('drop').classList.add('hover')};

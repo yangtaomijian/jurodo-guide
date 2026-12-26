@@ -72,6 +72,11 @@ badges = json.loads((root.parent/'assets/jd-discussion-badges.json').read_text()
 catalog = json.dumps(badges, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
 for page in root.rglob('*.html'):
     text=page.read_text().replace('/* JD_BADGE_CATALOG */ null', catalog)
+    text = text.replace('site_libs/bootstrap/bootstrap-icons.css', 'assets/guide-icons.css')
+    # Quarto enables the alternate sheet by switching its rel. Defer the
+    # large dark layer on light pages, retaining its original cascade order.
+    text = re.sub(r'(<link href="[^"]*/bootstrap-dark-[a-f0-9]+\.min\.css" )rel="stylesheet"',
+                  r'\1rel="disabled-stylesheet"', text)
     text = resource.sub(version_link, text)
     text = text.replace('window.localStorage.getItem("quarto-color-scheme"', 'window.__jdQuartoStorage.getItem("quarto-color-scheme"')
     text = text.replace('window.localStorage.setItem("quarto-color-scheme"', 'window.__jdQuartoStorage.setItem("quarto-color-scheme"')
@@ -82,12 +87,18 @@ for page in root.rglob('*.html'):
     if relative == "collectibles/timeline-completion.html":
         text = re.sub(r'<!-- Cloudflare Web Analytics -->.*?<!-- End Cloudflare Web Analytics -->', '', text, flags=re.S)
     page_url = SITE + relative
-    text = ANCHOR_HREF.sub(lambda match: prefer_root_home(match, page_url), text)
     canonical = SITE if relative == "index.html" else page_url
     if relative == "save-check/index.html":
         canonical = SITE + "save-check/"
+        # Both pages sit one level below the site root. Reuse only the
+        # generated navigation links, leaving Quarto scripts and tools behind.
+        if '<!-- JD_GUIDE_LINKS -->' in text:
+            guide = (root/'collectibles/timeline-completion.html').read_text()
+            links, = re.findall(r'(<div class="navbar-brand-container\b.*?</ul>)\s*<div class="quarto-navbar-tools"', guide, re.S)
+            text = text.replace('<!-- JD_GUIDE_LINKS -->', links)
         icon = b64encode((sources/'favicon-32x32.png').read_bytes()).decode('ascii')
         text = text.replace('<!-- JD_INLINE_ICON -->', f'<link rel="icon" href="data:image/png;base64,{icon}">')
+    text = ANCHOR_HREF.sub(lambda match: prefer_root_home(match, page_url), text)
     text=re.sub(r'<link\s+[^>]*rel=["\']canonical["\'][^>]*>\s*','',text)
     text=re.sub(r'<meta\s+[^>]*property=["\']og:(?:url|type)["\'][^>]*>\s*','',text)
     metadata = (

@@ -8,20 +8,30 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <!-- JD_INLINE_ICON -->
 <title>存档体检 · 兽劳动攻略</title>
+<link rel="stylesheet" href="../assets/kt-publication.css">
+<link rel="stylesheet" href="../assets/guide.css">
+<link rel="stylesheet" href="../assets/jd-mobile-shell.css">
+<link rel="stylesheet" href="../assets/jd-reading.css">
 <link rel="stylesheet" href="../assets/save-check.css">
+<script defer src="../assets/jd-mobile-shell.js"></script>
 <script defer src="../assets/save-data.js"></script>
 <script defer src="../assets/save-targets.js"></script>
 <script defer src="../assets/save-core.js"></script>
 <script defer src="../assets/save-check.js"></script>
 </head>
-<body>
-<header><div><a href="../" class="brand">兽劳动 <small>攻略 · 1.3.1</small></a>
-<nav><a href="../collectibles/timeline-completion.html#completion-progress">补收清单</a>
-<button id="theme" aria-label="切换深浅模式">◐</button></nav></div></header>
-<main>
-<div class="eyebrow">时间线补收　/　游戏 1.3.1</div>
-<h1>存档体检</h1>
-<p class="intro">查漏掉的选项、午休地点和成就，也可以把结果带到补收清单。</p>
+<body class="nav-fixed">
+<header id="quarto-header">
+<nav class="navbar" aria-label="主导航"><div class="navbar-container">
+<!-- JD_GUIDE_LINKS -->
+<div class="quarto-navbar-tools">
+<button id="theme" class="quarto-color-scheme-toggle" aria-label="切换深浅模式"><i class="bi"></i></button>
+<button id="guide-theme-auto" class="guide-nav-tool" title="自动跟随系统外观">自动</button>
+<a id="kt-search-launcher" class="guide-nav-tool" href="../guide/index.html#kt-search-launcher" target="_blank" rel="noopener noreferrer" title="在新标签页搜索攻略" aria-label="在新标签页搜索攻略">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6.4"/><path d="M13 13l5.6 5.6" stroke-width="2"/></svg></a>
+</div></div></nav></header>
+<main id="reader">
+<h1 class="title">存档体检</h1>
+<p class="intro">查漏掉的选项、午休地点和成就，也可以把结果带到<a href="../collectibles/timeline-completion.html#completion-progress">补收清单</a>。</p>
 <ol class="steps">
 <li>回到游戏时间线，点右上角保存。</li>
 <li>打开游戏文件夹里的 <code>save</code>。</li>
@@ -29,10 +39,10 @@
 </ol>
 <section id="drop">
 <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5h21l5 5v21H5zM11 5v9h13V5M11 31V20h14v11M20 8v3M15 24h6" stroke-linejoin="round"/></svg>
-<div><strong>只选 <code>file1</code>，不要选 <code>config</code> 或 <code>global</code>。</strong><p>可直接拖到这里。本页读取，不上传、不改存档。按 1.3.1 清单核对，兼容 1.3.0 的收集记录。</p></div>
+<div><strong>只选 <code>file1</code>，跳过 <code>config</code> 和 <code>global</code></strong><p>也可以拖到这里。只在本页读取，不上传、不改写存档。</p></div>
 <input type="file" accept=".rmmzsave" hidden id="file">
-<button id="choose" class="primary">选择存档</button>
-<button id="sample">体验示例</button>
+<div class="file-actions"><button id="choose" class="primary" disabled>选择存档</button>
+<button id="sample" disabled>体验示例</button></div>
 </section>
 <div class="help" id="help">
 <details id="find"><summary>存档在哪？三个文件怎么选？</summary>
@@ -104,4 +114,9 @@
 <p id="note">补完后，回游戏时间线保存，再选一次最新的进度文件。</p>
 </section>
 <noscript>需要启用 JavaScript 才能在浏览器内读取存档。</noscript>
-</main></body></html>
+</main>
+<footer class="jd-publication-footer">
+<p>非官方中文玩家攻略 · 兽劳动 1.3.1</p>
+<div>由 <a href="https://carambi.com/zh/" target="_blank" rel="noopener noreferrer">Carambi</a> 维护　<a href="../collectibles/timeline-completion.html#completion-progress">补收清单</a>　<a href="#">↑ 返回顶部</a></div>
+</footer>
+</body></html>

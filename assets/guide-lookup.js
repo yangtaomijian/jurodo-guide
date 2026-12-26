@@ -4,6 +4,7 @@ const header = document.getElementById("quarto-header");
 const home = header.querySelector(".navbar-brand");
 const siteRoot = new URL("./", home.href);
 const guideIndexURL = new URL("guide-search.json", siteRoot);
+const converterURL = document.currentScript.dataset.converter;
 if (document.currentScript.dataset.guideIndex) guideIndexURL.searchParams.set("v", document.currentScript.dataset.guideIndex);
 const navTools = header.querySelector(".quarto-navbar-tools");
 
@@ -265,10 +266,29 @@ navTools.append(launcher);
 launcher.hidden = false;
 
 // Fold both index text and queries; never rewrite labels or anchors shown to players.
-const foldSearchScript = globalThis.OpenCC?.Converter({ from: "tw", to: "cn" }) ?? ((value) => value);
+const foldSearchScript = (value) => convertSearchText ? convertSearchText(value) : value;
+// The checklist also uses normalize synchronously in its own finder.
+let convertSearchText = globalThis.OpenCC?.Converter({ from: "tw", to: "cn" });
+let converterPromise;
+function loadConverter() {
+  if (convertSearchText) return;
+  converterPromise ??= new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = converterURL;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.append(script);
+  }).then(() => {
+    convertSearchText = OpenCC.Converter({ from: "tw", to: "cn" });
+  }).catch((error) => {
+    converterPromise = undefined;
+    throw error;
+  });
+  return converterPromise;
+}
 const normalize = (value) => foldSearchScript(value.normalize("NFKC").toLowerCase().trim().replace(/\s+/g, " "));
 const resultLimit = 30;
-let indexPromise;
+let entriesPromise, indexPromise;
 let queryVersion = 0;
 
 function prepareIndex(entries) {
@@ -281,13 +301,22 @@ function prepareIndex(entries) {
   }));
 }
 
-function loadIndex() {
-  indexPromise ??= fetch(guideIndexURL)
+function loadEntries() {
+  entriesPromise ??= fetch(guideIndexURL)
     .then((response) => {
       if (!response.ok) throw new Error("Search index unavailable");
       return response.json();
     })
-    .then(prepareIndex)
+    .catch((error) => {
+      entriesPromise = undefined;
+      throw error;
+    });
+  return entriesPromise;
+}
+
+function loadIndex() {
+  indexPromise ??= Promise.all([loadEntries(), loadConverter()])
+    .then(([entries]) => prepareIndex(entries))
     .catch((error) => {
       indexPromise = undefined;
       throw error;
@@ -406,14 +435,15 @@ function findMatches(entries, query) {
 
 async function updateResults() {
   const version = ++queryVersion;
-  const query = normalize(input.value);
+  const rawQuery = input.value.trim();
   results.replaceChildren();
-  status.textContent = query ? "正在搜索…" : "";
-  if (!query) return;
+  status.textContent = rawQuery ? "正在搜索…" : "";
+  if (!rawQuery) return;
 
   try {
     const entries = await loadIndex();
     if (version !== queryVersion || !dialog.open) return;
+    const query = normalize(rawQuery);
     const matches = findMatches(entries, query);
     for (const { entry } of matches.slice(0, resultLimit)) {
       const item = document.createElement("li");
@@ -447,6 +477,8 @@ launcher.addEventListener("click", () => {
   input.focus();
   if (input.value) updateResults();
 });
+// The isolated save reader opens search here without fetching the guide index itself.
+if (location.hash === "#kt-search-launcher") launcher.click();
 document.querySelector("#kt-search-close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !event.isComposing) {
@@ -544,7 +576,7 @@ if (previewLinks.length) {
     achievementPreview.scrollTop = 0;
     placePreview();
 
-    loadIndex().then((entries) => {
+    loadEntries().then((entries) => {
       if (activePreview !== request) return;
       const entry = entries.find((item) => item.href === target);
       if (!entry?.preview) return;
