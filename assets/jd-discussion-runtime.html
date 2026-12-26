@@ -134,11 +134,44 @@
   }
 
   const localHost = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const categories = Object.freeze({ help:'攻略求助', tip:'攻略补充', story:'剧情交流', other:'其他' });
+  const spoilers = Object.freeze({ story:'后续剧情', ending:'结局或重大剧透' });
+  function categoryOptions(select, filter = false) {
+    select.add(new Option(filter ? '全部分类' : '不选择', ''));
+    for (const [value, label] of Object.entries(categories)) select.add(new Option(label, value));
+    if (filter) select.add(new Option('未分类', 'none'));
+  }
+  function featuredFilter(container) {
+    const label = document.createElement('label');
+    label.className = 'jd-feature-filter';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    label.append(input, '只看精选');
+    if (transport?.supportsFeatured) container.append(label);
+    return input;
+  }
   const stagingHost = false;
   const productionHost = location.hostname === 'jurodo.carambi.com';
   const transport = localHost ? window.__jdDiscussionFixtureTransport ?? null :
     (stagingHost || productionHost) ? window.__jdDiscussionRemoteTransport ?? null : null;
+  function authorName(comment, guest='访客') {
+    if (comment.displayName) return comment.displayName;
+    if (transport?.supportsThreadTools) {
+      if (comment.guestNumber) return guest + ' ' + String(comment.guestNumber).padStart(2, '0');
+      if (comment.legacyFloor > 1) return guest + ' · ' + comment.legacyFloor + ' 楼';
+    }
+    return guest;
+  }
+  function helpStatus(root, replies) {
+    if (root.category !== 'help') return null;
+    if (root.resolved) return {label:'✓ 已解决', cls:'jd-solved'};
+    if (!transport?.compact) return null;
+    return replies ? {label:'讨论中', cls:'jd-in-progress'} : {label:'暂无回复', cls:'jd-unanswered'};
+  }
   window.__jdDiscussionRuntime = Object.freeze({
+    helpStatus,
+    authorName,
+    categories, spoilers, categoryOptions, featuredFilter, supportsLabels: transport?.supportsLabels === true,
     getContext, getCommentPageHash, getReference, decodeSource, weekTitles, pageKeys, transport, mode: transport ?
       (localHost ? 'fixture' : stagingHost ? 'staging' : 'production') : 'inactive',
   });

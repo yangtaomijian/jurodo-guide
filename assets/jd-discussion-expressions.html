@@ -1,0 +1,95 @@
+<script>
+(() => {
+  'use strict';
+  if (!window.__jdDiscussionRuntime?.transport?.supportsThreadTools) return;
+  const groups = [
+    ['Emoji', ['😂','🥹','😭','🥰','🤔','😳','🙏','❤️','👀','🐾','😮','🤝','🥲','🤣','😅','🤗','😎','😴','🎉','✨','👍','🐱','🐶','🐺']],
+    ['颜文字', [
+      ':)',';)',':D',':P',':(',':O','XD','<3',
+      ':3','>:3','UwU','OwO',';w;','T_T','^-^','TwT',
+      '(=・ω・=)','(｡･ω･｡)','( •̀ ω •́ )✧','(´▽`ʃ♡ƪ)','(๑•̀ㅂ•́)و✧','(≧▽≦)','(つд⊂)','( ´•̥̥̥ω•̥̥̥` )',
+      ':-)',';-)','^_^',":')",":'(",':/',':|','D:',
+      'x3','owo','>w<','^w^','o_O',':>','-_-','B)',
+      '_(:3」∠)_','(╯°□°)╯','(￣▽￣)','(๑˃̵ᴗ˂̵)و','(・∀・)','(ง •̀_•́)ง','(¬_¬ )','( ˘ω˘ )'
+    ]]
+  ];
+  function create({make,bodyInput,bodyError,toolbar}) {
+    const button = (label, cls, action) => {
+      const b = make('button', cls, label);
+      b.type = 'button';
+      b.addEventListener('click', action);
+      return b;
+    };
+    const panel = make('div', 'jd-expressions');
+    panel.id = 'jd-expressions';
+    panel.hidden = true;
+    panel.setAttribute('role', 'group');
+    panel.setAttribute('aria-label', '插入表情');
+    const toggle = button('☺ 表情', 'jd-discussion-action jd-expression-toggle', () => {
+      if (!panel.hidden) return close();
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      categories.children[current].focus({preventScroll:true});
+      panel.scrollIntoView({block:'nearest',behavior:'instant'});
+    });
+    toggle.setAttribute('aria-controls', panel.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    function close() {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+    function dismiss() { close(); toggle.focus({preventScroll:true}); }
+    function insert(value) {
+      const start = bodyInput.selectionStart, end = bodyInput.selectionEnd;
+      bodyInput.setRangeText(value, start, end, 'end');
+      bodyInput.dispatchEvent(new Event('input', {bubbles:true}));
+      // Keep the palette in place for successive taps without reopening the phone keyboard.
+      if (bodyInput.selectionEnd === bodyInput.value.length) bodyInput.scrollTop = bodyInput.scrollHeight;
+    }
+    const categories = make('div', 'jd-expression-categories');
+    const grid = make('div', 'jd-expression-grid');
+    let current = 0;
+    function select(index) {
+      current = index;
+      groups.forEach((_, i) => categories.children[i].setAttribute('aria-pressed', String(index === i)));
+      grid.dataset.group = String(index);
+      grid.replaceChildren(...groups[index][1].map(value =>
+        button(value, value.length > 4 ? 'jd-expression-wide' : '', () => insert(value))));
+      grid.scrollTop = 0;
+    }
+    groups.forEach(([title], i) => categories.append(button(title, '', () => select(i))));
+    const exit = button('×', 'jd-expression-close', dismiss);
+    exit.setAttribute('aria-label', '收起表情');
+    categories.append(exit);
+    panel.append(categories, grid);
+    select(0);
+    if (toolbar) { toolbar.prepend(toggle); toolbar.after(panel); }
+    else bodyError.after(toggle, panel);
+    panel.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); dismiss(); return; }
+      if (!grid.contains(e.target)) return;
+      const cells = [...grid.children];
+      if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) return;
+      e.preventDefault();
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        cells[cells.indexOf(e.target) + (e.key === 'ArrowLeft' ? -1 : 1)]?.focus();
+        return;
+      }
+      // Text faces can span two columns. Move to the nearest button in the next row.
+      const rows = [...new Set(cells.map(cell => cell.offsetTop))];
+      const y = rows[rows.indexOf(e.target.offsetTop) + (e.key === 'ArrowUp' ? -1 : 1)];
+      const center = cell => cell.offsetLeft + cell.offsetWidth / 2;
+      const distance = cell => Math.abs(center(cell) - center(e.target));
+      cells.filter(cell => cell.offsetTop === y).sort((a,b) => distance(a) - distance(b))[0]?.focus();
+    });
+    function outside(e) {
+      if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) close();
+    }
+    // Let the clicked control receive its click before collapsing this inline panel.
+    document.addEventListener('click', outside);
+    document.addEventListener('keyup', e => { if (e.key === 'Tab') outside(e); });
+    return {close,lock(locked) {toggle.disabled = locked; if (locked) close();}};
+  }
+  window.__jdExpressions = {create};
+})();
+</script>

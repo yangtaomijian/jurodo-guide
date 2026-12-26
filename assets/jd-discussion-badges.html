@@ -1,0 +1,183 @@
+<script>
+(() => {
+  'use strict';
+  const catalog = window.__jdDiscussionRuntime?.transport?.badgeCatalog;
+  if (!catalog) return;
+  const entries = new Map(Object.entries({...catalog.characters,...catalog.interests}));
+  const savedKey = 'jd-badge-choice', hiddenKey = 'jd-badges-hidden';
+  function read(key) {
+    try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Storage is optional. */ }
+  }
+  function valid(badge) {
+    return entries.has(badge?.id) && Object.hasOwn(catalog.tones, badge.tone);
+  }
+  function element(tag, cls, label) {
+    const el = document.createElement(tag);
+    el.className = cls;
+    if (label) el.textContent = label;
+    return el;
+  }
+  function icon(name) {
+    const i = element('i','bi bi-' + name);
+    i.setAttribute('aria-hidden','true');
+    return i;
+  }
+  function portrait(id, symbol) {
+    const index = Object.keys(catalog.characters).indexOf(id);
+    if (!window.__jdDiscussionRuntime.transport.community || index < 0) return icon(symbol);
+    const face = element('span','jd-pixel-face');
+    face.setAttribute('aria-hidden','true');
+    face.style.backgroundPosition = (index % 5 * 25) + '% ' + (index < 5 ? 0 : 100) + '%';
+    return face;
+  }
+  function chip(badge) {
+    const [label,symbol] = entries.get(badge.id);
+    const el = element('span','jd-badge',label);
+    el.dataset.tone = badge.tone;
+    el.prepend(portrait(badge.id,symbol));
+    return el;
+  }
+  function append(meta, badge) {
+    if (!valid(badge)) return;
+    const el = chip(badge);
+    el.classList.add('jd-public-badge');
+    el.title = '玩家自选徽章';
+    meta.append(el);
+  }
+  function visibility(toolbar) {
+    const label = element('label','jd-feature-filter jd-badge-filter');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    label.append(input,'隐藏徽章');
+    label.title = '仅影响本机阅读，不改变已发布的留言';
+    toolbar.append(label);
+    function apply(hide) {
+      input.checked = hide;
+      document.documentElement.classList.toggle('jd-hide-badges',hide);
+    }
+    const sync = () => apply(read(hiddenKey) === true);
+    sync();
+    input.onchange = () => { apply(input.checked); write(hiddenKey,input.checked); };
+    window.addEventListener('storage', e => { if (e.key === hiddenKey || !e.key) sync(); });
+  }
+  function create({nameInput,saveDraft}) {
+    const row = element('div','jd-badge-row');
+    nameInput.before(row);
+    const toggle = element('button','jd-discussion-action jd-badge-toggle');
+    toggle.type = 'button';
+    row.append(nameInput,toggle);
+    const panel = element('fieldset','jd-badge-panel');
+    panel.id = 'jd-badge-panel';
+    panel.setAttribute('aria-label','选择个人徽章');
+    row.after(panel);
+    toggle.setAttribute('aria-controls',panel.id);
+    function open(show) {
+      panel.hidden = !show;
+      toggle.setAttribute('aria-expanded',String(show));
+    }
+    open(false);
+    toggle.onclick = () => open(panel.hidden);
+    const button = (label, cls, action) => {
+      const b = element('button',cls,label);
+      b.type = 'button';
+      b.onclick = action;
+      return b;
+    };
+    const head = element('div','jd-badge-head');
+    const preview = element('div','jd-badge-preview');
+    preview.setAttribute('aria-live','polite');
+    const clear = button('不佩戴','jd-badge-clear',() => select(null));
+    head.append(preview,clear);
+    panel.append(head);
+    const options = new Map(), colors = new Map();
+    let current = null;
+    function group(title, items) {
+      const grid = element('div','jd-badge-options');
+      grid.setAttribute('role','group');
+      grid.setAttribute('aria-label',title);
+      for (const [id,[label,symbol,tone]] of Object.entries(items)) {
+        const option = button(label,'jd-badge-option',() => {
+          if (current?.id !== id) select({id,tone});
+        });
+        option.dataset.tone = tone;
+        option.prepend(portrait(id,symbol));
+        grid.append(option);
+        options.set(id,option);
+      }
+      panel.append(element('div','jd-badge-caption',title),grid);
+    }
+    group('喜欢的角色',catalog.characters);
+    group('游玩偏好',catalog.interests);
+    const palette = element('div','jd-badge-palette');
+    palette.setAttribute('role','group');
+    palette.setAttribute('aria-label','徽章配色');
+    palette.append(element('span','jd-badge-caption','配色'));
+    for (const [tone,label] of Object.entries(catalog.tones)) {
+      const swatch = button('','jd-badge-tone',() => select({id:current.id,tone}));
+      swatch.dataset.tone = tone;
+      swatch.setAttribute('aria-label',label);
+      swatch.title = label;
+      swatch.append(icon('check-lg'));
+      palette.append(swatch);
+      colors.set(tone,swatch);
+    }
+    const remember = document.createElement('input');
+    remember.type = 'checkbox';
+    remember.onchange = saveDraft;
+    const preference = element('label','jd-badge-remember');
+    preference.append(remember,'在此浏览器记住徽章');
+    const foot = element('div','jd-badge-foot');
+    const finish = () => {open(false);toggle.focus({preventScroll:true});};
+    foot.append(preference,button('完成','jd-discussion-action',finish));
+    panel.append(palette,foot);
+    panel.addEventListener('keydown',event => {
+      if (event.key === 'Escape') { event.preventDefault(); finish(); }
+    });
+    function showPreview() {
+      const name = nameInput.value.trim() || '访客';
+      preview.replaceChildren(element('strong','',name));
+      if (current) preview.append(chip(current));
+    }
+    nameInput.addEventListener('input',showPreview);
+    function paint() {
+      toggle.replaceChildren(current ? chip(current) : '选择徽章',icon('chevron-down'));
+      toggle.setAttribute('aria-label',current ? '更换徽章，当前为' + entries.get(current.id)[0] : '选择徽章（可选）');
+      showPreview();
+      clear.setAttribute('aria-pressed',String(!current));
+      for (const [id,option] of options) {
+        const chosen = id === current?.id;
+        option.setAttribute('aria-pressed',String(chosen));
+        option.dataset.tone = chosen ? current.tone : entries.get(id)[2];
+      }
+      palette.hidden = !current;
+      for (const [tone,swatch] of colors) swatch.setAttribute('aria-pressed',String(tone === current?.tone));
+    }
+    function select(value) {
+      current = value;
+      paint();
+      saveDraft();
+    }
+    function restore(draft) {
+      const prefs = draft ?? read(savedKey);
+      current = valid(prefs?.badge) ? prefs.badge : null;
+      remember.checked = prefs?.remember !== false;
+      open(false);
+      paint();
+    }
+    return {
+      restore,
+      draft: () => ({badge:current,remember:remember.checked}),
+      value: () => current,
+      lock(value) {toggle.disabled = panel.disabled = value;},
+      commit() {
+        // Remember the successful choice only. Never persist a name or change an older post.
+        write(savedKey,{badge:remember.checked ? current : null,remember:remember.checked});
+      }
+    };
+  }
+  window.__jdBadges = {append,visibility,create};
+})();
+</script>

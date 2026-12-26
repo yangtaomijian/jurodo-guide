@@ -29,6 +29,7 @@ project:
     - assets/vendor/opencc-js/
     - assets/guide-lookup.js
     - assets/jd-mobile-shell.js
+    - assets/jd-pixel-badges.svg
     - assets/fonts/
     - assets/favicon.svg
     - assets/favicon-32x32.png
@@ -114,6 +115,7 @@ format:
       - assets/guide.css
       - assets/jd-mobile-shell.css
       - assets/jd-discussion.css
+      - assets/jd-share.css
       - assets/jd-feedback.css
       - assets/jd-reading.css
       - assets/jd-cursor.css
@@ -130,6 +132,10 @@ format:
       - assets/guide-search.html
       - assets/jd-discussion-remote.html
       - assets/jd-discussion-runtime.html
+      - assets/jd-share.html
+      - assets/jd-discussion-expressions.html
+      - assets/jd-discussion-badges.html
+      - assets/jd-discussion-community.html
       - assets/jd-discussion-ui.html
       - assets/jd-discussion-hub.html
       - assets/jd-feedback-ui.html

@@ -2,6 +2,7 @@
 from pathlib import Path
 import re
 import hashlib
+import json
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
 SITE = "https://jurodo.carambi.com/"
@@ -24,8 +25,11 @@ for name in ('jd-discussion.css', 'jd-feedback.css', 'jd-home.css'):
     versioned = f"{source.stem}.{hashlib.sha256(data).hexdigest()[:12]}.css"
     (source.parent/versioned).write_bytes(data)
     style_versions[name] = versioned
+# Inline the badge catalogue before the synchronous discussion UI starts.
+badges = json.loads((root.parent/'assets/jd-discussion-badges.json').read_text())
+catalog = json.dumps(badges, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
 for page in root.rglob('*.html'):
-    text=page.read_text()
+    text=page.read_text().replace('/* JD_BADGE_CATALOG */ null', catalog)
     for name, versioned in style_versions.items():
         text = re.sub(r'(href=["\'][^"\']*assets/)' + re.escape(name) + r'(["\'])',
                       lambda match: match[1] + versioned + match[2], text)

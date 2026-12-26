@@ -75,13 +75,13 @@
     writeFailed: 'Reaction couldn’t be saved. Try again.', rate: 'Too many reactions. Wait a moment and try again.',
     unknown: 'Reaction result is uncertain. Check its current state before trying again.',
     storage: 'Reactions are read-only because browser storage is unavailable.', retry: 'Refresh reactions',
-    names: { like: 'Helpful', heart: 'Thanks', smile: 'Happy', celebrate: 'Celebrate', thinking: 'Thinking', sad: 'Sad / Sympathy' },
+    names: { like: 'Helpful', heart: 'Love', smile: 'Happy', celebrate: 'Celebrate', thinking: 'Thinking', sad: 'Sad / Sympathy', surprised:'Surprised', thanks:'Thank you' },
   } : {
     label: '表情反应', add: '添加表情反应', choices: '选择表情', selected: '已选',
     loading: '正在读取表情…', failed: '表情读取失败，请重试。', writeFailed: '表情未能保存，请重试。',
     rate: '表情操作过于频繁，请稍后再试。', unknown: '表情操作结果不确定，请先核对当前状态再操作。',
     storage: '浏览器存储不可用，表情仅供查看。', retry: '刷新表情',
-    names: { like: '赞同、有帮助', heart: '喜欢、感谢', smile: '开心、友善', celebrate: '庆祝', thinking: '思考、保留意见', sad: '难过、共情' },
+    names: { like: '赞同、有帮助', heart: '喜欢', smile: '开心、友善', celebrate: '庆祝', thinking: '思考、保留意见', sad: '难过、共情', surprised:'惊讶、原来如此', thanks:'感谢' },
   };
   const subscriptionWords = context.locale === 'en' ? {
     optIn: 'Email me when someone replies directly to this comment', email: 'Email (private)',
@@ -137,8 +137,10 @@
   };
 
   const section = make('section', 'jd-discussion');
+  const compact = runtime.transport.compact === true;
+  if (compact) section.classList.add('jd-compact');
   section.setAttribute('aria-labelledby', 'jd-discussion-title');
-  const heading = make('h2', '', runtime.weekTitles?.[context.pageKey] ? runtime.weekTitles[context.pageKey] + '讨论' : words.title);
+  const heading = make('h2', '', runtime.weekTitles?.[context.pageKey] ? runtime.weekTitles[context.pageKey] + ' 讨论' : words.title);
   heading.id = 'jd-discussion-title';
   const headingRow = make('div', 'jd-discussion-heading');
   const hubLink = make('a', 'jd-discussion-hub-link', words.all);
@@ -146,7 +148,8 @@
   const refresh = make('button', 'jd-discussion-action jd-discussion-refresh', words.refresh);
   refresh.type = 'button';
   headingRow.append(heading, refresh, hubLink);
-  const explainer = make('p', 'jd-discussion-explainer', runtime.weekTitles?.[context.pageKey] ? '本周每日与午休共用讨论，可能涉及本周后续剧情。' : words.explainer);
+  const day = runtime.weekTitles?.[context.pageKey] && Number(context.pagePath.match(/\/d(\d+)/)?.[1]);
+  const explainer = make('p', 'jd-discussion-explainer', day ? '每日攻略与当天午休合并显示。日期表示留言来源，内容可能涉及后续剧情。' : words.explainer);
   const versionContext = make('p', 'jd-discussion-version', `${words.current} · ${context.guideVersion}`);
   const status = make('div', 'jd-discussion-status');
   status.setAttribute('role', 'status');
@@ -163,6 +166,22 @@
   const composerHost = make('div', 'jd-discussion-composer-host');
   composerHost.hidden = true;
   const comments = make('div', 'jd-discussion-comments');
+  const { categories, spoilers, supportsLabels } = runtime;
+  const tools = make('div', 'jd-discussion-tools');
+  const filter = make('select', 'jd-discussion-input jd-category-filter');
+  filter.setAttribute('aria-label', '筛选讨论分类');
+  runtime.categoryOptions(filter, true);
+  const views = make('div', 'jd-discussion-views');
+  views.hidden = true;
+  views.setAttribute('role', 'group');
+  views.setAttribute('aria-label', '按留言来源查看');
+  const today = make('button'), week = make('button');
+  today.type = week.type = 'button';
+  views.append(today, week);
+  tools.append(views);
+  if (supportsLabels) tools.append(filter);
+  const featured = runtime.featuredFilter(tools);
+  window.__jdBadges?.visibility(tools);
   const more = make('button', 'jd-discussion-action', words.loadMore);
   more.type = 'button'; more.hidden = true;
   const versions = make('section', 'jd-discussion-versions');
@@ -178,7 +197,7 @@
   persistentMore.type = 'button'; persistentMore.hidden = true;
   persistent.append(persistentHeading, persistentNote, persistentComments, persistentMore);
   section.append(headingRow, explainer, persistent, versionContext, status, postNotice, subscriptionResults, lockedNotice,
-    rootAction, composerHost, comments, more, versions);
+    rootAction, composerHost, tools, comments, more, versions);
   mount.append(section);
   mount.hidden = false;
 
@@ -191,6 +210,7 @@
     drafts: new Map(), uncertainTargets: new Set(), activeTarget: null, activeReplyRootId: null, replyUnavailable: false, opener: null, posting: false, threadLocked: false };
   const requestFor = (guideVersion, cursor = null, section = 'current') => ({
     site: context.site, locale: context.locale, pageKey: context.pageKey, guideVersion, cursor, section,
+    ...(compact && day && section === 'current' ? {sourceDay: day} : {}),
   });
   const read = async (guideVersion, cursor, section = 'current') => {
     const response = await runtime.transport.readDiscussion(requestFor(guideVersion, cursor, section));
@@ -201,9 +221,12 @@
     return response;
   };
   // Reactions have their own cache, identity and errors. They never reject comment operations.
-  const reactionProtocol = runtime.transport.reactionVersion === 2 ? { reactionVersion: 2 } : {};
-  const reactionTypes = ['like', 'heart', 'smile', 'celebrate', 'thinking', ...(reactionProtocol.reactionVersion === 2 ? ['sad'] : [])];
-  const reactionEmoji = { like: '👍', heart: '❤️', smile: '😄', celebrate: '🎉', thinking: '🤔', sad: '😢' };
+  const version = runtime.transport.reactionVersion;
+  const reactionProtocol = [2,3].includes(version) ? { reactionVersion: version } : {};
+  const reactionTypes = ['like', 'heart', 'smile', 'celebrate', 'thinking'];
+  if (reactionProtocol.reactionVersion) reactionTypes.push('sad');
+  if (version === 3) reactionTypes.push('surprised','thanks');
+  const reactionEmoji = { like: '👍', heart: '❤️', smile: '😄', celebrate: '🎉', thinking: '🤔', sad: '😢', surprised:'😮', thanks:'🙏' };
   const reactionReadEnabled = typeof runtime.transport.readReactions === 'function';
   const reactionWriteEnabled = reactionReadEnabled && typeof runtime.transport.setReaction === 'function';
   const visitorStorageKey = 'carambi.jurodo.reactionVisitorId';
@@ -296,12 +319,14 @@
     chips.append(add); panel.append(chips);
     const menu = make('div', 'jd-discussion-reaction-menu'); menu.id = `jd-reaction-menu-${id}`;
     menu.setAttribute('role', 'group'); menu.setAttribute('aria-label', reactionWords.choices); menu.hidden = reactionMenuId !== id;
+    if (reactionTypes.length === 8) menu.classList.add('jd-eight');
     for (const type of reactionTypes) menu.append(button(type, true));
     menu.addEventListener('keydown', event => {
       const buttons = [...menu.querySelectorAll('button')]; const index = buttons.indexOf(document.activeElement);
-      const next = event.key === 'Home' ? 0 : event.key === 'End' ? 4 :
-        ['ArrowRight', 'ArrowDown'].includes(event.key) ? (index + 1) % 5 :
-        ['ArrowLeft', 'ArrowUp'].includes(event.key) ? (index + 4) % 5 : null;
+      const step = buttons.length === 8 ? 4 : 1;
+      const delta = { ArrowRight:1, ArrowLeft:-1, ArrowDown:step, ArrowUp:-step }[event.key];
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length-1 :
+        delta ? (index + delta + buttons.length) % buttons.length : null;
       if (next !== null) { event.preventDefault(); buttons[next].focus(); }
     });
     panel.append(menu);
@@ -458,6 +483,18 @@
     time.dateTime = value;
     const date = new Date(value);
     time.textContent = Number.isNaN(date.getTime()) ? value : dateFormat.format(date);
+    const minutes = Math.floor((Date.now() - date) / 60000);
+    if (compact && minutes >= 0 && minutes < 10080) {
+      const full = time.textContent;
+      const short = minutes < 1 ? '刚刚' : minutes < 60 ? minutes+' 分钟前' :
+        minutes < 1440 ? Math.floor(minutes/60)+' 小时前' : Math.floor(minutes/1440)+' 天前';
+      const toggle = make('button','jd-time-toggle',short);
+      toggle.type = 'button';
+      toggle.title = full;
+      toggle.setAttribute('aria-label','发布时间 ' + full);
+      toggle.onclick = () => { toggle.textContent = toggle.textContent === short ? full : short; };
+      time.replaceChildren(toggle);
+    }
     return time;
   }
   // Keep raw pages/seen IDs/cursors intact; project only the public display tree.
@@ -468,7 +505,7 @@
       if (root.status !== 'published' && !(root.replies ?? []).some(reply => reply.status === 'published')) return [];
       const referenced = new Set((root.replies ?? []).filter(reply => reply.status === 'published')
         .map(reply => reply.replyToCommentId).filter(Boolean));
-      const replies = (root.replies ?? []).filter(reply => reply.status !== 'deleted' || referenced.has(reply.id));
+      const replies = (root.replies ?? []).filter(reply => !['deleted','withdrawn'].includes(reply.status) || referenced.has(reply.id));
       return [{ ...root, replies }];
     });
   }
@@ -491,13 +528,28 @@
   function activeReply() {
     return state.activeTarget?.startsWith('reply:') ? findComment(state.activeTarget.slice(6)) : null;
   }
-  function renderReplyReference(comment, root) {
+  const threadTools = runtime.transport.supportsThreadTools === true;
+  const author = comment => runtime.authorName(comment, words.guest);
+  function quote(target) {
+    // Read the current moderated text only. A previous reveal never opts a quote into showing spoilers.
+    const text = target.spoiler ? '原文含剧透，引用已隐藏' : target.body.replace(/\s+/g, ' ').trim();
+    const chars = Array.from(text);
+    return make('span', 'jd-quote-text', chars.length > 64 ? chars.slice(0, 64).join('') + '…' : text);
+  }
+  function renderReplyReference(comment, root, byId) {
     if (!/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(comment.replyToCommentId ?? '')) return null;
     const target = comment.replyTo?.id === comment.replyToCommentId ? comment.replyTo : null;
-    const label = target?.status === 'published' ? words.replyTo(target.displayName || words.guest) :
+    const original = byId?.get(comment.replyToCommentId);
+    const showQuote = original?.status === 'published' && target?.status === 'published';
+    const label = target?.status === 'withdrawn' || original?.status === 'withdrawn' ? '回复已撤回的留言' :
+      target?.status === 'published' ? words.replyTo(author(showQuote ? original : target)) :
       target?.status === 'hidden' ? words.replyHidden : target?.status === 'deleted' ? words.replyDeleted : words.replyMissing;
-    const known = target && ['published', 'hidden', 'deleted'].includes(target.status);
+    const known = target && ['published', 'hidden', 'deleted', 'withdrawn'].includes(target.status);
     const link = make(known ? 'a' : 'span', 'jd-discussion-reply-reference', `↳ ${label}`);
+    if (showQuote) {
+      link.classList.add('jd-quote');
+      link.append(quote(original));
+    }
     link.dataset.replyToCommentId = comment.replyToCommentId;
     if (!known) return link;
     const url = new URL(location.href);
@@ -588,7 +640,163 @@
   }
   // END SHARED COMMENT BODY DISCLOSURE
   const bodyDisclosure = createCommentBodyDisclosure({ make, prefix: 'jd', locale: context.locale });
-  function renderComment(comment, isRoot, root = comment) {
+  // Keep every loaded article addressable, even inside a closed day or reply group.
+  const opened = new Set();
+  let weekly = false;
+  function fold(key, label) {
+    const box = make('details', 'jd-discussion-fold');
+    const summary = make('summary', '', label);
+    box.append(summary);
+    box.open = opened.has(key);
+    summary.addEventListener('click', event => {
+      if (box.open && box.contains(composerHost) && !composerHost.hidden) {
+        if (state.posting || state.pending) return event.preventDefault();
+        closeComposer(false);
+      }
+    });
+    box.addEventListener('toggle', () => {
+      if (!box.isConnected) return;
+      if (box.open) {
+        opened.add(key);
+        bodyDisclosure.refresh();
+      } else opened.delete(key);
+    });
+    return box;
+  }
+  function showWeek(value) {
+    weekly = value;
+    today.setAttribute('aria-pressed', String(!weekly));
+    week.setAttribute('aria-pressed', String(weekly));
+    for (const box of comments.querySelectorAll('[data-source-day]')) {
+      const current = box.dataset.sourceDay === String(day);
+      box.hidden = !weekly && !current;
+      box.firstElementChild.hidden = !weekly;
+      if (current && !weekly) box.open = true;
+    }
+    const empty = comments.querySelector('.jd-day-empty');
+    if (empty) empty.hidden = weekly;
+    const weekEmpty = comments.querySelector('.jd-week-empty');
+    if (weekEmpty) weekEmpty.hidden = !weekly;
+    if (compact) {
+      const partial = comments.querySelector('.jd-day-progress');
+      more.hidden = !state.pages.get(state.activeVersion)?.nextCursor ||
+        (weekly ? week : today).dataset.complete === 'true';
+      more.textContent = weekly ? '加载更多本周讨论' : '加载更多 D' + day + ' 讨论';
+      if (partial) {
+        partial.hidden = more.hidden;
+        partial.textContent = (weekly ? week : today).dataset.progress;
+      }
+    }
+  }
+  for (const button of [today, week]) button.addEventListener('click', () => {
+    if (state.pending || state.posting) return;
+    if (button === today && composerHost.closest('[data-source-day]')?.dataset.sourceDay !== String(day)
+        && comments.contains(composerHost)) closeComposer(false);
+    showWeek(button === week);
+    bodyDisclosure.refresh();
+    revealFirstMatch();
+  });
+  function revealComment(target) {
+    if (target.closest('[data-source-day][hidden]')) showWeek(true);
+    for (let p = target.parentElement; p && p !== section; p = p.parentElement) {
+      if (p.tagName === 'DETAILS') p.open = true;
+    }
+    bodyDisclosure.refresh();
+  }
+  function renderDays(roots, page) {
+    const partial = page.nextCursor;
+    const groups = new Map();
+    for (const root of roots) {
+      if (root.pinnedAt && root.authorKind === 'maintainer') {
+        comments.append(renderComment(root, true));
+        continue;
+      }
+      const ref = runtime.decodeSource(root.pageHash);
+      const source = ref ? Number(ref.href.match(/\/d(\d+)/)[1]) : 0;
+      if (!groups.has(source)) groups.set(source, []);
+      groups.get(source).push(root);
+    }
+    const loadedDay = groups.get(day)?.length ?? 0;
+    const loadedWeek = [...groups.values()].reduce((n, items) => n + items.length, 0);
+    const counts = partial && Array.isArray(page.dayTotals) ? page.dayTotals.filter(matchesCategory) : null;
+    const count = counts ? counts.reduce((n, row) => n + (row.day === day ? row.count : 0), 0) : loadedDay;
+    const total = counts ? counts.reduce((n, row) => n + row.count, 0) : loadedWeek;
+    const suffix = partial ? '（已加载）' : '';
+    for (const [button, label, loaded, size] of [[today,'来自 D'+day,loadedDay,count],[week,'本周全部',loadedWeek,total]]) {
+      const unknown = partial && !counts;
+      button.textContent = label + ' · ' + (unknown ? (loaded ? loaded + '+' : '待加载') : size);
+      button.dataset.complete = String(!unknown && loaded >= size);
+      button.dataset.progress = unknown ? '以上数量仅统计已加载的讨论。' : '已加载 ' + loaded + ' / ' + size + ' 条讨论';
+    }
+    views.hidden = !total && !partial && !filter.value && !featured.checked;
+    const emptyReason = filter.value || featured.checked ? '暂无符合筛选条件的讨论。' : '暂无留言。';
+    if (!count) comments.append(make('p','jd-discussion-empty jd-day-empty', partial && !counts ?
+      '已加载的讨论中还没有来自 D' + day + ' 的匹配留言，可继续加载。' :
+      'D' + day + ' ' + emptyReason + (total ? '切换到「本周全部」可查看其他日期的讨论。' : '')));
+    if (!total && (filter.value || featured.checked)) comments.append(make('p','jd-discussion-empty jd-week-empty',
+      partial && !counts ? '已加载的讨论中暂无匹配留言，可继续加载。' : '本周暂无符合筛选条件的讨论。'));
+    for (const [source, items] of [...groups].sort(([a], [b]) => (a || 99) - (b || 99))) {
+      const key = state.activeVersion + ':' + source;
+      const box = fold(key, (source ? 'D' + source : '未标注日期') + ' · ' + items.length + ' 条讨论' + suffix);
+      box.dataset.sourceDay = source;
+      items.forEach(root => box.append(renderComment(root, true)));
+      comments.append(box);
+    }
+    more.textContent = '加载更多本周讨论';
+    views.setAttribute('aria-label', partial && !counts ? '按留言来源查看，仅统计已加载的讨论' : '按留言来源查看');
+    if (partial) comments.append(make('p', 'jd-discussion-explainer jd-day-progress', '以上数量仅统计已加载的讨论。'));
+    showWeek(weekly);
+  }
+  // A direct link may unfold a date and a reply list, never a spoiler.
+  const revealed = new Map();
+  function renderBody(article, comment) {
+    if (revealed.get(comment.id) !== comment.spoiler) revealed.delete(comment.id);
+    if (!comment.spoiler) return bodyDisclosure.render(article, comment);
+    const box = make('div', 'jd-spoiler');
+    const toggle = make('button', 'jd-spoiler-toggle');
+    toggle.type = 'button';
+    const content = make('div', 'jd-spoiler-content');
+    content.id = 'jd-spoiler-' + comment.id;
+    toggle.setAttribute('aria-controls', content.id);
+    const label = Object.hasOwn(spoilers, comment.spoiler) ? spoilers[comment.spoiler] : '剧透';
+    toggle.append(make('strong', '', '涉及' + label), make('span'));
+    function display(open) {
+      toggle.lastChild.textContent = open ? '收起内容' : '查看内容';
+      toggle.setAttribute('aria-expanded', String(open));
+      content.hidden = !open;
+      // Only attach the actual text following a deliberate reveal.
+      if (!content.firstChild && open) bodyDisclosure.render(content, comment);
+      else if (content.firstChild) content.firstChild.textContent = open ? comment.body : '';
+    }
+    toggle.addEventListener('click', () => {
+      if (content.hidden) revealed.set(comment.id, comment.spoiler);
+      else revealed.delete(comment.id);
+      display(revealed.has(comment.id));
+      bodyDisclosure.refresh();
+    });
+    display(revealed.has(comment.id));
+    box.append(toggle, content);
+    article.append(box);
+  }
+  function groupActions(actions) {
+    const secondary = actions.querySelectorAll('[data-action="withdraw"], .jd-discussion-report-action');
+    if (!secondary.length) return;
+    const details = make('details','jd-more-actions');
+    const summary = make('summary','','•••');
+    summary.setAttribute('aria-label','更多操作');
+    const panel = make('div');
+    panel.append(...secondary);
+    details.append(summary,panel);
+    actions.append(details);
+    details.onkeydown = event => {
+      if (event.key === 'Escape') { details.open = false; summary.focus(); }
+    };
+    details.onfocusout = event => {
+      if (!details.contains(event.relatedTarget)) details.open = false;
+    };
+    panel.onclick = () => { details.open = false; };
+  }
+  function renderComment(comment, isRoot, root = comment, byId = null) {
     const article = make('article', isRoot ? 'jd-discussion-comment' : 'jd-discussion-reply');
     article.dataset.commentId = comment.id;
     article.id = `jd-comment-${comment.id}`;
@@ -596,46 +804,67 @@
     const published = comment.status === 'published';
     if (published) {
       const meta = make('div', 'jd-discussion-meta');
-      meta.append(make('strong', 'jd-discussion-author', comment.displayName || words.guest));
+      if (isRoot && comment.featured) meta.append(make('span', 'jd-featured', '★ 精选'));
+      if (isRoot && Object.hasOwn(categories, comment.category))
+        meta.append(make('span', 'jd-category', categories[comment.category]));
+      const status = isRoot && runtime.helpStatus(comment, comment.replies.some(r => r.status === 'published'));
+      if (status) meta.append(make('span',status.cls,status.label));
+      meta.append(make('strong', 'jd-discussion-author', author(comment)));
+      window.__jdBadges?.append(meta, comment.badge);
+      if (threadTools && (isRoot ? !compact : comment.isStarter))
+        meta.append(make('span', 'jd-discussion-tag jd-starter', '楼主'));
       if (comment.authorKind === 'maintainer') meta.append(make('span', 'jd-discussion-tag', words.maintainer));
       if (isRoot && comment.authorKind === 'maintainer' && comment.pinnedAt)
         meta.append(make('span', 'jd-discussion-tag', words.pinned));
       meta.append(dateTime(comment.createdAt));
       if (isRoot && comment.discussionScope === 'persistent') meta.append(make('span', 'jd-discussion-tag', words.original + ' · ' + comment.guideVersion));
-      article.append(meta);
-      const reference = !isRoot && renderReplyReference(comment, root);
-      if (reference) article.append(reference);
-      bodyDisclosure.render(article, comment);
-      const actions = make('div', 'jd-discussion-actions');
-      if (reactionReadEnabled && root.status === 'published') actions.append(reactionPanel(comment.id));
       const source = isRoot && runtime.getReference(comment.pageHash);
       if (source) {
         const anchor = make('a', 'jd-discussion-fragment', source.label);
         anchor.href = source.href;
-        actions.append(anchor);
+        if (compact) meta.insertBefore(anchor,meta.querySelector('time'));
+        else meta.prepend(anchor);
       }
+      article.append(meta);
+      const reference = !isRoot && renderReplyReference(comment, root, byId);
+      if (reference) article.append(reference);
+      renderBody(article, comment);
+      if (comment.image && attachments) attachments.render(article, comment);
+      const actions = make('div', 'jd-discussion-actions');
+      if (reactionReadEnabled && root.status === 'published') actions.append(reactionPanel(comment.id));
       if (canReply(root, comment)) {
         const replyAction = make('button', 'jd-discussion-action jd-discussion-reply-action', words.reply);
         replyAction.type = 'button'; replyAction.disabled = state.pending || state.posting;
         replyAction.addEventListener('click', () => openComposer(`reply:${comment.id}`, replyAction));
+        community?.describe(replyAction, 'reply:' + comment.id);
         actions.append(replyAction);
       }
+      if (window.__jdShare) actions.append(window.__jdShare.comment(comment, root));
+      community?.actions(actions,comment,isRoot);
       if (reportEnabled) {
         const reportAction = make('button', 'jd-discussion-action jd-discussion-report-action', words.report);
         reportAction.type = 'button';
         reportAction.addEventListener('click', () => window.__jdFeedbackDialog?.openReport(comment.id, reportAction));
         actions.append(reportAction);
       }
+      if (compact) groupActions(actions);
       if (actions.childElementCount) article.append(actions);
     } else {
       article.append(make('p', 'jd-discussion-tombstone',
-        comment.status === 'hidden' ? words.hidden : words.deleted));
+        comment.status === 'withdrawn' ? '这条留言已由作者撤回。' : comment.status === 'hidden' ? words.hidden : words.deleted));
       article.append(dateTime(comment.createdAt));
     }
     if (isRoot && Array.isArray(comment.replies) && comment.replies.length) {
       const replies = make('div', 'jd-discussion-replies');
       replies.setAttribute('aria-label', words.replies);
-      comment.replies.forEach(reply => replies.append(renderComment(reply, false, root)));
+      const rest = comment.replies.length > 2 ? fold('replies:' + comment.id,
+        (compact ? '展开其余 ' : '其余 ') + (comment.replies.length - 1) + ' 条回复') : null;
+      if (compact && rest) rest.addEventListener('toggle', () => {
+        rest.firstElementChild.textContent = rest.open ? '收起回复' : '展开其余 ' + (comment.replies.length - 1) + ' 条回复';
+      });
+      const targets = threadTools ? new Map([root, ...root.replies].map(item => [item.id, item])) : null;
+      comment.replies.forEach((reply, i) => (rest && i > 0 ? rest : replies).append(renderComment(reply, false, root, targets)));
+      if (rest) replies.append(rest);
       article.append(replies);
     }
     return article;
@@ -659,6 +888,25 @@
       versionButtons.append(button);
     }
   }
+  function matchesCategory(root) {
+    return (!featured.checked || root.featured) && (!filter.value || (root.category || 'none') === filter.value);
+  }
+  async function revealFirstMatch() {
+    // A count can include matches beyond this page. Stop at the first visible group or a failed read.
+    if (!compact || !day || (!filter.value && !featured.checked)) return;
+    const page = state.pages.get(state.activeVersion);
+    const visited = new Set();
+    while (page?.dayTotals && page.nextCursor && !more.hidden && !state.pending && !state.posting &&
+        !visited.has(page.nextCursor) && !comments.querySelector('[data-source-day]:not([hidden])')) {
+      visited.add(page.nextCursor);
+      await loadMore();
+    }
+  }
+  for (const input of [filter, featured]) input.addEventListener('change', () => {
+    if (activeReply() && !matchesCategory(activeReply().root)) closeComposer(false);
+    renderPage();
+    revealFirstMatch();
+  });
   function renderPage() {
     const page = state.pages.get(state.activeVersion);
     if (!page) return;
@@ -671,15 +919,21 @@
     bodyDisclosure.reset();
     persistentComments.replaceChildren();
     const persistentPage = state.persistent;
-    persistent.hidden = !persistentPage || (!projectRoots(persistentPage.comments).length && !persistentPage.nextCursor);
-    if (persistentPage) projectRoots(persistentPage.comments).forEach(comment => persistentComments.append(renderComment(comment, true)));
+    persistent.hidden = !persistentPage;
+    if (persistentPage) {
+      const kept = projectRoots(persistentPage.comments).filter(matchesCategory);
+      persistent.hidden = !kept.length && !persistentPage.nextCursor;
+      kept.forEach(comment => persistentComments.append(renderComment(comment, true)));
+    }
     persistentMore.hidden = !persistentPage?.nextCursor;
     persistentMore.disabled = state.pending || state.posting;
     comments.replaceChildren();
-    const visibleRoots = projectRoots(page.comments);
-    if (visibleRoots.length) visibleRoots.forEach(comment => comments.append(renderComment(comment, true)));
-    else if (!page.nextCursor) comments.append(make('p', 'jd-discussion-empty', words.empty));
+    const visibleRoots = projectRoots(page.comments).filter(matchesCategory);
     more.hidden = !page.nextCursor;
+    if (day) renderDays(visibleRoots, page);
+    else if (visibleRoots.length) visibleRoots.forEach(comment => comments.append(renderComment(comment, true)));
+    else if (filter.value || featured.checked || !page.nextCursor) comments.append(make('p', 'jd-discussion-empty',
+      filter.value || featured.checked ? (page.nextCursor ? '已加载的讨论中暂无匹配留言，可继续加载。' : '暂无符合筛选条件的讨论。') : words.empty));
     more.disabled = state.pending || state.posting;
     bodyDisclosure.refresh();
     renderVersions();
@@ -692,6 +946,7 @@
   const form = make('form', 'jd-discussion-composer');
   form.noValidate = true;
   const identity = make('p', 'jd-discussion-identity', words.identity);
+  if (threadTools) identity.textContent = '昵称未经验证。留空会分配访客编号，仅在本条讨论内有效。';
   const composerTarget = make('p', 'jd-discussion-composer-target');
   composerTarget.hidden = true;
   const nameLabel = make('label', '', words.name);
@@ -703,9 +958,33 @@
   const bodyLabel = make('label', '', words.body);
   bodyLabel.htmlFor = 'jd-discussion-new-body';
   const bodyInput = make('textarea', 'jd-discussion-input');
+  const fields = make('div', 'jd-discussion-fields');
+  const categoryLabel = make('label', '', '讨论分类（可选）');
+  const category = make('select', 'jd-discussion-input');
+  category.id = 'jd-category';
+  runtime.categoryOptions(category);
+  categoryLabel.append(category);
+  const spoilerLabel = make('label', '', '剧透提醒');
+  const spoiler = make('select', 'jd-discussion-input');
+  spoiler.id = 'jd-spoiler';
+  spoiler.add(new Option('不标记', ''));
+  for (const [key, label] of Object.entries(spoilers)) spoiler.add(new Option(label, key));
+  spoilerLabel.append(spoiler);
+  const note = make('p', 'jd-spoiler-note');
+  note.id = 'jd-spoiler-note';
+  spoiler.setAttribute('aria-describedby', note.id);
+  note.setAttribute('aria-live', 'polite');
+  fields.append(categoryLabel, spoilerLabel, note);
+  fields.hidden = !supportsLabels;
+  function updateNote() {
+    const inherited = spoiler.options[0].disabled;
+    note.hidden = !spoiler.value;
+    note.textContent = !spoiler.value ? '' :
+      (inherited ? '回复会沿用上文的剧透保护。' : '') + '正文默认收起，全站讨论不显示剧透内容。';
+  }
   bodyInput.id = 'jd-discussion-new-body'; bodyInput.rows = 5;
   const bodyError = make('p', 'jd-discussion-field-error');
-  bodyError.id = 'jd-discussion-body-error'; bodyInput.setAttribute('aria-describedby', bodyError.id);
+  bodyError.id = 'jd-discussion-body-error';
   const subscriptionChoice = make('div', 'jd-discussion-subscription-choice');
   subscriptionChoice.hidden = !subscriptionEnabled;
   const optInLabel = make('label', 'jd-discussion-subscription-opt-label');
@@ -737,8 +1016,42 @@
   const cancel = make('button', 'jd-discussion-action', words.cancel);
   cancel.type = 'button';
   actions.append(submit, cancel);
-  form.append(composerTarget, identity, nameLabel, nameInput, nameError, bodyLabel, bodyInput, bodyError,
+  bodyInput.setAttribute('aria-describedby', bodyError.id);
+  form.append(composerTarget, identity, nameLabel, nameInput, nameError, fields, bodyLabel, bodyInput, bodyError,
     subscriptionChoice, honeypot, verifySlot, formStatus, verifyRetry, confirmUnposted, actions);
+  const attachments = runtime.transport.supportsImages && writeEnabled
+    ? window.__jdImages.create({make,bodyInput,bodyError,saveDraft,updateSubmit}) : null;
+  const expressions = threadTools && writeEnabled
+    ? window.__jdExpressions.create({make,bodyInput,bodyError,toolbar:attachments?.toolbar}) : null;
+  const badges = writeEnabled ? window.__jdBadges?.create({nameInput,saveDraft}) : null;
+  const community = writeEnabled ? window.__jdCommunity?.create({
+    make, bodyInput, rootAction, state, refresh:manualRefresh, postNotice, closeComposer
+  }) : null;
+  if (compact) {
+    identity.textContent = '昵称未验证，留空分配本楼访客编号。';
+    nameInput.placeholder = words.name;
+    nameLabel.classList.add('visually-hidden');
+    bodyLabel.classList.add('visually-hidden');
+    bodyInput.rows = 3;
+    for (const [label,select,text] of [[categoryLabel,category,'分类'],[spoilerLabel,spoiler,'不标剧透']]) {
+      select.setAttribute('aria-label',label.firstChild.textContent);
+      label.firstChild.remove();
+      select.options[0].textContent = text;
+    }
+    if (attachments) {
+      const bar = make('div','jd-write-tools');
+      attachments.toolbar.before(bar);
+      bar.append(attachments.toolbar,fields);
+      bar.after(note);
+    } else bodyError.after(fields);
+    actions.append(submit);
+  }
+  function categoryPrompt() {
+    if (!compact || state.activeTarget !== 'root') return;
+    bodyInput.placeholder = category.value === 'story' ? '分享你的发现吧。同一话题可以回复原留言继续补充。' :
+      category.value === 'help' ? '卡在哪一天、哪个选项？写下游戏版本和试过的方法，方便大家帮你。' :
+      '欢迎提问、补充攻略或分享感想。同一话题可回复原留言。';
+  }
   if (writeEnabled) composerHost.append(form);
 
   let turnstileScript = null;
@@ -748,7 +1061,10 @@
   const points = value => Array.from(value).length;
   function saveDraft() {
     if (state.activeTarget) state.drafts.set(state.activeTarget,
-      { name: nameInput.value, body: bodyInput.value, subscriptionOptIn: subscriptionOptIn.checked, subscriptionEmail: subscriptionEmail.value });
+      { name: nameInput.value, body: bodyInput.value, category: category.value, spoiler: spoiler.value, image:attachments?.value(),
+        badgeChoice:badges?.draft(),
+        subscriptionOptIn: subscriptionOptIn.checked, subscriptionEmail: subscriptionEmail.value });
+    if (state.activeTarget) community?.save(state.activeTarget,state.drafts.get(state.activeTarget));
   }
   function fieldError(input, messageNode, messageText) {
     messageNode.textContent = messageText || '';
@@ -760,13 +1076,18 @@
     fieldError(bodyInput, bodyError, '');
   }
   function updateSubmit() {
+    filter.disabled = featured.disabled = state.pending || state.posting;
+    category.disabled = spoiler.disabled = state.posting;
     subscriptionOptIn.disabled = subscriptionEmail.disabled = state.posting;
     const uncertain = state.uncertainTargets.has(state.activeTarget);
     confirmUnposted.hidden = !uncertain;
     const reply = activeReply();
     const unavailable = state.activeTarget !== 'root' && (!reply || !canReply(reply.root, reply.comment));
     confirmUnposted.disabled = state.pending || state.posting || unavailable;
-    submit.disabled = state.pending || state.posting || uncertain || unavailable || !token || !state.activeTarget;
+    attachments?.lock(state.posting || uncertain);
+    expressions?.lock(state.posting || uncertain);
+    badges?.lock(state.posting || uncertain);
+    submit.disabled = state.pending || state.posting || uncertain || unavailable || !!attachments?.busy() || !token || !state.activeTarget;
   }
   function clearWidget() {
     widgetGeneration++;
@@ -845,9 +1166,11 @@
   }
   function closeComposer(restoreFocus = true) {
     if (!state.activeTarget) return;
+    expressions?.close();
     saveDraft();
     const opener = state.opener;
     state.activeTarget = null; state.activeReplyRootId = null; state.replyUnavailable = false; state.opener = null;
+    attachments?.restore(null);
     clearWidget();
     composerHost.hidden = true;
     comments.before(composerHost);
@@ -887,8 +1210,10 @@
       const restored = state.replyUnavailable;
       state.replyUnavailable = false;
       state.activeReplyRootId = selected.root.id;
+      revealComment(article);
       composerTarget.dataset.parentCommentId = selected.root.id;
-      composerTarget.replaceChildren(make('span', '', words.replyingTo(selected.comment.displayName || words.guest)), dateTime(selected.comment.createdAt));
+      composerTarget.replaceChildren(make('span', '', words.replyingTo(author(selected.comment))), dateTime(selected.comment.createdAt));
+      if (threadTools) composerTarget.append(quote(selected.comment));
       state.opener = action;
       action.parentElement.after(composerHost);
       if (restored) renderChallenge();
@@ -899,18 +1224,36 @@
     if (!writeEnabled || state.threadLocked || state.pending || state.posting) return;
     const selected = target === 'root' ? null : findComment(target.slice(6));
     if (target !== 'root' && (!selected || !canReply(selected.root, selected.comment))) return;
-    if (state.activeTarget === target) { nameInput.focus(); return; }
+    const firstInput = compact ? bodyInput : nameInput;
+    if (state.activeTarget === target) { firstInput.focus(); return; }
     if (state.activeTarget) closeComposer(false);
     state.activeTarget = target; state.activeReplyRootId = selected?.root.id ?? null; state.opener = opener;
-    const draft = state.drafts.get(target);
+    const draft = community ? community.restore(target) : state.drafts.get(target);
+    categoryLabel.hidden = target !== 'root';
+    category.value = draft?.category || '';
+    const minimum = selected?.comment.spoiler || selected?.root.spoiler || '';
+    for (const option of spoiler.options)
+      option.disabled = !!minimum && (!option.value || (minimum === 'ending' && option.value !== 'ending'));
+    spoiler.value = draft?.spoiler || minimum;
+    if (spoiler.selectedOptions[0]?.disabled) spoiler.value = minimum;
+    updateNote();
+    bodyInput.placeholder = supportsLabels
+      ? (target === 'root' ? '欢迎提问、补充攻略或分享感想。同一话题可回复原留言。' : '写下你的回复…')
+      : target === 'root'
+      ? '欢迎提问、补充攻略或分享感想。同一话题可回复原留言，剧透请先注明范围。'
+      : '写下你的回复。涉及后续剧情时，请先注明剧透范围。';
+    categoryPrompt();
     nameInput.value = draft?.name ?? ''; bodyInput.value = draft?.body ?? '';
+    badges?.restore(draft?.badgeChoice);
+    attachments?.restore(draft?.image);
     subscriptionOptIn.checked = draft?.subscriptionOptIn === true; subscriptionEmail.value = draft?.subscriptionEmail ?? '';
     emailLabel.hidden = subscriptionEmail.hidden = !subscriptionOptIn.checked;
     honeypot.value = '';
     clearFieldErrors(); postNotice.textContent = '';
     submit.textContent = target === 'root' ? words.rootSubmit : words.replySubmit;
     placeComposer();
-    nameInput.focus({ preventScroll: true });
+    firstInput.focus({ preventScroll: true });
+    if (compact) firstInput.scrollIntoView({block:'nearest',behavior:'instant'});
     renderChallenge();
   }
   function validateDraft(target) {
@@ -939,7 +1282,7 @@
     if (!Array.isArray(persistentData.comments)) throw Error('INVALID_DISCUSSION_RESPONSE');
     const persistentPage = { comments: [...persistentData.comments], seen: new Set(persistentData.comments.map(root => root.id)), nextCursor: persistentData.nextCursor };
     const roots = response.currentVersion.comments;
-    const page = { status: response.thread.status, comments: [...roots], seen: new Set(roots.map(root => root.id)), nextCursor: response.currentVersion.nextCursor };
+    const page = { status: response.thread.status, comments: [...roots], seen: new Set(roots.map(root => root.id)), nextCursor: response.currentVersion.nextCursor, dayTotals: response.currentVersion.dayTotals };
     for (const [selected, expected] of [['current', loadedVersionRoots], ['persistent', loadedPersistentRoots]]) {
       const selectedPage = selected === 'persistent' ? persistentPage : page;
       const cursors = new Set();
@@ -989,6 +1332,12 @@
     return !['RATE_LIMITED', 'VERIFICATION_FAILED', 'THREAD_LOCKED', 'VALIDATION_FAILED', 'INVALID_INPUT', 'INVALID_REQUEST'].includes(error?.code) && !error?.fieldErrors;
   }
   function postError(error) {
+    if (error?.code?.startsWith('IMAGE_')) {
+      const reasons = { IMAGE_TICKET:'图片上传凭证已失效，请重新提交', IMAGE_PAUSED:'图片上传已暂停', IMAGE_RATE:'图片上传次数或流量已达上限，请稍后再试',
+        IMAGE_BUDGET:'图片额度已用完', IMAGE_INVALID:'图片格式不符合要求，请换一张静态截图',
+        IMAGE_TOO_LARGE:'压缩后图片过大，请先裁剪' };
+      return (reasons[error.code] || '图片服务暂时不可用')+'。可移除图片，保留文字继续发表。';
+    }
     if (error?.code === 'RATE_LIMITED') return words.rateLimited;
     if (error?.code === 'VERIFICATION_FAILED') return words.verifyFailed;
     if (error?.code === 'THREAD_LOCKED') return words.postLocked;
@@ -1091,7 +1440,7 @@
   async function submitDraft(event) {
     event.preventDefault();
     const target = state.activeTarget;
-    if (!target || state.pending || state.posting || state.uncertainTargets.has(target) || !validateDraft(target)) return;
+    if (!target || state.pending || state.posting || attachments?.busy() || state.uncertainTargets.has(target) || !validateDraft(target)) return;
     const selected = activeReply();
     if (target !== 'root' && (!selected || !canReply(selected.root, selected.comment))) {
       saveDraft(); placeComposer(); updateSubmit(); return;
@@ -1117,20 +1466,40 @@
       turnstileToken: usedToken, honeypot: honeypot.value,
     };
     if (subscriptionSnapshot?.proof) payload.subscriptionProof = subscriptionSnapshot.proof;
+    if (attachments?.value()) {
+      payload.image = attachments.value();
+      payload.progress = message => { formStatus.textContent = message; };
+    }
+    if (badges?.value()) payload.badge = badges.value();
+    if (supportsLabels) {
+      if (target === 'root' && category.value) payload.category = category.value;
+      if (spoiler.value) payload.spoiler = spoiler.value;
+    }
     try {
       const posted = await runtime.transport.postComment(payload);
       if (posted?.httpStatus !== 201) throw Error('DISCUSSION_POST_FAILED');
       subscriptionPostedId = posted.commentId;
+      badges?.commit();
+      if (target === 'root') {
+        featured.checked = false;
+        if (!matchesCategory(payload)) filter.value = '';
+      }
       // Subscription work is deliberately outside the comment request catch and refresh lifecycle.
       if (subscriptionSnapshot) queueMicrotask(() => { try { showSubscription(subscriptionSnapshot, subscriptionPostedId); } catch { /* Never change the confirmed public outcome. */ } });
+      community?.forget(target);
       state.drafts.delete(target); state.uncertainTargets.delete(target);
+      attachments?.restore(null);
       state.activeTarget = null; state.activeReplyRootId = null; state.replyUnavailable = false; state.opener = null;
       clearWidget(); composerHost.hidden = true; comments.before(composerHost);
       postNotice.textContent = target === 'root' ? words.rootSuccess : words.replySuccess;
+      if (payload.image) postNotice.textContent += runtime.transport.publishImagesImmediately === true
+        ? '图片已随评论公开。' : payload.image.visibility === 'private'
+        ? '图片仅维护者可见。' : '图片待审核，通过后才会公开。';
       postNotice.dataset.state = 'success';
       try {
         await refreshDiscussion();
         const rendered = posted.commentId && document.getElementById(`jd-comment-${posted.commentId}`);
+        if (rendered) revealComment(rendered);
         (rendered || postNotice).focus({ preventScroll: true });
       } catch {
         postNotice.textContent = words.refreshFailed;
@@ -1178,6 +1547,8 @@
     });
     nameInput.addEventListener('input', saveDraft);
     bodyInput.addEventListener('input', saveDraft);
+    category.addEventListener('change', () => { categoryPrompt(); saveDraft(); });
+    spoiler.addEventListener('change', () => { updateNote(); saveDraft(); });
     subscriptionOptIn.addEventListener('change', () => { emailLabel.hidden = subscriptionEmail.hidden = !subscriptionOptIn.checked; saveDraft(); });
     subscriptionEmail.addEventListener('input', saveDraft);
     form.addEventListener('submit', submitDraft);
@@ -1197,7 +1568,7 @@
       const roots = response.currentVersion.comments;
       state.pages.set(guideVersion, {
         status: response.thread.status, comments: roots, seen: new Set(roots.map(root => root.id)),
-        nextCursor: response.currentVersion.nextCursor,
+        nextCursor: response.currentVersion.nextCursor, dayTotals: response.currentVersion.dayTotals,
       });
       if (guideVersion === context.guideVersion && !state.index.length)
         state.index = response.earlierVersions;
@@ -1222,6 +1593,7 @@
         if (!page.seen.has(root.id)) { page.comments.push(root); page.seen.add(root.id); }
       }
       page.nextCursor = response.currentVersion.nextCursor;
+      page.dayTotals = response.currentVersion.dayTotals;
       message();
     } catch {
       message('error', loadMore);
@@ -1273,8 +1645,11 @@
     if (!new RegExp('^jd-comment-[0-9a-f]{8}-[0-9a-f-]{27}$', 'i').test(id)) return;
     const visited = new Set();
     while (run === locationGeneration) {
+      const match = (filter.value || featured.checked) && findComment(id.slice('jd-comment-'.length));
+      if (match && !matchesCategory(match.root)) { filter.value = ''; featured.checked = false; renderPage(); }
       const target = document.getElementById(id);
       if (target) {
+        revealComment(target);
         bodyDisclosure.revealTarget(target);
         target.focus({ preventScroll: true }); target.scrollIntoView({ block: 'center', behavior: 'instant' }); return;
       }

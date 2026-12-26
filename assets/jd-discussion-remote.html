@@ -12,9 +12,14 @@
   if (origin !== `https://${expectedApiHost}` || !/^0x[A-Za-z0-9]+$/.test(turnstileSitekey)) return;
   const config = Object.freeze({ origin, turnstileSitekey });
   const endpoint = config.origin + '/v1/discussion';
+  const features = meta('jd-discussion-features');
+  const community = ['community', 'images'].includes(features);
+  const supportsImages = features === 'images';
+  const badgeCatalog = /* JD_BADGE_CATALOG */ null;
   const legacyReactionTypes = ['like', 'heart', 'smile', 'celebrate', 'thinking'];
   function reactionTypesFor(input) {
-    if (input.reactionVersion !== undefined && input.reactionVersion !== 1 && input.reactionVersion !== 2) throw Error('INVALID_REACTION_VERSION');
+    if (input.reactionVersion !== undefined && input.reactionVersion !== 1 && input.reactionVersion !== 2 && !(community && input.reactionVersion === 3)) throw Error('INVALID_REACTION_VERSION');
+    if (input.reactionVersion === 3) return [...legacyReactionTypes, 'sad', 'surprised', 'thanks'];
     return input.reactionVersion === 2 ? [...legacyReactionTypes, 'sad'] : legacyReactionTypes;
   }
   function reactionProtocol(input) {
@@ -106,8 +111,78 @@
       }, 15000); })]);
     } finally { clearTimeout(timer); }
   }
+  // Credentials are private to this browser and scoped to one thread or one comment.
+  const memory = new Map();
+  const key = (kind, id) => 'jd:' + environment + ':' + kind + ':' + id;
+  function save(k, value) {
+    memory.set(k, value);
+    try {
+      if (value === null) localStorage.removeItem(k);
+      else localStorage.setItem(k, JSON.stringify(value));
+    } catch { /* Storage may be disabled. */ }
+  }
+  function read(k) {
+    try { return JSON.parse(localStorage.getItem(k)) ?? memory.get(k); }
+    catch { return memory.get(k); }
+  }
+  const secret = v => typeof v === 'string' && /^[0-9a-f]{64}$/.test(v);
+  function participant(root) {
+    const k = key('thread', root);
+    const existing = root && read(k);
+    if (secret(existing)) return existing;
+    const token = Array.from(crypto.getRandomValues(new Uint8Array(32)), x => x.toString(16).padStart(2, '0')).join('');
+    if (root) save(k, token);
+    return token;
+  }
+  const postOptions={method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'};
+  // Neither step can publish. A network failure here is safe to report as unsent.
+  async function preparePhoto(payload, image, progress) {
+    async function step(path, body, headers) {
+      const res=await fetch(endpoint+'/images/'+path,{...postOptions,body,headers,signal:AbortSignal.timeout(30000)});
+      const data=await res.json();
+      if (!res.ok || !data.ok || typeof data.ticket!=='string' || !data.ticket)
+        throw Object.assign(Error('PHOTO_FAILED'),{code:data.code,fieldErrors:data.fieldErrors});
+      return data.ticket;
+    }
+    try {
+      if (!supportsImages) throw Error('IMAGE_UNAVAILABLE');
+      progress?.('正在验证留言…');
+      const bytes=Uint8Array.from(atob(image.full.split(',')[1]),c=>c.charCodeAt(0));
+      const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+      const grant=await step('authorize',JSON.stringify({comment:payload,sha,spoiler:!!image.spoiler}),{'content-type':'application/json'});
+      progress?.('正在上传图片…');
+      return await step('upload',bytes,{'content-type':'image/webp','x-jd-upload':grant});
+    } catch (error) {
+      throw Object.assign(Error('PHOTO_FAILED'),{outcomeUnknown:false,code:typeof error.code==='string'?error.code:'IMAGE_UNAVAILABLE',fieldErrors:error.fieldErrors});
+    }
+  }
   window.__jdDiscussionRemoteTransport = Object.freeze({
-    reactionVersion: 2,
+    reactionVersion: community ? 3 : 2,
+    ...(community ? {
+      community, compact: true, supportsLabels: true, supportsFeatured: true, supportsThreadTools: true,
+      supportsSharing: true, badgeCatalog, supportsImages, publishImagesImmediately: true,
+      imageFormat: 'webp', imageGuidance: true,
+      imageUrl(id, size) {
+        if (!uuid(id) || !['thumb','full'].includes(size)) throw Error('INVALID_IMAGE');
+        return endpoint + '/images/' + id + '/' + size;
+      },
+      control(id) {
+        const own = read(key('own', id));
+        return secret(own?.receipt) && Number.isFinite(own.until) ? {until:own.until} : null;
+      },
+      async change(commentId, action, resolved) {
+        const k = key('own', commentId);
+        const receipt = read(k)?.receipt;
+        if (!uuid(commentId) || !secret(receipt) || !['resolve','withdraw'].includes(action)) throw Error('CONTROL_UNAVAILABLE');
+        const response = await fetch(endpoint + '/control', {
+          method:'POST', mode:'cors', redirect:'error', credentials:'omit', referrerPolicy:'no-referrer',
+          headers:{'content-type':'application/json'},
+          body:JSON.stringify({commentId, action, receipt, ...(action === 'resolve' ? {resolved} : {})}),
+        });
+        if (!response.ok || !(await response.json())?.ok) throw Error('CONTROL_UNAVAILABLE');
+        if (action === 'withdraw') save(k, null);
+      },
+    } : {}),
     turnstileSitekey: config.turnstileSitekey,
     enrollSubscription(input) { return subscriptionRequest('', input, true); },
     readSubscriptionStatus(input) { return subscriptionRequest('/status', input, false); },
@@ -128,9 +203,10 @@
     },
     async readDiscussion(request) {
       const url = new URL(endpoint);
+      if (community) url.searchParams.set('spoilerAware', '1');
       for (const key of ['pageKey', 'locale', 'guideVersion'])
         url.searchParams.set(key, request[key]);
-      for (const key of ['cursor', 'limit', 'section'])
+      for (const key of ['cursor', 'limit', 'section', ...(community ? ['sourceDay'] : [])])
         if (request[key] !== null && request[key] !== undefined) url.searchParams.set(key, request[key]);
       const response = await fetch(url, { method: 'GET', mode: 'cors', credentials: 'omit',
         referrerPolicy: 'no-referrer' });
@@ -139,7 +215,7 @@
     },
     async readSummary(request) {
       const url = new URL(endpoint + '/summary');
-      for (const key of ['guideVersion', 'scope', 'locale', 'cursor', 'limit'])
+      for (const key of ['guideVersion', 'scope', 'locale', 'cursor', 'limit', ...(community ? ['category','featured','unresolved'] : [])])
         if (request[key] !== null && request[key] !== undefined && request[key] !== '') url.searchParams.set(key, request[key]);
       const response = await fetch(url, { method: 'GET', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer' });
       if (!response.ok) throw Error('DISCUSSION_READ_FAILED');
@@ -153,21 +229,37 @@
         replyToCommentId: input.replyToCommentId ?? null,
         turnstileToken: input.turnstileToken, honeypot: input.honeypot,
       };
+      if (community) payload.community = {
+        participant: participant(input.parentCommentId), category: input.parentCommentId ? undefined : input.category,
+        spoiler: input.spoiler, badge: input.badge,
+      };
       if (input.subscriptionProof !== undefined) payload.subscriptionProof = input.subscriptionProof;
-      let response;
-      try {
-        response = await fetch(endpoint + '/comments', {
-          method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer',
-          ...(/^[0-9a-f]{64}$/.test(input.subscriptionProof ?? '') ? { redirect: 'error' } : {}),
-          headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload),
-        });
-      } catch {
-        const error = Error('DISCUSSION_POST_FAILED');
-        error.outcomeUnknown = true;
-        throw error;
+      const ticket=input.image ? await preparePhoto(payload,input.image,input.progress) : null;
+      const headers={'content-type':'application/json'};
+      if (ticket) headers['x-jd-upload']=ticket;
+      const body=JSON.stringify(payload);
+      let response, data=null, retrying=false;
+      // Retry only a signed, idempotent publication. Never replay the upload or a text-only POST.
+      for (;;) {
+        if (ticket) input.progress?.(retrying?'正在确认是否已发表…':'图片已上传，正在发表留言…');
+        try {
+          response=await fetch(endpoint+'/comments',{...postOptions,headers,body,
+            ...(ticket?{signal:AbortSignal.timeout(30000)}:{})});
+          try { data=await response.json(); } catch { data=null; }
+          if (ticket && !retrying && (response.status>=500 || (response.status===201 && !data?.receipt))) {
+            retrying=true;
+            continue;
+          }
+          if (!retrying || response.status===201) break;
+        } catch {
+          if (ticket && !retrying) { retrying=true; continue; }
+        }
+        throw Object.assign(Error('DISCUSSION_POST_FAILED'),{outcomeUnknown:true});
       }
-      let data = null;
-      try { data = await response.json(); } catch { /* HTTP status remains authoritative. */ }
+      if (response.status === 201 && community && uuid(data?.commentId) && secret(data.receipt) && Number.isFinite(data.until)) {
+        if (!input.parentCommentId) save(key('thread', data.commentId), payload.community.participant);
+        save(key('own', data.commentId), {receipt:data.receipt, until:data.until});
+      }
       if (response.status === 201) return {
         ok: true, httpStatus: 201, commentId: typeof data?.commentId === 'string' ? data.commentId : null,
       };
@@ -175,6 +267,7 @@
       // A received rejection is safe to retry; failed/ambiguous upstream writes are not.
       error.outcomeUnknown = ![400, 401, 403, 404, 405, 409, 413, 415, 422, 423, 429].includes(response.status);
       error.code = typeof data?.code === 'string' ? data.code : null;
+      if (error.code?.startsWith('IMAGE_')) error.outcomeUnknown = false;
       error.fieldErrors = data?.fieldErrors && typeof data.fieldErrors === 'object' ? data.fieldErrors : null;
       throw error;
     },

@@ -1,0 +1,21 @@
+{
+  "tones": {"amber":"琥珀","sea":"海蓝","pine":"松绿","iris":"鸢紫","rose":"玫红","orange":"虎橙"},
+  "characters": {
+    "kumade":     ["熊手推", "hammer", "amber"],
+    "bunji":      ["文治推", "rulers", "sea"],
+    "tojiro":     ["斗次郎推", "tools", "orange"],
+    "yukinojo":   ["雪之丞推", "truck", "iris"],
+    "sasakichi":  ["笹吉推", "lightning-fill", "amber"],
+    "kitanomon":  ["北野门推", "bricks", "pine"],
+    "tobitaka":   ["鹞鹰推", "building", "sea"],
+    "tanukimaru": ["狸丸推", "key-fill", "pine"],
+    "anamori":    ["监督推", "clipboard-check", "iris"],
+    "protagonist":["主角推", "sun-fill", "amber"]
+  },
+  "interests": {
+    "everyone":   ["全员推", "people-fill", "rose"],
+    "story":      ["剧情党", "book-half", "iris"],
+    "achievements":["成就党", "trophy", "amber"],
+    "explore":    ["探索党", "compass", "pine"]
+  }
+}

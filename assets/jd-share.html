@@ -1,0 +1,166 @@
+<script>
+(() => {
+  'use strict';
+  const runtime = window.__jdDiscussionRuntime;
+  const main = document.getElementById('quarto-document-content');
+  if (!main || !runtime?.transport?.supportsSharing) return;
+  const demo = new URLSearchParams(location.search).has('demo');
+  const canShare = typeof navigator.share === 'function';
+  const nativeFirst = canShare && matchMedia('(pointer: coarse)').matches;
+  const pageTitle = document.title.trim();
+  // Construct a fresh URL. Only carry the preview dataset and any required discussion scope.
+  function link(path = location.pathname) {
+    const url = new URL(location.origin);
+    url.pathname = path === '/index.html' ? '/' : path;
+    if (demo) url.searchParams.set('demo','1');
+    return url;
+  }
+  function button(label, cls, run) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = cls;
+    b.textContent = label;
+    b.addEventListener('click', event => {
+      event.preventDefault();
+      run(b);
+    });
+    return b;
+  }
+
+  // A single result bar for the whole document, including dynamically loaded comments.
+  const bar = document.createElement('aside');
+  bar.className = 'jd-share-result';
+  bar.hidden = true;
+  bar.setAttribute('aria-label','分享链接');
+  const status = document.createElement('span');
+  status.setAttribute('role','status');
+  const manual = document.createElement('textarea');
+  manual.readOnly = true;
+  manual.setAttribute('aria-label','手动复制分享内容');
+  manual.addEventListener('click', () => manual.select());
+  let active, timer;
+  function close() {
+    clearTimeout(timer);
+    if (bar.contains(document.activeElement)) active?.origin.focus({preventScroll:true});
+    bar.hidden = true;
+    active = null;
+  }
+  function scheduleClose() {
+    clearTimeout(timer);
+    if (!manual.hidden || bar.matches(':hover,:focus-within')) return;
+    timer = setTimeout(close, 6500);
+  }
+  function show(message, withTitle, fallback = '') {
+    status.textContent = message + ' · 仅限本机';
+    plain.hidden = !withTitle;
+    titled.hidden = withTitle;
+    manual.value = fallback;
+    manual.hidden = !fallback;
+    bar.hidden = false;
+    if (fallback) { manual.focus({preventScroll:true}); manual.select(); }
+    scheduleClose();
+  }
+  async function copy(item, withTitle) {
+    const text = withTitle ? item.title + '\n' + item.url : item.url;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (item === active) show(withTitle ? '已复制标题和链接' : '已复制' + item.type + '链接', withTitle);
+    } catch {
+      if (item === active) show('请手动复制', withTitle, text);
+    }
+  }
+  async function share(item) {
+    try {
+      await navigator.share({title:item.title, url:item.url});
+      if (item === active) close();
+    } catch (error) {
+      if (item !== active || error.name === 'AbortError') return;
+      await copy(item, false);
+    }
+  }
+  const titled = button('复制标题和链接','',() => copy(active, true));
+  const plain = button('复制链接','',() => copy(active, false));
+  const exit = button('×','jd-share-close',close);
+  exit.setAttribute('aria-label','关闭分享提示');
+  bar.append(status, plain, titled);
+  if (canShare) bar.append(button('系统分享','',() => share(active)));
+  bar.append(exit, manual);
+  bar.addEventListener('mouseenter', () => clearTimeout(timer));
+  bar.addEventListener('mouseleave', scheduleClose);
+  bar.addEventListener('focusin', () => clearTimeout(timer));
+  bar.addEventListener('focusout', () => queueMicrotask(scheduleClose));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !bar.hidden) close();
+  });
+  document.body.append(bar);
+  function action(type, url, title, style, label = '') {
+    const b = button(label, 'jd-share ' + style, origin => {
+      close();
+      active = {origin, type, url:url.href, title};
+      if (nativeFirst) share(active);
+      else copy(active, false);
+    });
+    const hint = (nativeFirst ? '分享' + type : '复制' + type + '链接') + '（仅本机）';
+    b.title = hint;
+    b.setAttribute('aria-label',label ? label + '，' + hint : hint);
+    if (style !== 'jd-share-comment') {
+      const icon = document.createElement('i');
+      icon.className = style === 'jd-share-page' ? 'bi bi-box-arrow-up' : 'bi bi-link-45deg';
+      icon.setAttribute('aria-hidden','true');
+      b.prepend(icon);
+    }
+    return b;
+  }
+
+  function comment(item, root, path) {
+    const source = runtime.decodeSource(root.pageHash,root.pageKey);
+    const url = link(source?.href.split('#')[0] || path);
+    if (root.discussionScope === 'persistent') url.searchParams.set('discussionScope','persistent');
+    else if (root.guideVersion) url.searchParams.set('discussionVersion',root.guideVersion);
+    url.hash = 'jd-comment-' + item.id;
+    const day = url.pathname.match(/\/d(\d+)(-lunch)?\.html$/);
+    const place = day ? 'D' + day[1] + (day[2] ? ' 午休' : '') : root.pageTitle || pageTitle;
+    const type = item.parentCommentId ? '回复' : '评论';
+    // Never include a comment, quote, attachment, or author in the outgoing title.
+    return action(type, url, '《兽劳动》' + place + ' · ' + type, 'jd-share-comment', '分享');
+  }
+  window.__jdShare = {comment};
+
+  const title = main.querySelector('.hero-actions') || main.querySelector('#title-block-header .quarto-title');
+  title?.append(action('本页',link(),pageTitle,'jd-share-page','分享本页'));
+
+  function addTarget(target, host, type) {
+    const url = link();
+    url.hash = encodeURIComponent(target.id);
+    const heading = target.closest('section[id]')?.querySelector(':scope > :is(h2,h3,h4,h5,h6)');
+    const name = heading?.querySelector('.lookup-name')?.textContent || heading?.textContent.trim();
+    const control = action(type, url, name ? pageTitle + ' · ' + name : pageTitle,'jd-share-anchor');
+    host.classList.add('jd-share-unit');
+    host.append(control);
+  }
+  for (const h of main.querySelectorAll('section[id] > :is(h2,h3,h4,h5,h6)')) {
+    addTarget(h.parentElement, h, '章节');
+  }
+  for (const el of main.querySelectorAll('.choice-row[id],.event-record[id],details[id]')) {
+    const host = el.matches('details') ? el.querySelector(':scope > summary') : el;
+    if (host) addTarget(el,host,el.matches('.choice-row') ? '选项' : '条目');
+  }
+  // Scope ordinary paragraphs by section and content so inserting another paragraph above
+  // does not silently redirect a shared link to different prose.
+  function paragraphId(p) {
+    const key = (p.closest('[id]')?.id || '') + '/' + p.textContent.replace(/\s+/g,'');
+    let code = 0;
+    for (const ch of key) code = (Math.imul(code,31) + ch.codePointAt(0)) >>> 0;
+    const base = 'jd-p-' + code.toString(36);
+    let id = base, n = 1;
+    while (document.getElementById(id)) id = base + '-' + ++n;
+    return id;
+  }
+  for (const p of main.querySelectorAll(':scope > p,section[id] > p,.kt-read-answer > p,.event-record:not([id]) > p,details:not([id]) > p')) {
+    if (p.closest('nav,header,form,.jd-home-visual,footer,[role="navigation"],.footnotes') ||
+        !p.textContent.trim() || p.querySelector('button,input,select,iframe')) continue;
+    if (!p.id) p.id = paragraphId(p);
+    addTarget(p,p,'段落');
+  }
+})();
+</script>
