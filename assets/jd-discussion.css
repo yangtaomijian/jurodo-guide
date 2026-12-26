@@ -706,3 +706,22 @@ dialog.jd-confirm button:last-child {color:#fff;background:#a13723;border-color:
  #jd-public-discussion .jd-page-link {min-height:44px}
  #jd-public-discussion .jd-reply-tail {column-gap:.65rem}
 }
+
+/* The monochrome paw takes the surrounding text colour, even in an editable field. */
+@font-face {
+  font-family: "JD Paw";
+  src: url("./fonts/jd-paw.woff") format("woff");
+  unicode-range: U+1F43E;
+  font-display: swap;
+}
+body.quarto-dark :is(#jd-public-discussion,#jd-discussion-hub),
+body.quarto-dark #jd-public-discussion :is(.jd-expression-grid button,.jd-discussion-input) {
+  font-family: "JD Paw", var(--kt-font-sans);
+}
+
+/* Outline only opaque sprite pixels without changing the dimensions of the badge. */
+body.quarto-dark :is(#jd-public-discussion,#jd-discussion-hub) .jd-pixel-face {
+  --jd-face-edge: rgb(255 231 196 / .32);
+  filter: drop-shadow(1px 0 0 var(--jd-face-edge)) drop-shadow(-1px 0 0 var(--jd-face-edge))
+          drop-shadow(0 1px 0 var(--jd-face-edge)) drop-shadow(0 -1px 0 var(--jd-face-edge));
+}
