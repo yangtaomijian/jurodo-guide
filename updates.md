@@ -8,12 +8,26 @@ include-after-body:
 
 这里记录攻略站的内容更新。游戏补丁可在[《兽劳动》游戏官网](https://www.untendo.com/jurodo)下载。
 
-## 讨论区 {#discussion-updates .update-group}
+## 收集 {#collection-updates .update-group}
 
-### 早期留言补上分类和剧透提醒 {#discussion-2026-12-27}
+### 时间线补收可以记录进度了 {#timeline-progress}
 
 <time datetime="2026-12-27">2026 年 12 月 27 日</time>
 
+- [时间线 100% 补收](collectibles/timeline-completion.md)的 35 天清单都可以勾选了。已经补完好几天？点页首「批量勾选日期」，可以选单日、整周或一段日期，再一起标为已核对。选错了可以马上撤销。
+- 比如核对 [D18](collectibles/timeline-completion.md#completion-d18-checklist) 时，走完一条角色路线就勾一组，点「隐藏已核对」就能看到还剩哪些路线。
+- 从搜索结果展开清单也能勾选。下次用同一浏览器打开补收页，点「继续核对」就能回到上次没核对完的日期。
+- [D14](collectibles/timeline-completion.md#completion-d14-checklist) 默认按原版中文的 15 项核对。勾选「完整剧情」可计入文治出行的 5 项，切换时会保留已有记录。
+- 勾选记录只保存在当前浏览器，清除站点数据会一并清空。游戏里的完成度仍以时间线显示为准。
+
+## 讨论区 {#discussion-updates .update-group}
+
+### 人物与剧情讨论、早期留言分类和剧透提醒 {#discussion-2026-12-27}
+
+<time datetime="2026-12-27">2026 年 12 月 27 日</time>
+
+- [人物资料](background/characters.md)页底部可以聊角色和人物关系了，留言时默认选中「剧情交流」。
+- 当天还没有留言时，点「本周全部」才会加载同周其他日期的讨论。
 - 在[全站讨论](discussions.md)里选「剧情交流」或「攻略补充」，现在也能找到以前的留言了。涉及后续剧情或结局的 4 条留言默认收起，想看时再点开。
 - 深色模式下，爪印和角色头像的轮廓更清楚了。
 

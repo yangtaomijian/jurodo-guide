@@ -16,6 +16,8 @@ project:
   resources:
     - assets/cursors/
     - assets/ending-layout.css
+    - assets/completion-progress.js
+    - assets/completion-progress.css
     - assets/completion-finder.js
     - assets/completion-finder.css
     - assets/achievement-finder.js

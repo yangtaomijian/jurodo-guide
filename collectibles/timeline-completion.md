@@ -7,6 +7,21 @@ toc: false
 百分比栏空白时，先查[完成度显示条件](../mechanics/timeline.md#percent)。
 
 ```{=html}
+<section id="completion-progress" hidden aria-labelledby="progress-title">
+<div class="cp-line"><h2 id="progress-title">补收进度</h2><span id="cp-total" role="status"></span><a id="cp-resume" hidden></a></div>
+<progress id="cp-track" aria-label="已核对的组数"></progress>
+<div class="cp-line"><button id="cp-toggle" type="button" aria-expanded="false" aria-controls="cp-bulk">批量勾选日期</button><button id="cp-reset" type="button" disabled>重置进度</button></div>
+<div id="cp-bulk" hidden>
+<div class="cp-line cp-range"><select id="cp-from" aria-label="起始日期"></select>至<select id="cp-to" aria-label="结束日期"></select><button type="button" id="cp-range">选中这段</button></div>
+<div id="cp-grid" role="group" aria-label="点选单日或整周"></div>
+<div class="cp-line cp-key"><span>✓ 已核对</span><span>◐ 部分核对</span><span>点周次可选整周</span></div>
+<div id="cp-d14" hidden></div>
+<div class="cp-line cp-actions"><button type="button" id="cp-apply" disabled>标为已核对</button><button type="button" id="cp-deselect" disabled>取消选择</button></div>
+</div>
+<div class="cp-line" id="cp-receipt" hidden><span id="cp-notice" role="status"></span><button type="button" id="cp-undo">撤销</button></div>
+<div id="cp-storage">仅存于当前浏览器，不关联游戏存档。</div>
+<div id="cp-confirm" class="cp-line" hidden><strong>清空全部日期的勾选记录？</strong><button type="button" id="cp-cancel">取消</button><button type="button" id="cp-clear">确认清空</button></div>
+</section>
 <section class="completion-finder" aria-labelledby="finder-title">
 <h2 id="finder-title">快速查找补收条目</h2>
 <form id="completion-find-form" role="search">
@@ -19,7 +34,7 @@ toc: false
 </section>
 ```
 
-展开周次，再点要补的日期。每张卡片标有目标项数，点开可查易漏项和逐项入口。
+展开周次，点选日期，再打开「按入口核对」。每核对完一组就可以勾选，游戏内的完成度请以时间线显示为准。
 
 ::: {#completion-days data-page-lookup="时间线100% 时间线100%补收 日期完成度全收集 怎么到100% 百分比补收 漏选项 补漏清单 100% 完成度 补收 补漏 缺漏 时间线全收集 时间线完成度"}
 
@@ -1222,5 +1237,7 @@ toc: false
 
 ```{=html}
 <link rel="stylesheet" href="../assets/completion-finder.css">
+<link rel="stylesheet" href="../assets/completion-progress.css">
 <script src="../assets/completion-finder.js" defer></script>
+<script src="../assets/completion-progress.js" defer></script>
 ```

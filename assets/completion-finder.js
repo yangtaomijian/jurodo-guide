@@ -34,6 +34,7 @@
    const words=tokens.filter(t=>!/^d\d+$/.test(t));
    const p=d.paragraphs.find(p=>words.length&&words.some(t=>norm(p.text).includes(t)))||d.paragraphs[0];
    const li=document.createElement('li'),a=document.createElement('button'),strong=document.createElement('strong'),small=document.createElement('span');
+   li.dataset.resultDay=d.day;
    const target=words.length?p.target:d.el.id;a.type='button';a.className='finder-result-toggle';a.setAttribute('aria-expanded','false');strong.textContent=d.title;
    let text=p.text,at=words.length?Math.max(0,...words.map(t=>norm(text).indexOf(t))):0;
    let start=Math.max(0,at-24);small.textContent=(start?'…':'')+text.slice(start,start+95)+(text.length>start+95?'…':'');
@@ -55,6 +56,7 @@
     a.setAttribute('aria-expanded','true');hint.textContent='收起清单 ▴';li.classList.add('finder-expanded');list.classList.add('has-expanded');
    };
   }
+  list.dispatchEvent(new Event('completion-results'));
  }
  form.addEventListener('submit',e=>{e.preventDefault();search()});
  select.addEventListener('change',search);
