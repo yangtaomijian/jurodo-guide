@@ -42,7 +42,7 @@
   picker.setAttribute('aria-label','选择留言页面');
   const topics={'guide.endings':'结局总览','guide.minigame':'小游戏攻略','guide.side-stories':'番外',
     'mechanics.gp':'GP','mechanics.timeline':'时间线','collectibles.achievements':'成就',
-    'collectibles.gallery':'图库','background.construction':'工地与建筑','collectibles.timeline-completion':'时间线 100% 补收'};
+    'collectibles.gallery':'图库','background.characters':'人物与剧情','background.construction':'工地与建筑','collectibles.timeline-completion':'时间线 100% 补收'};
   const topicGroup=node('optgroup','');topicGroup.label='专题';
   const weeks=new Map();
   for(const [path,key] of Object.entries(runtime.pageKeys).sort(([a],[b])=>a.localeCompare(b,'en',{numeric:true}))) {

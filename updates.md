@@ -8,7 +8,7 @@ include-after-body:
 
 这里记录攻略站的内容更新。游戏补丁可在[《兽劳动》游戏官网](https://www.untendo.com/jurodo)下载。
 
-## 玩家讨论 {#discussion-updates .update-group}
+## 讨论区 {#discussion-updates .update-group}
 
 ### 早期留言补上分类和剧透提醒 {#discussion-2026-12-27}
 

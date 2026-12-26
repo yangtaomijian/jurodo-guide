@@ -140,7 +140,8 @@
   const compact = runtime.transport.compact === true;
   if (compact) section.classList.add('jd-compact');
   section.setAttribute('aria-labelledby', 'jd-discussion-title');
-  const heading = make('h2', '', runtime.weekTitles?.[context.pageKey] ? runtime.weekTitles[context.pageKey] + ' 讨论' : words.title);
+  const characters = context.pageKey === 'background.characters';
+  const heading = make('h2', '', characters ? '人物与剧情讨论' : runtime.weekTitles?.[context.pageKey] ? runtime.weekTitles[context.pageKey] + ' 讨论' : words.title);
   heading.id = 'jd-discussion-title';
   const headingRow = make('div', 'jd-discussion-heading');
   const hubLink = make('a', 'jd-discussion-hub-link', words.all);
@@ -149,7 +150,8 @@
   refresh.type = 'button';
   headingRow.append(heading, refresh, hubLink);
   const day = runtime.weekTitles?.[context.pageKey] && Number(context.pagePath.match(/\/d(\d+)/)?.[1]);
-  const explainer = make('p', 'jd-discussion-explainer', day ? '每日攻略与当天午休合并显示。日期表示留言来源，内容可能涉及后续剧情。' : words.explainer);
+  const explainer = make('p', 'jd-discussion-explainer', day ? '每日攻略与当天午休合并显示。日期表示留言来源，内容可能涉及后续剧情。' :
+    characters ? '欢迎聊聊角色和他们之间的关系。涉及后续剧情或结局时，请加上剧透提醒。' : words.explainer);
   const versionContext = make('p', 'jd-discussion-version', `${words.current} · ${context.guideVersion}`);
   const status = make('div', 'jd-discussion-status');
   status.setAttribute('role', 'status');
@@ -218,7 +220,9 @@
     ...(compact && day && section === 'current' ? {sourceDay: day} : {}),
   });
   const read = async (guideVersion, cursor, section = 'current') => {
-    const response = await runtime.transport.readDiscussion(requestFor(guideVersion, cursor, section));
+    const request = requestFor(guideVersion, cursor, section);
+    if (request.sourceDay && !weekly && !cursor) request.dayOnly = 1;
+    const response = await runtime.transport.readDiscussion(request);
     if (response?.ok !== true || !response.thread || !Array.isArray(response.currentVersion?.comments) ||
         response.currentVersion.guideVersion !== guideVersion || !Array.isArray(response.earlierVersions)) {
       throw Error('INVALID_DISCUSSION_RESPONSE');
@@ -692,7 +696,8 @@
     if (weekEmpty) weekEmpty.hidden = !weekly;
     if (compact) {
       const partial = comments.querySelector('.jd-day-progress');
-      more.hidden = !state.pages.get(state.activeVersion)?.nextCursor ||
+      const page = state.pages.get(state.activeVersion);
+      more.hidden = !(page?.nextCursor || (weekly && page?.weekDeferred)) ||
         (weekly ? week : today).dataset.complete === 'true';
       rootCount.textContent = (weekly ? week : today).dataset.progress;
       more.textContent = weekly ? '加载更多本周讨论' : '加载更多 D' + day + ' 讨论';
@@ -702,11 +707,12 @@
       }
     }
   }
-  for (const button of [today, week]) button.addEventListener('click', () => {
+  for (const button of [today, week]) button.addEventListener('click', async () => {
     if (state.pending || state.posting) return;
     if (button === today && composerHost.closest('[data-source-day]')?.dataset.sourceDay !== String(day)
         && comments.contains(composerHost)) closeComposer(false);
     showWeek(button === week);
+    if (weekly && state.pages.get(state.activeVersion)?.weekDeferred && !more.hidden) await loadMore();
     bodyDisclosure.refresh();
     revealFirstMatch();
   });
@@ -718,7 +724,7 @@
     bodyDisclosure.refresh();
   }
   function renderDays(roots, page, display) {
-    const partial = page.nextCursor;
+    const partial = page.nextCursor || page.weekDeferred;
     const groups = new Map();
     for (const root of roots) {
       if (root.pinnedAt && root.authorKind === 'maintainer') {
@@ -746,7 +752,7 @@
     const emptyReason = filter.value || featured.checked ? '暂无符合筛选条件的讨论。' : '暂无留言。';
     if (!count) comments.append(make('p','jd-discussion-empty jd-day-empty', partial && !counts ?
       '已加载的讨论中还没有来自 D' + day + ' 的匹配留言，可继续加载。' :
-      'D' + day + ' ' + emptyReason + (total ? '切换到「本周全部」可查看其他日期的讨论。' : '')));
+      'D' + day + ' ' + emptyReason + (total ? '切换到「本周全部」可查看其他日期的 ' + total + ' 条讨论。' : '')));
     if (!total && (filter.value || featured.checked)) comments.append(make('p','jd-discussion-empty jd-week-empty',
       partial && !counts ? '已加载的讨论中暂无匹配留言，可继续加载。' : '本周暂无符合筛选条件的讨论。'));
     for (const [source, items] of [...groups].sort(([a], [b]) => (a || 99) - (b || 99))) {
@@ -1013,7 +1019,7 @@
       // Backend historical counts include deleted rows. Show a visible count only
       // after this version's raw pagination is complete; never estimate from a subset.
       const label = item.current ? `${words.current} · ${item.guideVersion}` :
-        page && !page.nextCursor ? `${item.guideVersion} · ${words.count(visibleCount(page))}` : item.guideVersion;
+        page && !page.nextCursor && !page.weekDeferred ? `${item.guideVersion} · ${words.count(visibleCount(page))}` : item.guideVersion;
       const button = make('button', 'jd-discussion-action', label);
       button.type = 'button';
       button.setAttribute('aria-pressed', String(item.guideVersion === state.activeVersion));
@@ -1031,7 +1037,7 @@
     const page = state.pages.get(state.activeVersion);
     // A sparse filter must not defeat the automatic page budget.
     const visited = new Set();
-    while (page?.dayTotals && page.comments.length<60 && (page.autoBatches||0)<2 && !page.autoStopped && page.nextCursor && !more.hidden && !state.pending && !state.posting &&
+    while (page?.dayTotals && page.comments.length<60 && (page.autoBatches||0)<2 && !page.autoStopped && (page.nextCursor || (weekly && page.weekDeferred)) && !more.hidden && !state.pending && !state.posting &&
         !visited.has(page.nextCursor) && !comments.querySelector('[data-source-day]:not([hidden])')) {
       visited.add(page.nextCursor);
       await loadMore(true);
@@ -1189,7 +1195,8 @@
   }
   function categoryPrompt() {
     if (!compact || state.activeTarget !== 'root') return;
-    bodyInput.placeholder = category.value === 'story' ? '分享你的发现吧。同一话题可以回复原留言继续补充。' :
+    bodyInput.placeholder = characters && (!category.value || category.value === 'story')
+      ? '哪段对话让你对某个角色有了新的看法？' : category.value === 'story' ? '分享你的发现吧。同一话题可以回复原留言继续补充。' :
       category.value === 'help' ? '卡在哪一天、哪个选项？写下游戏版本和试过的方法，方便大家帮你。' :
       '欢迎提问、补充攻略或分享感想。同一话题可回复原留言。';
   }
@@ -1371,7 +1378,7 @@
     state.activeTarget = target; state.activeReplyRootId = selected?.root.id ?? null; state.opener = opener;
     const draft = community ? community.restore(target) : state.drafts.get(target);
     categoryLabel.hidden = target !== 'root';
-    category.value = draft?.category || '';
+    category.value = draft?.category ?? (characters && target === 'root' ? 'story' : '');
     const minimum = selected?.comment.spoiler || selected?.root.spoiler || '';
     for (const option of spoiler.options)
       option.disabled = !!minimum && (!option.value || (minimum === 'ending' && option.value !== 'ending'));
@@ -1423,7 +1430,7 @@
     if (!Array.isArray(persistentData.comments)) throw Error('INVALID_DISCUSSION_RESPONSE');
     const persistentPage = { comments: [...persistentData.comments], seen: new Set(persistentData.comments.map(root => root.id)), nextCursor: persistentData.nextCursor };
     const roots = response.currentVersion.comments;
-    const page = { status: response.thread.status, comments: [...roots], seen: new Set(roots.map(root => root.id)), nextCursor: response.currentVersion.nextCursor, dayTotals: response.currentVersion.dayTotals };
+    const page = { status: response.thread.status, comments: [...roots], seen: new Set(roots.map(root => root.id)), nextCursor: response.currentVersion.nextCursor, dayTotals: response.currentVersion.dayTotals, weekDeferred: response.currentVersion.weekDeferred };
     for (const [selected, expected] of [['current', loadedVersionRoots], ['persistent', loadedPersistentRoots]]) {
       const selectedPage = selected === 'persistent' ? persistentPage : page;
       const cursors = new Set();
@@ -1716,7 +1723,7 @@
       const roots = response.currentVersion.comments;
       state.pages.set(guideVersion, {
         status: response.thread.status, comments: roots, seen: new Set(roots.map(root => root.id)),
-        nextCursor: response.currentVersion.nextCursor, dayTotals: response.currentVersion.dayTotals,
+        nextCursor: response.currentVersion.nextCursor, dayTotals: response.currentVersion.dayTotals, weekDeferred: response.currentVersion.weekDeferred,
       });
       if (guideVersion === context.guideVersion && !state.index.length)
         state.index = response.earlierVersions;
@@ -1730,7 +1737,7 @@
   }
   async function loadMore(auto=false) {
     const page = state.pages.get(state.activeVersion);
-    if (state.pending || state.posting || !page?.nextCursor) return;
+    if (state.pending || state.posting || !(page?.nextCursor || (weekly && page?.weekDeferred))) return;
     saveDraft();
     const guideVersion = state.activeVersion;
     const cursor = page.nextCursor;
@@ -1743,7 +1750,7 @@
     if (!auto) message();
     try {
       const response = await read(guideVersion, cursor);
-      if (response.currentVersion.nextCursor===cursor) throw Error('REPEATED_CURSOR');
+      if (cursor && response.currentVersion.nextCursor===cursor) throw Error('REPEATED_CURSOR');
       for (const root of response.currentVersion.comments) {
         const linked = page.comments.find(r=>r.linked && r.id===root.id);
         if (linked) {page.comments.splice(page.comments.indexOf(linked),1); delete linked.linked; page.comments.push(linked); continue;}
@@ -1752,6 +1759,7 @@
       }
       page.nextCursor = response.currentVersion.nextCursor;
       page.dayTotals = response.currentVersion.dayTotals;
+      page.weekDeferred = false;
       message();
     } catch {
       page.autoStopped=true; failed=true;
