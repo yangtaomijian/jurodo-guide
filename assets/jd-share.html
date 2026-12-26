@@ -7,6 +7,8 @@
   const demo = new URLSearchParams(location.search).has('demo');
   const canShare = typeof navigator.share === 'function';
   const nativeFirst = canShare && matchMedia('(pointer: coarse)').matches;
+  const previewHint = runtime.mode === 'fixture' || runtime.transport.localPublicOrigin === location.origin
+    ? '（本地预览）' : '';
   const pageTitle = document.title.trim();
   // Construct a fresh URL. Only carry the preview dataset and any required discussion scope.
   function link(path = location.pathname) {
@@ -51,7 +53,7 @@
     timer = setTimeout(close, 6500);
   }
   function show(message, withTitle, fallback = '') {
-    status.textContent = message + ' · 仅限本机';
+    status.textContent = message + previewHint;
     plain.hidden = !withTitle;
     titled.hidden = withTitle;
     manual.value = fallback;
@@ -100,7 +102,7 @@
       if (nativeFirst) share(active);
       else copy(active, false);
     });
-    const hint = (nativeFirst ? '分享' + type : '复制' + type + '链接') + '（仅本机）';
+    const hint = (nativeFirst ? '分享' + type : '复制' + type + '链接') + previewHint;
     b.title = hint;
     b.setAttribute('aria-label',label ? label + '，' + hint : hint);
     if (style !== 'jd-share-comment') {
