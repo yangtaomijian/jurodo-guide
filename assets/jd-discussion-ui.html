@@ -184,6 +184,11 @@
   window.__jdBadges?.visibility(tools);
   const more = make('button', 'jd-discussion-action', words.loadMore);
   more.type = 'button'; more.hidden = true;
+  const tailBar = make('div','jd-root-tail');
+  const rootCount = make('span','jd-page-count');
+  rootCount.setAttribute('role','status');
+  more.classList.add('jd-root-more');
+  tailBar.append(rootCount,more);
   const versions = make('section', 'jd-discussion-versions');
   versions.hidden = true;
   const versionsTitle = make('h3', '', words.earlier);
@@ -197,7 +202,7 @@
   persistentMore.type = 'button'; persistentMore.hidden = true;
   persistent.append(persistentHeading, persistentNote, persistentComments, persistentMore);
   section.append(headingRow, explainer, persistent, versionContext, status, postNotice, subscriptionResults, lockedNotice,
-    rootAction, composerHost, tools, comments, more, versions);
+    rootAction, composerHost, tools, comments, tailBar, versions);
   mount.append(section);
   mount.hidden = false;
 
@@ -269,7 +274,7 @@
       row.selected.every(type => reactionTypes.includes(type));
   }
   function reactionIds() {
-    return [...section.querySelectorAll('.jd-discussion-reactions')].map(panel => panel.dataset.commentId);
+    return [...section.querySelectorAll('.jd-discussion-reactions')].filter(p=>p.getClientRects().length).map(panel => panel.dataset.commentId);
   }
   function closeReactionMenu(restoreFocus = false) {
     const id = reactionMenuId; reactionMenuId = null;
@@ -395,7 +400,7 @@
         for (const row of response.reactions) {
           const entry = reactionEntry(row.commentId);
           if (entry.pending || entry.readToken !== token || entry.revision !== revisions.get(row.commentId)) continue;
-          entry.data = { commentId: row.commentId, counts: { ...row.counts }, selected: [...row.selected], canReact: row.canReact };
+          entry.epoch = generation; entry.data = { commentId: row.commentId, counts: { ...row.counts }, selected: [...row.selected], canReact: row.canReact };
           entry.error = ''; entry.unknown = false;
         }
       } catch {
@@ -415,7 +420,13 @@
   function scheduleReactions() {
     if (!reactionReadEnabled || reactionScheduled) return;
     reactionScheduled = true;
-    queueMicrotask(() => { reactionScheduled = false; readReactions(); });
+    queueMicrotask(() => { reactionScheduled = false;
+      visitorId();
+      const ids = reactionIds().filter(id=>{
+        const item = reactionEntry(id);
+        return !item.readToken && !item.pending && !item.error && (!item.data || item.epoch!==reactionEpoch);
+      });
+      if (ids.length) readReactions(ids); });
   }
   async function changeReaction(id, type) {
     const entry = reactionEntry(id), previousVisitor = reactionVisitor, visitor = visitorId();
@@ -500,7 +511,7 @@
   // Keep raw pages/seen IDs/cursors intact; project only the public display tree.
   function projectRoots(roots) {
     return roots.flatMap(root => {
-      // Root pagination returns the complete flat reply list for each tree.
+      if (Number.isInteger(root.replyCount)) return root.status==='published' || root.publishedReplies ? [root] : [];
       // Keep anonymous context only when this tree still has published content.
       if (root.status !== 'published' && !(root.replies ?? []).some(reply => reply.status === 'published')) return [];
       const referenced = new Set((root.replies ?? []).filter(reply => reply.status === 'published')
@@ -510,7 +521,7 @@
     });
   }
   function visibleCount(page) {
-    return projectRoots(page.comments).reduce((count, root) => count + 1 + root.replies.length, 0);
+    return projectRoots(page.comments).reduce((count, root) => count + 1 + (root.replyCount ?? root.replies.length), 0);
   }
   function findComment(id) {
     for (const page of [state.persistent, state.pages.get(state.activeVersion)]) {
@@ -623,6 +634,7 @@
     }
     function refresh() {
       for (const [body, control] of controls) {
+        if (!body.isConnected) { observer?.unobserve(body); controls.delete(body); continue; }
         control.update();
         observer?.observe(body);
       }
@@ -659,12 +671,13 @@
       if (box.open) {
         opened.add(key);
         bodyDisclosure.refresh();
+        scheduleReactions();
       } else opened.delete(key);
     });
     return box;
   }
   function showWeek(value) {
-    weekly = value;
+    weekly = value; scheduleReactions();
     today.setAttribute('aria-pressed', String(!weekly));
     week.setAttribute('aria-pressed', String(weekly));
     for (const box of comments.querySelectorAll('[data-source-day]')) {
@@ -681,6 +694,7 @@
       const partial = comments.querySelector('.jd-day-progress');
       more.hidden = !state.pages.get(state.activeVersion)?.nextCursor ||
         (weekly ? week : today).dataset.complete === 'true';
+      rootCount.textContent = (weekly ? week : today).dataset.progress;
       more.textContent = weekly ? '加载更多本周讨论' : '加载更多 D' + day + ' 讨论';
       if (partial) {
         partial.hidden = more.hidden;
@@ -703,12 +717,12 @@
     }
     bodyDisclosure.refresh();
   }
-  function renderDays(roots, page) {
+  function renderDays(roots, page, display) {
     const partial = page.nextCursor;
     const groups = new Map();
     for (const root of roots) {
       if (root.pinnedAt && root.authorKind === 'maintainer') {
-        comments.append(renderComment(root, true));
+        comments.append(display(root));
         continue;
       }
       const ref = runtime.decodeSource(root.pageHash);
@@ -739,7 +753,7 @@
       const key = state.activeVersion + ':' + source;
       const box = fold(key, (source ? 'D' + source : '未标注日期') + ' · ' + items.length + ' 条讨论' + suffix);
       box.dataset.sourceDay = source;
-      items.forEach(root => box.append(renderComment(root, true)));
+      items.forEach(root => box.append(display(root)));
       comments.append(box);
     }
     more.textContent = '加载更多本周讨论';
@@ -801,13 +815,14 @@
     article.dataset.commentId = comment.id;
     article.id = `jd-comment-${comment.id}`;
     article.tabIndex = -1;
+    if (isRoot && comment.linked) article.append(make('div','jd-reply-gap','链接指向的讨论'));
     const published = comment.status === 'published';
     if (published) {
       const meta = make('div', 'jd-discussion-meta');
       if (isRoot && comment.featured) meta.append(make('span', 'jd-featured', '★ 精选'));
       if (isRoot && Object.hasOwn(categories, comment.category))
         meta.append(make('span', 'jd-category', categories[comment.category]));
-      const status = isRoot && runtime.helpStatus(comment, comment.replies.some(r => r.status === 'published'));
+      const status = isRoot && runtime.helpStatus(comment, !!comment.publishedReplies || comment.replies.some(r => r.status === 'published'));
       if (status) meta.append(make('span',status.cls,status.label));
       meta.append(make('strong', 'jd-discussion-author', author(comment)));
       window.__jdBadges?.append(meta, comment.badge);
@@ -854,7 +869,8 @@
         comment.status === 'withdrawn' ? '这条留言已由作者撤回。' : comment.status === 'hidden' ? words.hidden : words.deleted));
       article.append(dateTime(comment.createdAt));
     }
-    if (isRoot && Array.isArray(comment.replies) && comment.replies.length) {
+    if (isRoot && comment.replyCount>0) renderReplies(article,comment);
+    else if (isRoot && Array.isArray(comment.replies) && comment.replies.length) {
       const replies = make('div', 'jd-discussion-replies');
       replies.setAttribute('aria-label', words.replies);
       const rest = comment.replies.length > 2 ? fold('replies:' + comment.id,
@@ -868,6 +884,124 @@
       article.append(replies);
     }
     return article;
+  }
+  const collapsedThreads = new Set();
+  function renderReplies(article, root, previous=new Map()) {
+    const list = make('div','jd-discussion-replies');
+    list.setAttribute('aria-label',words.replies);
+    const targets = new Map([root,...root.replies].map(c=>[c.id,c]));
+    const closed = collapsedThreads.has(root.id);
+    const rows = closed ? root.replies.slice(0,2) : root.replies;
+    const tail = make('div','jd-reply-tail');
+    const progress = make('span','jd-page-count');
+    progress.setAttribute('role','status');
+    const next = make('button','jd-page-link jd-reply-more');
+    const collapse = make('button','jd-page-link jd-reply-collapse','收起回复');
+    next.type = collapse.type = 'button';
+    const cachedExtra = root.replies.length - rows.length;
+    const remaining = root.replyCount - root.replies.length;
+    if (root.replyCount>2) {
+      progress.textContent = '回复 ' + rows.length + ' / ' + root.replyCount;
+      tail.append(progress);
+      if (cachedExtra || root.nextReply) {
+        next.textContent = cachedExtra ? '展开已读回复' : '再看 ' + Math.min(10,Math.max(1,remaining)) + ' 条回复';
+        tail.append(next);
+      }
+      if (rows.length>2) tail.append(collapse);
+    }
+    function repaint(){
+      const previous = new Map([...list.querySelectorAll(':scope > .jd-discussion-reply')].map(node=>[node.dataset.commentId,node]));
+      list.remove();
+      renderReplies(article,root,previous);
+      bodyDisclosure.refresh();
+      scheduleReactions();
+    }
+    const detached = root.jumpReply && !closed ? root.jumpReply : null;
+    for (const row of rows) {
+      if (row.id===detached) list.append(make('div','jd-reply-gap','以下为定位到的回复'));
+      list.append(previous.get(row.id) ?? renderComment(row,false,root,targets));
+    }
+    if (tail.childElementCount) list.append(tail);
+    article.append(list);
+    collapse.addEventListener('click',()=>{
+      if (state.pending || state.posting) return;
+      if (list.contains(composerHost)) closeComposer(false);
+      collapsedThreads.add(root.id);
+      repaint();
+      const button = document.getElementById(article.id)?.querySelector('.jd-reply-more');
+      button?.focus({preventScroll:true});
+      button?.scrollIntoView({block:'center',behavior:'instant'});
+    });
+    next.addEventListener('click', async ()=>{
+      if (state.pending || state.posting || next.disabled) return;
+      const current = findComment(root.id)?.root;
+      if (!current) return;
+      const start = cachedExtra ? 2 : current.replies.length - Number(!!current.jumpReply);
+      const cursor = current.nextReply;
+      if (cachedExtra) collapsedThreads.delete(root.id);
+      else {
+        next.disabled = true;
+        next.textContent = '正在加载…';
+        try {
+          const slice = await readThread(root.id,root.discussionScope==='persistent',cursor);
+          if (!next.isConnected || current!==findComment(root.id)?.root || current.nextReply!==cursor) return;
+          if (!slice || slice.id!==root.id || !slice.replies.length || slice.nextReply===cursor) throw Error('INVALID_PAGE');
+          const ids = new Set(slice.replies.map(row=>row.id));
+          if (ids.has(current.jumpReply)) delete current.jumpReply;
+          const jump = current.replies.find(row=>row.id===current.jumpReply);
+          current.replies = current.replies.filter(row=>row!==jump && !ids.has(row.id)).concat(slice.replies);
+          if (jump) current.replies.push(jump);
+          current.nextReply = slice.nextReply;
+          current.replyCount = slice.replyCount;
+        } catch {
+          next.disabled = false;
+          next.textContent = '加载失败，点此重试';
+          return;
+        }
+      }
+      const top = tail.getBoundingClientRect().top;
+      const hadFocus = document.activeElement===next;
+      const first = current.replies[start];
+      repaint();
+      const added = first && document.getElementById('jd-comment-'+first.id);
+      if (added) {
+        if (hadFocus) added.focus({preventScroll:true});
+        window.scrollBy({top:added.getBoundingClientRect().top-top,behavior:'instant'});
+      }
+    });
+  }
+  async function readThread(target, persistent, afterReply=null) {
+    const sectionName = persistent ? 'persistent':'current';
+    const request = requestFor(persistent ? context.guideVersion : state.activeVersion,null,sectionName);
+    const result = await runtime.transport.readDiscussion({...request,target,afterReply});
+    if (!result.ok) throw Error('INVALID_THREAD');
+    return (persistent ? result.persistent : result.currentVersion).comments[0];
+  }
+  async function loadTarget(id, persistent, valid=()=>true) {
+    const known = findComment(id);
+    const root = known?.root || await readThread(id,persistent);
+    if (!root || !valid()) return false;
+    const page = persistent ? state.persistent : state.pages.get(state.activeVersion);
+    if (!page) return false;
+    const reply = root.replies.find(r=>r.id===id);
+    if (root.id!==id && !reply) return false;
+    let current = page.comments.find(r=>r.id===root.id);
+    if (!current) {
+      current = root;
+      page.comments.unshift(current);
+      page.seen.add(current.id);
+      current.linked = true;
+      if (reply && root.replies.indexOf(reply)>1) current.jumpReply = id;
+    } else if (reply && !current.replies.some(c=>c.id===id)) {
+      current.replies = current.replies.filter(c=>c.id!==current.jumpReply);
+      current.replies.push(reply);
+      current.jumpReply=id;
+      current.replyCount=root.replyCount;
+    }
+    collapsedThreads.delete(root.id);
+    if (!matchesCategory(current)) { filter.value=''; featured.checked=false; }
+    renderPage();
+    return true;
   }
   function renderVersions() {
     versions.hidden = state.index.length === 0;
@@ -895,11 +1029,12 @@
     // A count can include matches beyond this page. Stop at the first visible group or a failed read.
     if (!compact || !day || (!filter.value && !featured.checked)) return;
     const page = state.pages.get(state.activeVersion);
+    // A sparse filter must not defeat the automatic page budget.
     const visited = new Set();
-    while (page?.dayTotals && page.nextCursor && !more.hidden && !state.pending && !state.posting &&
+    while (page?.dayTotals && page.comments.length<60 && (page.autoBatches||0)<2 && !page.autoStopped && page.nextCursor && !more.hidden && !state.pending && !state.posting &&
         !visited.has(page.nextCursor) && !comments.querySelector('[data-source-day]:not([hidden])')) {
       visited.add(page.nextCursor);
-      await loadMore();
+      await loadMore(true);
     }
   }
   for (const input of [filter, featured]) input.addEventListener('change', () => {
@@ -907,33 +1042,39 @@
     renderPage();
     revealFirstMatch();
   });
-  function renderPage() {
+  function renderPage(append=false) {
     const page = state.pages.get(state.activeVersion);
     if (!page) return;
     // A comment-tree refresh/version change invalidates view eligibility, not other comments' writes.
-    reactionEpoch++;
     state.threadLocked = page.status === 'locked';
     lockedNotice.hidden = page.status !== 'locked';
     rootAction.hidden = !writeEnabled || state.threadLocked || state.activeVersion !== context.guideVersion;
     rootAction.disabled = state.pending || state.posting;
-    bodyDisclosure.reset();
+    const nodes = new Map();
+    if (append) {
+      for (const article of section.querySelectorAll('.jd-discussion-comment')) {
+        if (!article.querySelector(':scope > .jd-reply-gap')) nodes.set(article.dataset.commentId,article);
+      }
+    } else bodyDisclosure.reset();
+    const display = row=>nodes.get(row.id) ?? renderComment(row,true);
     persistentComments.replaceChildren();
     const persistentPage = state.persistent;
     persistent.hidden = !persistentPage;
     if (persistentPage) {
       const kept = projectRoots(persistentPage.comments).filter(matchesCategory);
       persistent.hidden = !kept.length && !persistentPage.nextCursor;
-      kept.forEach(comment => persistentComments.append(renderComment(comment, true)));
+      kept.forEach(comment => persistentComments.append(display(comment)));
     }
     persistentMore.hidden = !persistentPage?.nextCursor;
     persistentMore.disabled = state.pending || state.posting;
     comments.replaceChildren();
     const visibleRoots = projectRoots(page.comments).filter(matchesCategory);
     more.hidden = !page.nextCursor;
-    if (day) renderDays(visibleRoots, page);
-    else if (visibleRoots.length) visibleRoots.forEach(comment => comments.append(renderComment(comment, true)));
+    if (day) renderDays(visibleRoots, page, display);
+    else if (visibleRoots.length) visibleRoots.forEach(comment => comments.append(display(comment)));
     else if (filter.value || featured.checked || !page.nextCursor) comments.append(make('p', 'jd-discussion-empty',
       filter.value || featured.checked ? (page.nextCursor ? '已加载的讨论中暂无匹配留言，可继续加载。' : '暂无符合筛选条件的讨论。') : words.empty));
+    if (!day) rootCount.textContent='已加载 '+page.comments.length+' 条讨论';
     more.disabled = state.pending || state.posting;
     bodyDisclosure.refresh();
     renderVersions();
@@ -1298,10 +1439,14 @@
         selectedPage.nextCursor = data.nextCursor;
       }
     }
+    reactionEpoch++;
+    for (const item of reactionCache.values()) item.error='';
     state.pages.set(state.activeVersion, page);
     state.persistent = persistentPage;
     if (state.activeVersion === context.guideVersion) state.index = response.earlierVersions;
     // Moving the existing composer through a replaced comment tree can blur it.
+    if (state.activeTarget?.startsWith('reply:') && !findComment(state.activeTarget.slice(6)))
+      await loadTarget(state.activeTarget.slice(6),replySection==='persistent');
     const focused = document.activeElement;
     const selection = focused === nameInput || focused === bodyInput ? [focused.selectionStart, focused.selectionEnd] : null;
     renderPage();
@@ -1498,6 +1643,9 @@
       postNotice.dataset.state = 'success';
       try {
         await refreshDiscussion();
+        if (target!=='root' && posted.commentId && !findComment(posted.commentId)) {
+          await loadTarget(posted.commentId,selected?.root.discussionScope==='persistent');
+        }
         const rendered = posted.commentId && document.getElementById(`jd-comment-${posted.commentId}`);
         if (rendered) revealComment(rendered);
         (rendered || postNotice).focus({ preventScroll: true });
@@ -1580,25 +1728,47 @@
       busy(false); renderPage();
     }
   }
-  async function loadMore() {
+  async function loadMore(auto=false) {
     const page = state.pages.get(state.activeVersion);
     if (state.pending || state.posting || !page?.nextCursor) return;
     saveDraft();
     const guideVersion = state.activeVersion;
     const cursor = page.nextCursor;
-    busy(true); message('loading');
+    if (auto) page.autoBatches=(page.autoBatches||0)+1;
+    const previousText = more.textContent;
+    const hadFocus = document.activeElement===more;
+    const anchor = [...comments.querySelectorAll('.jd-discussion-comment')].find(el=>el.getClientRects().length && el.getBoundingClientRect().bottom>0);
+    let firstAdded, failed=false;
+    busy(true); more.textContent='正在加载…';
+    if (!auto) message();
     try {
       const response = await read(guideVersion, cursor);
+      if (response.currentVersion.nextCursor===cursor) throw Error('REPEATED_CURSOR');
       for (const root of response.currentVersion.comments) {
+        const linked = page.comments.find(r=>r.linked && r.id===root.id);
+        if (linked) {page.comments.splice(page.comments.indexOf(linked),1); delete linked.linked; page.comments.push(linked); continue;}
+        if (!page.seen.has(root.id)) firstAdded ??= root.id;
         if (!page.seen.has(root.id)) { page.comments.push(root); page.seen.add(root.id); }
       }
       page.nextCursor = response.currentVersion.nextCursor;
       page.dayTotals = response.currentVersion.dayTotals;
       message();
     } catch {
-      message('error', loadMore);
+      page.autoStopped=true; failed=true;
     } finally {
-      busy(false); renderPage();
+      busy(false);
+      more.textContent=previousText;
+      if (failed) more.textContent='加载失败，点此重试';
+      else {
+        const anchorTop=anchor?.isConnected ? anchor.getBoundingClientRect().top : null;
+        renderPage(true);
+        const next = firstAdded && document.getElementById('jd-comment-'+firstAdded);
+        if (anchorTop!=null) {
+          const current = document.getElementById(anchor.id);
+          if (current) scrollBy({top:current.getBoundingClientRect().top-anchorTop,behavior:'instant'});
+        }
+        if (hadFocus && next?.getClientRects().length) next.focus({preventScroll:true});
+      }
     }
   }
   function rememberPersistent(response, reset = false) {
@@ -1643,8 +1813,13 @@
     const run = ++locationGeneration;
     const id = location.hash.slice(1);
     if (!new RegExp('^jd-comment-[0-9a-f]{8}-[0-9a-f-]{27}$', 'i').test(id)) return;
-    const visited = new Set();
-    while (run === locationGeneration) {
+    const key=id.slice('jd-comment-'.length);
+    if (!document.getElementById(id)) {
+      try {
+        await loadTarget(key,new URLSearchParams(location.search).get('discussionScope')==='persistent',()=>run===locationGeneration);
+      } catch { message('error',followLocation); return; }
+    }
+    if (run === locationGeneration) {
       const match = (filter.value || featured.checked) && findComment(id.slice('jd-comment-'.length));
       if (match && !matchesCategory(match.root)) { filter.value = ''; featured.checked = false; renderPage(); }
       const target = document.getElementById(id);
@@ -1653,12 +1828,6 @@
         bodyDisclosure.revealTarget(target);
         target.focus({ preventScroll: true }); target.scrollIntoView({ block: 'center', behavior: 'instant' }); return;
       }
-      const persistentTarget = new URLSearchParams(location.search).get('discussionScope') === 'persistent';
-      const page = persistentTarget ? state.persistent : state.pages.get(state.activeVersion);
-      if (!page?.nextCursor || visited.has(page.nextCursor)) break;
-      visited.add(page.nextCursor);
-      if (persistentTarget) await loadPersistent(); else await loadMore();
-      if (state.pending || state.posting) return;
     }
     if (run === locationGeneration) postNotice.textContent = words.missing;
   }
@@ -1679,11 +1848,57 @@
       replayLocation();
     }
   }
-  window.addEventListener('hashchange', followLocation); window.addEventListener('popstate', followLocation);
-  more.addEventListener('click', loadMore);
-  loadVersion(context.guideVersion)
-    .then(() => initialVersion === context.guideVersion ? undefined : loadVersion(initialVersion))
-    .then(() => pendingLocation ? undefined : locateComment())
-    .finally(() => { initializingLocation = false; replayLocation(); });
+  const wantsDiscussion = () => /^#(?:jd-comment-|jd-public-discussion(?:$|-)|jd-discussion-)/.test(location.hash);
+  let started=false, approach;
+  function begin() {
+    if (started) return;
+    started=true;
+    approach?.disconnect();
+    tools.hidden=false;
+    refresh.disabled=false;
+    const startVersion = wantsDiscussion() ? initialVersion : context.guideVersion;
+    loadVersion(context.guideVersion)
+      .then(()=>startVersion===context.guideVersion ? undefined : loadVersion(startVersion))
+      .then(()=>{
+        if(location.hash==='#jd-public-discussion' && !pendingLocation && Math.abs(mount.getBoundingClientRect().top)<innerHeight)
+          mount.scrollIntoView({block:'start',behavior:'instant'});
+        return pendingLocation ? undefined : locateComment();
+      })
+      .finally(()=>{initializingLocation=false;replayLocation();});
+  }
+  function locationChanged(){
+    if (!started) { if(wantsDiscussion()) begin(); return; }
+    if (wantsDiscussion() || followingLocation) followLocation();
+  }
+  window.addEventListener('hashchange',locationChanged);
+  window.addEventListener('popstate',locationChanged);
+  more.addEventListener('click',()=>loadMore(false));
+  function autoEligible(page){
+    return !!page?.nextCursor && (page.autoBatches||0)<2 && page.comments.filter(r=>!r.linked).length<60 && !page.autoStopped &&
+      !filter.value && !featured.checked && !more.hidden && !state.activeTarget && !state.posting &&
+      !state.pending && !followingLocation && !initializingLocation && !document.hidden;
+  }
+  if ('IntersectionObserver' in window) {
+    const tail = new IntersectionObserver(entries=>{
+      const page=state.pages.get(state.activeVersion);
+      if (entries.at(-1).isIntersecting && autoEligible(page)) loadMore(true);
+    },{rootMargin:'0px 0px 160px 0px'});
+    tail.observe(more);
+  }
+  if (wantsDiscussion() || !('IntersectionObserver' in window)) begin();
+  else {
+    tools.hidden=true;
+    refresh.disabled=true;
+    function observeApproach(){
+      if (started) return;
+      approach?.disconnect();
+      approach=new IntersectionObserver(entries=>{
+        if(entries.some(e=>e.isIntersecting)) begin();
+      },{rootMargin:Math.round(window.innerHeight)+'px 0px'});
+      approach.observe(mount);
+    }
+    observeApproach();
+    window.addEventListener('resize',observeApproach,{passive:true});
+  }
 })();
 </script>

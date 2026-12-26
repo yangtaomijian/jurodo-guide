@@ -683,3 +683,26 @@ dialog.jd-confirm button:last-child {color:#fff;background:#a13723;border-color:
   #jd-public-discussion .jd-compact .jd-badge-toggle {padding:.25rem .4rem;gap:.2rem}
   #jd-discussion-hub .jd-discussion-views button {padding-inline:.42rem}
 }
+
+#jd-public-discussion .jd-reply-tail,
+#jd-public-discussion .jd-root-tail {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.15rem .9rem;
+  font-size:.87rem; line-height:1.5; color:var(--jd-text-soft);
+}
+#jd-public-discussion .jd-root-tail {justify-content:center;margin:1rem auto;}
+#jd-public-discussion .jd-root-tail:has(button[hidden]) {display:none;}
+#jd-public-discussion .jd-page-link {
+  cursor:pointer; color:var(--jd-primary); background:none; font:inherit;
+  border:none;padding:.35rem 0;font-weight:550;min-height:40px;
+}
+#jd-public-discussion .jd-page-link:hover {text-decoration:underline;text-underline-offset:.2em}
+#jd-public-discussion .jd-page-link:disabled {color:var(--jd-text-soft);cursor:progress}
+#jd-public-discussion .jd-reply-gap {margin-top:.7rem; color:var(--jd-text-soft);font-size:.82rem;}
+#jd-public-discussion .jd-page-count {font-variant-numeric:tabular-nums;}
+#jd-public-discussion :is(.jd-discussion-comment,.jd-discussion-reply):target {outline:2px solid var(--jd-primary);outline-offset:3px;border-radius:5px;}
+#jd-public-discussion .jd-day-progress {display:none}
+#jd-public-discussion .jd-discussion-tools[hidden]{display:none!important}
+@media (max-width:600px){
+ #jd-public-discussion .jd-page-link {min-height:44px}
+ #jd-public-discussion .jd-reply-tail {column-gap:.65rem}
+}

@@ -203,7 +203,12 @@
     },
     async readDiscussion(request) {
       const url = new URL(endpoint);
-      if (community) url.searchParams.set('spoilerAware', '1');
+      if (community) {
+        url.searchParams.set('spoilerAware','1');
+        url.searchParams.set('paged','1');
+        if (request.target) url.searchParams.set('target',request.target);
+        if (request.afterReply) url.searchParams.set('afterReply',request.afterReply);
+      }
       for (const key of ['pageKey', 'locale', 'guideVersion'])
         url.searchParams.set(key, request[key]);
       for (const key of ['cursor', 'limit', 'section', ...(community ? ['sourceDay'] : [])])
