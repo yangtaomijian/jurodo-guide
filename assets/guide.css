@@ -665,6 +665,16 @@ main.content section:target > :is(h2, h3),
   font-size: .85rem;
 }
 
+#kt-search-status button {
+  min-height: 44px;
+  padding: .35rem .65rem;
+  background: transparent;
+  color: var(--kt-link);
+  font: inherit;
+  border: 1px solid currentColor;
+  border-radius: var(--kt-control-radius);
+}
+
 #kt-search-results {
   max-height: min(60dvh, 31rem);
   overflow-y: auto;

@@ -440,6 +440,9 @@ async function updateResults() {
   status.textContent = rawQuery ? "正在搜索…" : "";
   if (!rawQuery) return;
 
+  const slow = setTimeout(() => {
+    if (version === queryVersion && dialog.open) status.textContent = "正在加载攻略索引，可以继续输入…";
+  }, 600);
   try {
     const entries = await loadIndex();
     if (version !== queryVersion || !dialog.open) return;
@@ -468,7 +471,16 @@ async function updateResults() {
         request ? completionMismatch(request) : "没有找到。试试游戏原话或日期。";
     }
   } catch {
-    if (version === queryVersion && dialog.open) status.textContent = "暂时无法搜索，请重试。";
+    if (version === queryVersion && dialog.open) {
+      status.textContent = "暂时无法加载搜索，请检查网络。";
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.textContent = "重新搜索";
+      retry.onclick = () => { input.focus(); updateResults(); };
+      status.append(" ", retry);
+    }
+  } finally {
+    clearTimeout(slow);
   }
 }
 
@@ -476,6 +488,9 @@ launcher.addEventListener("click", () => {
   dialog.showModal();
   input.focus();
   if (input.value) updateResults();
+  // Start the download while the player is typing. Leave ordinary reading
+  // and achievement previews alone, including on data-saving connections.
+  else if (!navigator.connection?.saveData) loadIndex().catch(() => {});
 });
 // The isolated save reader opens search here without fetching the guide index itself.
 if (location.hash === "#kt-search-launcher") launcher.click();
@@ -497,7 +512,9 @@ input.addEventListener("input", (event) => {
 input.addEventListener("compositionend", updateResults);
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  results.querySelector("a")?.click();
+  const first = results.querySelector("a");
+  if (first) first.click();
+  else if (status.querySelector("button")) updateResults();
 });
 results.addEventListener("click", (event) => {
   const link = event.target.closest("a[href]");

@@ -11,6 +11,10 @@ open-graph:
 twitter-card:
   title: "1.3.1 中文攻略 – 兽劳动"
 css: assets/jd-home.css
+include-in-header:
+  - text: |
+      <link rel="preload" as="image" href="assets/home-visual/worksite-phone-v13.webp" media="(max-width: 480px)" fetchpriority="low">
+      <link rel="preload" as="image" href="assets/home-visual/worksite-hero-v13.webp" media="(min-width: 481px)" fetchpriority="low">
 include-after-body:
   - text: |
       <script src="assets/jd-home.js"></script>

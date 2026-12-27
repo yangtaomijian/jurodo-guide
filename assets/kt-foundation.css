@@ -2,9 +2,26 @@
 @font-face {
   font-family: "KT Newsreader";
   src: url("fonts/newsreader-latin-standard-normal.woff2") format("woff2");
+  unicode-range: U+0021-0024, U+0026-002C, U+003B-0042, U+0045-0046, U+0048-004F,
+                 U+0051-0060, U+0063-0068, U+006A-006C, U+006E-0071, U+0073-007E,
+                 U+00A1-00B6, U+00B8-00FF, U+0131, U+0152-0153, U+02BC, U+02C6,
+                 U+02DA, U+02DC, U+0300-0304, U+0308-0309, U+0323, U+2000-206F,
+                 U+20AC, U+2122, U+2212, U+2215;
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
+}
+
+/* Keep the full face above for future headings. Use the same variable
+   outlines for date labels, current titles and the Carambi signature. */
+@font-face {
+  font-family: "KT Newsreader";
+  src: url("fonts/newsreader-guide-v1.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0020, U+0025, U+002D-003A, U+0043-0044, U+0047, U+0050,
+                 U+0061-0062, U+0069, U+006D, U+0072, U+00A0, U+00B7;
 }
 
 :root {
