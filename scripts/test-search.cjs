@@ -7,11 +7,12 @@ const root = path.resolve(__dirname, '..');
 const source = fs.readFileSync(path.join(root, 'assets/guide-lookup.js'), 'utf8');
 const context = { OpenCC: require("../assets/vendor/opencc-js/t2cn.js") };
 vm.createContext(context);
-vm.runInContext(source.slice(source.indexOf('const foldSearchScript ='), source.indexOf('async function updateResults()')) + '\nthis.search=(rows,q)=>findMatches(prepareIndex(rows),normalize(q));', context);
+vm.runInContext(source.slice(source.indexOf('const foldSearchScript ='), source.indexOf('async function updateResults()')) + '\nthis.search=(rows,q)=>findMatches(rows,normalize(q));', context);
 const rows = JSON.parse(fs.readFileSync(process.env.GUIDE_SEARCH_INDEX || path.join(root, '_site/guide-search.json')));
+const prepared = context.prepareIndex(rows);
 let count = 0;
 function top(query, href) {
-  assert.equal(context.search(rows, query)[0]?.entry.href, href, query); count++;
+  assert.equal(context.search(prepared, query)[0]?.entry.href, href, query); count++;
 }
 for (let day = 1; day <= 35; day++) {
   for (const query of [`D${day}`, `d${String(day).padStart(2,'0')}`, `第${day}天`]) top(query, `guide/d${day}.html`);
@@ -45,30 +46,60 @@ for (const q of ['当天进度百分比','百分比进度','进度百分比','�
   '没有显示百分比','没有完成度','为什么看不到百分比？','怎么显示百分比','为什么没有显示完成度',
   '完成度不显示','完成度怎么显示','日期完成度','攻略达成率','补丁安装']) top(q, displayRule);
 for (const q of ['时间线100%补收','时间线 100% 补收','100%','完成度']) top(q, checklist);
-assert.equal(context.search(rows, '完成度')[1]?.entry.href, displayRule); count++;
+assert.equal(context.search(prepared, '完成度')[1]?.entry.href, displayRule); count++;
 for (const q of ['D27 93%','D27 百分比','D27 完成度','D21 97%']) {
   top(q, checklist + '#completion-' + q.split(' ')[0].toLowerCase());
 }
 for (const q of ['D27 卡在93%','D27还差两项']) top(q, checklist + '#completion-d27-93');
 top('为什么 D27 只有 93%？', checklist + '#completion-d27');
 top('D21卡在97%', checklist + '#completion-d21');
-assert.deepEqual(Array.from(context.search(rows, 'D27 93%'), x => x.entry.href),
+assert.deepEqual(Array.from(context.search(prepared, 'D27 93%'), x => x.entry.href),
   [checklist + '#completion-d27', checklist + '#completion-d27-93']); count++;
 for (const q of ['进度','解锁条件','D14 条件','D27 百分比','D27 完成度']) {
-  assert(!context.search(rows, q).some(x => x.entry.href === displayRule), q); count++;
+  assert(!context.search(prepared, q).some(x => x.entry.href === displayRule), q); count++;
 }
 // 17/29 floors to 58%. It now has an exact answer even though there is no dedicated FAQ.
-for (const q of ['D999 百分比','D27 只有59%','D18 99%','D18 差67项','D36 90%','D27 为什么看不到百分比','百分比进度xyz','D27 百分比进度','时间线怎么解锁']) {
-  assert.equal(context.search(rows,q).length,0,q); count++;
+for (const q of ['D999 百分比','D27 只有59%','D18 99%','D18 差67项','D36 90%','D27 为什么看不到百分比','百分比进度xyz','D27 百分比进度','时间线怎么解锁xyz','第十八天卡在99%怎么办','请问第九十天还差一项怎么办','D17午休怎么选','第十八天午休在哪','时间线怎么解锁未知功能']) {
+  assert.equal(context.search(prepared,q).length,0,q); count++;
 }
-const prepared = context.prepareIndex(rows);
+
+for (const [q,href] of [
+  ['时间线怎么解锁','mechanics/gp.html#unlock-timeline'],
+  ['請問，怎麼解鎖時間軸？','mechanics/gp.html#unlock-timeline'],
+  ['怎么解锁时间线','mechanics/gp.html#unlock-timeline'],
+  ['请问时间线要怎么解锁呀？','mechanics/gp.html#unlock-timeline'],
+  ['我的时间线为什么不显示百分比',displayRule],
+  ['图库怎么打开','mechanics/gp.html#unlock-gallery'],
+  ['在哪里看CG','collectibles/gallery.html'],
+  ['怎么开启剧情缩短','guide/d1.html#shortening'],
+  ['怎么刷GP','mechanics/gp.html#balance'],
+  ['存档文件在哪里','save-check/'],
+  ['怎么把存档同步到补收进度',checklist+'#completion-progress'],
+  ['文治的年龄是多少','background/characters.html#bunji'],
+  ['画廊在哪里购买','mechanics/gp.html#unlock-gallery'],
+  ['隐藏分支检测要多少GP','mechanics/gp.html#unlock-branch-detection'],
+  ['无限午休怎么开','mechanics/gp.html#unlock-unlimited-lunch'],
+  ['GP不够怎么办','mechanics/gp.html#balance'],
+  ['斗次郎今年几岁了？','background/characters.html#tojiro'],
+  ['监督的真名叫什么','background/characters.html#anamori'],
+  ['怎么回到第五天','mechanics/timeline.html#back-to-d5'],
+  ['第二天午休去哪','guide/d2-lunch.html'],
+  ['怎么导入游戏存档','save-check/'],
+  ['怎么备份补收进度',checklist+'#completion-progress'],
+  ['我Ｄ２７卡在９３％怎么补满？',checklist+'#completion-d27-93'],
+]) {
+  top(q,href);
+}
 function checkAnswer(query, day, text) {
-  const hit = context.findMatches(prepared,query)[0]?.entry;
+  const hit = context.search(prepared,query)[0]?.entry;
   assert.equal(hit?.href, checklist + '#completion-d' + day,query);
   assert(hit.context.includes(text),query + ' ' + hit.context);
   count++;
 }
 checkAnswer('D27 只有58%',27,'17 / 29 项，还差 12 项');
+checkAnswer('请问第十八天卡在98%怎么办？',18,'65 / 66 项，还差 1 项');
+checkAnswer('第十八天还差一个怎么办？',18,'65 / 66 项，还差 1 项');
+checkAnswer('第十四天100%为什么还没满',14,'仍可能未满 20 项');
 checkAnswer('Ｄ１８ 卡在９８％',18,'65 / 66 项，还差 1 项');
 checkAnswer('第18天 還差一項',18,'98%');
 checkAnswer('D14 80%',14,'原版中文 80% · 12 / 15 项，还差 3 项；完整剧情 80% · 16 / 20 项，还差 4 项');
@@ -102,7 +133,7 @@ for (const [traditional, simplified] of [
   ['D29 友好地扳手腕', 'D29 友好地扳手腕'], ['你說吧', '你说吧'],
   ['Ｄ１７ 時間線', 'D17 时间线'], ['不可能存在的測試詞xyz', '不可能存在的测试词xyz'],
 ]) {
-  const hrefs = (q) => Array.from(context.search(rows, q), x => x.entry.href);
+  const hrefs = (q) => Array.from(context.search(prepared, q), x => x.entry.href);
   const expected = hrefs(simplified);
   if (!['Ｄ１７ 時間線', '不可能存在的測試詞xyz'].includes(traditional)) {
     assert(expected.length, simplified);
@@ -110,13 +141,13 @@ for (const [traditional, simplified] of [
   assert.deepEqual(hrefs(traditional), expected, traditional);
   count++;
 }
-for (const q of ['', '不存在的关键词xyz', 'D999', 'D17 午休']) { assert.equal(context.search(rows,q).length,0,q);count++; }
+for (const q of ['', '不存在的关键词xyz', 'D999', 'D17 午休']) { assert.equal(context.search(prepared,q).length,0,q);count++; }
 for (const q of ['D1','D2','D10','D35']) {
-  assert(context.search(rows,q).every(x=>!x.entry.day || x.entry.day.toLowerCase()===q.toLowerCase()),q);count++;
+  assert(context.search(prepared,q).every(x=>!x.entry.day || x.entry.day.toLowerCase()===q.toLowerCase()),q);count++;
 }
-for (const q of ['画廊 D7','图库 D7']) {assert(context.search(rows,q).every(x=>x.entry.gallery),q);count++;}
+for (const q of ['画廊 D7','图库 D7']) {assert(context.search(prepared,q).every(x=>x.entry.gallery),q);count++;}
 for (const row of rows.filter(x => x.achievement || x.gallery || x.ending || x.titleArt)) {
-  assert(context.search(rows,row.name).slice(0,5).some(x=>x.entry.href===row.href), row.name);
+  assert(context.search(prepared,row.name).slice(0,5).some(x=>x.entry.href===row.href), row.name);
   count++;
 }
 assert.equal(new Set(rows.map(x=>x.href)).size,rows.length,'duplicate targets');

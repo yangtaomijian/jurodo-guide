@@ -665,6 +665,14 @@ main.content section:target > :is(h2, h3),
   font-size: .85rem;
 }
 
+.kt-search-discussion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .7rem;
+  margin-top: .5rem;
+}
+
 #kt-search-status button {
   min-height: 44px;
   padding: .35rem .65rem;

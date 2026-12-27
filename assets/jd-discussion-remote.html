@@ -156,6 +156,22 @@
       throw Object.assign(Error('PHOTO_FAILED'),{outcomeUnknown:false,code:typeof error.code==='string'?error.code:'IMAGE_UNAVAILABLE',fieldErrors:error.fieldErrors});
     }
   }
+  // Bound reads through body consumption. Writes have separate outcome rules.
+  async function readList(url) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch(url, { method:'GET', mode:'cors', credentials:'omit',
+        referrerPolicy:'no-referrer', signal:controller.signal });
+      const data = await response.json();
+      if (!response.ok) {
+        if (response.status===503 && data?.code==='SEARCH_UNAVAILABLE') throw Error('SEARCH_UNAVAILABLE');
+        if (response.status===400 && data?.fieldErrors?.cursor==='INVALID_CURSOR') throw Error('INVALID_CURSOR');
+        throw Error('DISCUSSION_READ_FAILED');
+      }
+      return data;
+    } finally { clearTimeout(timer); }
+  }
   window.__jdDiscussionRemoteTransport = Object.freeze({
     reactionVersion: community ? 3 : 2,
     ...(community ? {
@@ -213,29 +229,13 @@
         url.searchParams.set(key, request[key]);
       for (const key of ['cursor', 'limit', 'section', ...(community ? ['sourceDay','dayOnly'] : [])])
         if (request[key] !== null && request[key] !== undefined) url.searchParams.set(key, request[key]);
-      const response = await fetch(url, { method: 'GET', mode: 'cors', credentials: 'omit',
-        referrerPolicy: 'no-referrer' });
-      if (!response.ok) throw Error('DISCUSSION_READ_FAILED');
-      return response.json();
+      return readList(url);
     },
     async readSummary(request) {
       const url = new URL(endpoint + '/summary');
       for (const key of ['guideVersion', 'scope', 'locale', 'cursor', 'limit', ...(community ? ['category','featured','unresolved','q','author','kind','source','since','until','safe'] : [])])
         if (request[key] !== null && request[key] !== undefined && request[key] !== '') url.searchParams.set(key, request[key]);
-      const searching = ['q','author','kind','source','since','until','safe'].some(k=>url.searchParams.has(k));
-      const controller = searching ? new AbortController() : null;
-      const timer = controller && setTimeout(()=>controller.abort(), 8000);
-      try {
-        const response = await fetch(url, { method:'GET', mode:'cors', credentials:'omit',
-          referrerPolicy:'no-referrer', signal:controller?.signal });
-        const data = await response.json();
-        if (!response.ok) {
-          if (response.status===503 && data?.code==='SEARCH_UNAVAILABLE') throw Error('SEARCH_UNAVAILABLE');
-          if (response.status===400 && data?.fieldErrors?.cursor==='INVALID_CURSOR') throw Error('INVALID_CURSOR');
-          throw Error('DISCUSSION_READ_FAILED');
-        }
-        return data;
-      } finally { if (controller) clearTimeout(timer); }
+      return readList(url);
     },
     async postComment(input) {
       const payload = {

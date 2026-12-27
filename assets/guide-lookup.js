@@ -366,7 +366,52 @@ function completionMismatch(request) {
   return request.day + " 的清单与这个数值不匹配，请核对日期、百分比和游戏版本。";
 }
 
+// Translate complete player questions into existing index terms. Keep unknown
+// qualifiers, dates and numbers intact so a near miss cannot imply an answer.
+function guideQuestion(query) {
+  if (query.length > 128) return query;
+  const text = query.replace(/^(?:请问(?:一下)?|想问一下|我想知道|麻烦问下)[ ,、]*/, "")
+    .replace(/[?！!。]+$/, "").replace(/(?:呢|呀|啊|吗)$/, "").trim()
+    .replace(/第([一二三四五六七八九]|[一二三]?十[一二三四五六七八九]?)天/g, (_, n) => {
+      const digit = s => "零一二三四五六七八九".indexOf(s);
+      const [a, b] = n.split("十");
+      return "d" + (b === undefined ? digit(a) : (a ? digit(a) : 1) * 10 + digit(b)) + " ";
+    });
+  const q = text.replace(/ /g, "").replace(/^第?(\d+)天/, "d$1")
+    .replace(/要?怎么(?:样)?|如何|怎样/, "怎么").replace(/在哪[里儿]/, "在哪");
+  const feature = q.match(/时间线|时间轴|图库|画廊|隐藏分支检测|无限午休/);
+  if (feature) {
+    const subject = feature[0].replace("时间轴", "时间线");
+    const action = q.replace(feature[0] + "功能", feature[0]).replace(feature[0], "");
+    if (/^(?:怎么|在哪|什么时候)(?:才能|才可以|能|可以)?(?:解锁|开启|打开|开|购买|买到?)$|^在哪$|^解锁条件$|^(?:解锁)?(?:需要|要|花)多少gp$/.test(action)) {
+      return "解锁" + subject + "功能";
+    }
+  }
+  if (/^(?:剧情缩短怎么(?:开|开启|设置)|怎么(?:开|开启|设置)剧情缩短)$/.test(q)) return "剧情缩短";
+  if (/^(?:我的)?gp(?:不够了?|不足|怎么赚|怎么刷|怎么获得|从哪来)(?:怎么办)?$|^怎么(?:赚|刷|获得)gp$/.test(q)) return "手头的钱够不够";
+  if (/^(?:游戏)?存档(?:文件夹?)?(?:在哪|怎么(?:导入|检查|检测|体检))$|^怎么(?:导入|检查|检测|读取?)(?:游戏)?存档$/.test(q)) return "存档体检";
+  if (/^怎么(?:批量勾选(?:日期)?|(?:导入|导出|备份|恢复|同步)(?:补收)?进度|把存档同步到补收进度)$/.test(q)) return "补收进度";
+  if (/^(?:时间线)?怎么(?:补收|补漏|查缺项|到100%)$/.test(q)) return "时间线100%补收";
+  if (/^(?:怎么|在哪)(?:查看|看|显示)(?:时间线)?(?:百分比|完成度)$/.test(q)) return "百分比显示条件";
+  if (/^(?:我的)?(?:时间线)?(?:不显示|没有显示|没有|看不到)(?:时间线)?(?:百分比|完成度)$/.test(q.replace("为什么", ""))) return "百分比显示条件";
+  const directory = q.match(/^(?:怎么|在哪|哪里)(?:看|查看|找)(cg|图库|画廊|人物资料|角色资料|成就|午休地图)$/);
+  if (directory) return directory[1];
+  const back = q.match(/^怎么(?:快速)?(?:回到|返回|跳回)(d\d+|第?\d+天)$/);
+  if (back) return "回到 " + back[1];
+  const lunch = q.match(/^(d\d+)的?午休(?:去哪里?|怎么选|在哪|攻略|有什么)$/);
+  if (lunch) return lunch[1] + " 午休";
+  const dated = text.replace(/第?(\d+)天/, "d$1 ").match(/^(?:为什么 *)?(?:我的? *)?(d *\d+)(.*)$/);
+  const remaining = dated?.[2].replace(/ /g, "").match(/^还?[差缺少](\d{1,3}|[一二两三四五六七八九十])(?:个项?|项)(?:怎么办|怎么补)?$/);
+  if (remaining) return dated[1] + " 还差" + remaining[1] + "项";
+  const progress = dated?.[2].replace(/ /g, "").match(/^的?(?:完成度|进度|百分比)?(?:一直)?(卡在|卡|只有|停在|还停在|是)?(\d{1,3}%)(?:了)?(?:怎么办|怎么补|怎么补满|还差几项|还差什么|怎么到100%|为什么还没满)?$/);
+  if (progress) return dated[1] + " " + (progress[1] || "") + progress[2];
+  const person = q.match(/^([\u4e00-\u9fff]{2,5}?)(?:的|今年)?(几岁|多大|真名|师傅|师父|血型|年龄|工龄)(?:了|是谁|是多少|是什么|叫什么)?$/);
+  if (person) return person[1] + person[2].replace("师父", "师傅");
+  return text || query;
+}
+
 function findMatches(entries, query) {
+  query = guideQuestion(query);
   const request = completionQuery(query);
   if (request) {
     const href = "collectibles/timeline-completion.html#completion-" + request.day.toLowerCase();
@@ -411,6 +456,7 @@ function findMatches(entries, query) {
   for (const entry of entries) {
     if (galleryQuery && !entry.gallery) continue;
     if (day && entry.day && entry.day.toLowerCase() !== day) continue;
+    if (day && phrase === "午休" && !entry.href.startsWith("guide/" + day)) continue;
     const contains = (field) => rules.every((rule) => typeof rule === "string" ? field.includes(rule) : rule.test(field));
     const displayRule = percentOverview && entry.href === "mechanics/timeline.html#percent";
     if (!displayRule && !contains(entry.words)) continue;
@@ -466,9 +512,28 @@ async function updateResults() {
     if (matches.length > resultLimit) {
       status.textContent = "找到 " + matches.length + " 项，显示前 " + resultLimit + " 项。可加日期缩小范围。";
     } else {
-      const request = !matches.length && completionQuery(query);
+      const request = !matches.length && completionQuery(guideQuestion(query));
       status.textContent = matches.length ? "找到 " + matches.length + " 项" :
-        request ? completionMismatch(request) : "没有找到。试试游戏原话或日期。";
+        request ? completionMismatch(request) : "攻略中没有找到。试试游戏原话或日期。";
+      if (!matches.length && window.__jdDiscussionRuntime?.transport?.readSummary) {
+        if (rawQuery.length > 64) {
+          status.append(" 缩短到 64 个字符以内，还可以搜索讨论区。");
+        } else {
+          const ask = document.createElement("button");
+          ask.type = "button";
+          ask.textContent = "去讨论区搜索";
+          ask.onclick = () => {
+            const url = new URL("discussions.html", siteRoot);
+            url.hash = "jd-search=" + encodeURIComponent(rawQuery);
+            dialog.close("result");
+            location.assign(url);
+          };
+          const row = document.createElement("span");
+          row.className = "kt-search-discussion";
+          row.append(ask, "玩家留言仅供参考，可能含剧透。");
+          status.append(row);
+        }
+      }
     }
   } catch {
     if (version === queryVersion && dialog.open) {

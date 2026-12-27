@@ -22,7 +22,7 @@
     for (const [id, defaultValue] of filters)
       el(id).parentElement.dataset.active = String(el(id).value !== defaultValue);
   }
-  let cursor=null, generation=0, pending=false;
+  let cursor=null, pending=false;
   const entries=new Map(), expanded=new Set();
   const node=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;};
   const filters=[['scope','all']];
@@ -102,16 +102,19 @@
     if(pending)return;
     browsing=true;query=null;showCriteria();load(true);
   };
-  function searchFailed(error,reset){
+  function loadFailed(error,reset,keepList){
     const expired=error?.message==='INVALID_CURSOR';
-    const message=expired?'这页结果已过期，请重新搜索。':
+    const timeout=error?.name==='AbortError';
+    const message=!query?(timeout?'讨论加载超时。':words.error):
+      expired?'这页结果已过期，请重新搜索。':
       error?.message==='SEARCH_UNAVAILABLE'?'搜索暂时停用，仍可浏览讨论和回复。':
-      error?.name==='AbortError'?'搜索超时，请稍后重试。':'暂时无法加载搜索结果，请稍后重试。';
-    retry.textContent=expired?'重新搜索':reset?'重试搜索':'重试本页';
-    retry.onclick=()=>expired||reset||hasEdits()?applySearch():load(false);
+      timeout?'搜索超时，请稍后重试。':'暂时无法加载搜索结果，请稍后重试。';
+    retry.textContent=expired?'重新搜索':!reset?'重试本页':query?'重试搜索':'重试';
+    retry.onclick=()=>query?(expired||reset||hasEdits()?applySearch():load(false)):load(expired||reset,keepList);
     el('more').hidden=true;
     el('state').textContent='';
-    recovery.replaceChildren(node('span',message+' 输入已保留。'),retry,browse);
+    recovery.replaceChildren(node('span',message+(query?' 输入已保留。':entries.size?' 已保留原列表。':'')),retry);
+    if(query)recovery.append(browse);
   }
   function criteria(validate=true){
     const fields=Object.fromEntries(new FormData(search));
@@ -177,14 +180,20 @@
     load(true);
   }
   search.onsubmit=e=>{e.preventDefault();applySearch();};
-  search.onreset=e=>{
-    if(pending){e.preventDefault();return;}
-    search.elements.to.setCustomValidity('');
+  function resetFilters(term=''){
+    for(const field of search.elements) {
+      if(field.type==='checkbox')field.checked=false;
+      else if(field.name)field.value='';
+    }
+    search.elements.q.value=term;
     search.querySelector('details').open=false;
-    browsing=false;query=null;byTopic=true;unanswered=false;previousCategory='';
-    category.value='';el('scope').value='all';featured.checked=false;
-    showCriteria();syncFilterAppearance();load(true);
-  };
+    unanswered=featured.checked=false;
+    previousCategory=category.value='';
+    el('scope').value='all';
+    syncFilterAppearance();
+    applySearch(term?recent:grouped);
+  }
+  search.onreset=e=>{e.preventDefault();if(!pending)resetFilters();};
   const views=node('div','','jd-discussion-views');
   views.setAttribute('role','group');views.setAttribute('aria-label','浏览方式');
   const grouped=node('button','按周与专题'), recent=node('button','最近更新');
@@ -260,6 +269,7 @@
     return article;
   }
   function render() {
+    featured.parentElement.hidden=!featured.checked && !Array.from(entries.values()).some(d=>d.featured);
     grouped.setAttribute('aria-pressed',String(byTopic));
     recent.setAttribute('aria-pressed',String(!byTopic&&!unanswered));
     waiting.setAttribute('aria-pressed',String(unanswered));
@@ -307,18 +317,22 @@
       featured:featured.checked,open:search.querySelector('details').open,target:hit.dataset.match,pages
     }},'');
   });
-  async function load(reset) {
-    if(pending)return;pending=true;const run=++generation;
+  function busy(value){
+    pending=value;
+    for(const field of [...search.elements,grouped,recent,waiting,featured,el('scope'),el('refresh'),el('more')])
+      field.disabled=value;
+    category.disabled=value||unanswered;
+    el('discussions').setAttribute('aria-busy',String(value));
+  }
+  async function load(reset, keepList=false) {
+    if(pending)return;
+    busy(true);
     recovery.replaceChildren();
-    if(reset){
+    if(reset && !keepList){
       if(history.state?.jdResults)history.replaceState({...history.state,jdResults:null},'');
       pages=0;cursor=null;entries.clear();el('more').hidden=true;render();
     }
-    grouped.disabled=recent.disabled=waiting.disabled=true;
-    for(const field of search.elements)field.disabled=true;
-    category.disabled=featured.disabled=true;
-    for(const id of ['scope','refresh','more'])el(id).disabled=true;
-    el('discussions').setAttribute('aria-busy','true');el('state').textContent=words.loading;
+    el('state').textContent=words.loading;
     try {
       const params=new URLSearchParams({guideVersion:config.guideVersion,scope:el('scope').value,limit:'20',locale:config.locale});
       if(query){
@@ -330,17 +344,18 @@
       if(featured.checked)params.set('featured','1');
       // Skip a limited number of empty batches. Keep the last committed
       // cursor on failure and restore by user action, not by network request.
-      let next=cursor,page;
+      let next=reset?null:cursor,page;
       const started=performance.now();
       for(let n=0;n<3;n++){
         if(next)params.set('cursor',next);
         const data=await runtime.transport.readSummary(Object.fromEntries(params));
-        if(!data.ok||!Array.isArray(data.discussions))throw Error('DISCUSSION_READ_FAILED');if(run!==generation)return;
+        if(!data.ok||!Array.isArray(data.discussions))throw Error('DISCUSSION_READ_FAILED');
         page=data.discussions.map(d=>({...d,href:discussionLink(d)}));
         next=data.nextCursor;
         if(!query||page.length||!next||performance.now()-started>1500)break;
         el('state').textContent='正在查找更早的发言…';
       }
+      if(keepList){entries.clear();pages=0;}
       for(const d of page)entries.set(d.matchId||d.rootCommentId,d);
       pages++;cursor=next;render();el('more').hidden=!cursor;
       el('state').textContent=entries.size?'':unanswered?'当前筛选范围内没有待解答的求助。':words.empty;
@@ -354,21 +369,29 @@
       }
       if(browsing)el('state').prepend('正在浏览讨论，已保留的搜索条件未应用。');
     }catch(error){
-      if(query)searchFailed(error,reset);
-      else el('state').textContent=words.error;
-    }
-    finally{
-      pending=false;category.disabled=unanswered;
-      for(const field of search.elements)field.disabled=false;
-      grouped.disabled=recent.disabled=waiting.disabled=featured.disabled=false;
-      for(const id of ['scope','refresh','more'])el(id).disabled=false;
-      el('discussions').setAttribute('aria-busy','false');
+      loadFailed(error,reset,keepList);
+    }finally{
+      busy(false);
+      receiveGuideSearch();
     }
   }
-  el('refresh').addEventListener('click',()=>reloadView());el('more').addEventListener('click',()=>load(false));
+  el('refresh').addEventListener('click',()=>!query && (browsing||!hasEdits()) ? load(true,true) : reloadView());
+  el('more').addEventListener('click',()=>load(false));
   for(const [id] of filters)el(id).addEventListener('change',()=>{syncFilterAppearance();reloadView();});
   featured.addEventListener('change',()=>reloadView());
+  // Consume the fragment once, including when the guide dialog opened on this page.
+  function receiveGuideSearch(){
+    if(pending || !runtime.supportsLabels || !location.hash.startsWith('#jd-search='))return false;
+    const term=new URLSearchParams(location.hash.slice(1)).get('jd-search')?.trim();
+    history.replaceState(history.state,'',location.pathname+location.search);
+    if(!term || term.length>search.elements.q.maxLength)return false;
+    resetFilters(term);
+    search.scrollIntoView({block:'center'});
+    return true;
+  }
+  window.addEventListener('hashchange',receiveGuideSearch);
   async function start(){
+    if(receiveGuideSearch())return;
     const back=history.state?.jdResults;
     if(back){
       ({query,byTopic,unanswered,previousCategory}=back);
@@ -384,7 +407,7 @@
     }
     syncFilterAppearance();
     await load(true);
-    if(!back)return;
+    if(!back||pending||pages!==1)return;
     // Restore a few result pages at most. Long searches remain manually paged.
     for(let i=1;cursor && i<Math.min(back.pages,5) && !entries.has(back.target);i++){
       await load(false);

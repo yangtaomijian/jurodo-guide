@@ -482,6 +482,9 @@
       status.append(button);
     }
   }
+  function readError(error, retry, fallback) {
+    message('error', retry, error?.name === 'AbortError' ? '讨论加载超时，请重试。' : fallback);
+  }
   function busy(value) {
     state.pending = value;
     comments.setAttribute('aria-busy', String(value));
@@ -959,9 +962,9 @@
           if (jump) current.replies.push(jump);
           current.nextReply = slice.nextReply;
           current.replyCount = slice.replyCount;
-        } catch {
+        } catch (error) {
           next.disabled = false;
-          next.textContent = '加载失败，点此重试';
+          next.textContent = error?.name === 'AbortError' ? '回复加载超时，点此重试' : '加载失败，点此重试';
           return;
         }
       }
@@ -1065,6 +1068,8 @@
     const display = row=>nodes.get(row.id) ?? renderComment(row,true);
     persistentComments.replaceChildren();
     const persistentPage = state.persistent;
+    featured.parentElement.hidden = !featured.checked && !page.comments.some(c => c.featured)
+      && !page.dayTotals?.some(c => c.featured && c.count) && !persistentPage?.comments.some(c => c.featured);
     persistent.hidden = !persistentPage;
     if (persistentPage) {
       const kept = projectRoots(persistentPage.comments).filter(matchesCategory);
@@ -1470,7 +1475,7 @@
     const position = visible ? { id: visible.id, top: visible.getBoundingClientRect().top } : null;
     busy(true); refresh.textContent = words.refreshing; message();
     try { await refreshDiscussion(); message(); }
-    catch { message('error', manualRefresh, words.reloadFailed); scheduleReactions(); }
+    catch (error) { readError(error, manualRefresh, words.reloadFailed); scheduleReactions(); }
     finally {
       busy(false); refresh.textContent = words.refresh;
       if (focused === refresh || !focused?.isConnected || !focused.getClientRects().length) refresh.focus({ preventScroll: true });
@@ -1709,12 +1714,12 @@
     form.addEventListener('submit', submitDraft);
   }
   async function loadVersion(guideVersion) {
-    if (state.pending || state.posting) return;
+    if (state.pending || state.posting) return false;
     const cached = state.pages.get(guideVersion);
     if (cached) {
       state.activeVersion = guideVersion;
       saveDraft(); message(); renderPage();
-      return;
+      return true;
     }
     busy(true); message('loading');
     try {
@@ -1729,11 +1734,15 @@
         state.index = response.earlierVersions;
       state.activeVersion = guideVersion;
       message();
-    } catch {
-      message('error', () => loadVersion(guideVersion));
+    } catch (error) {
+      readError(error, () => loadVersion(guideVersion).then(ok => {
+        if (ok && wantsDiscussion()) followLocation();
+      }));
+      return false;
     } finally {
       busy(false); renderPage();
     }
+    return true;
   }
   async function loadMore(auto=false) {
     const page = state.pages.get(state.activeVersion);
@@ -1742,7 +1751,6 @@
     const guideVersion = state.activeVersion;
     const cursor = page.nextCursor;
     if (auto) page.autoBatches=(page.autoBatches||0)+1;
-    const previousText = more.textContent;
     const hadFocus = document.activeElement===more;
     const anchor = [...comments.querySelectorAll('.jd-discussion-comment')].find(el=>el.getClientRects().length && el.getBoundingClientRect().bottom>0);
     let firstAdded, failed=false;
@@ -1761,13 +1769,12 @@
       page.dayTotals = response.currentVersion.dayTotals;
       page.weekDeferred = false;
       message();
-    } catch {
-      page.autoStopped=true; failed=true;
+    } catch (error) {
+      page.autoStopped=true; failed=error?.name === 'AbortError' ? '加载超时，点此重试' : '加载失败，点此重试';
     } finally {
       busy(false);
-      more.textContent=previousText;
-      if (failed) more.textContent='加载失败，点此重试';
-      else {
+      more.textContent=failed || words.loadMore;
+      if (!failed) {
         const anchorTop=anchor?.isConnected ? anchor.getBoundingClientRect().top : null;
         renderPage(true);
         const next = firstAdded && document.getElementById('jd-comment-'+firstAdded);
@@ -1794,7 +1801,7 @@
       if (!Array.isArray(response.persistent?.comments)) throw Error('INVALID_DISCUSSION_RESPONSE');
       for (const root of response.persistent.comments) if (!page.seen.has(root.id)) { page.comments.push(root); page.seen.add(root.id); }
       page.nextCursor = response.persistent.nextCursor; message();
-    } catch { message('error', loadPersistent); }
+    } catch (error) { readError(error, loadPersistent); }
     finally { busy(false); renderPage(); }
   }
   refresh.addEventListener('click', manualRefresh);
@@ -1825,7 +1832,7 @@
     if (!document.getElementById(id)) {
       try {
         await loadTarget(key,new URLSearchParams(location.search).get('discussionScope')==='persistent',()=>run===locationGeneration);
-      } catch { message('error',followLocation); return; }
+      } catch (error) { readError(error,followLocation); return; }
     }
     if (run === locationGeneration) {
       const match = (filter.value || featured.checked) && findComment(id.slice('jd-comment-'.length));
@@ -1849,8 +1856,8 @@
     pendingLocation = false;
     try {
       const params = new URLSearchParams(location.search); const version = params.get('discussionVersion')?.trim();
-      await loadVersion(params.get('discussionScope') !== 'persistent' && version && Array.from(version).length <= 80 ? version : context.guideVersion);
-      if (!pendingLocation && !state.pending && !state.posting) await locateComment();
+      const loaded = await loadVersion(params.get('discussionScope') !== 'persistent' && version && Array.from(version).length <= 80 ? version : context.guideVersion);
+      if (loaded && !pendingLocation && !state.pending && !state.posting) await locateComment();
     } finally {
       followingLocation = false;
       replayLocation();
@@ -1866,8 +1873,9 @@
     refresh.disabled=false;
     const startVersion = wantsDiscussion() ? initialVersion : context.guideVersion;
     loadVersion(context.guideVersion)
-      .then(()=>startVersion===context.guideVersion ? undefined : loadVersion(startVersion))
-      .then(()=>{
+      .then(ok=>!ok || startVersion===context.guideVersion ? ok : loadVersion(startVersion))
+      .then(ok=>{
+        if (!ok) return;
         if(location.hash==='#jd-public-discussion' && !pendingLocation && Math.abs(mount.getBoundingClientRect().top)<innerHeight)
           mount.scrollIntoView({block:'start',behavior:'instant'});
         return pendingLocation ? undefined : locateComment();

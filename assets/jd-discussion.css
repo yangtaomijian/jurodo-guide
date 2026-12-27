@@ -220,7 +220,7 @@ body {
 #jd-public-discussion .jd-discussion-tools {display:flex;gap:.5rem 1rem;align-items:center;flex-wrap:wrap;margin-bottom:.8rem}
 #jd-public-discussion .jd-discussion-tools .jd-discussion-views {margin:0}
 #jd-public-discussion select.jd-category-filter {width:auto;font-size:.9rem;padding:.35rem .6rem}
-:is(#jd-public-discussion,#jd-discussion-hub) .jd-feature-filter {
+:is(#jd-public-discussion,#jd-discussion-hub) .jd-feature-filter:not([hidden]) {
   display:inline-flex;align-items:center;gap:.42rem;min-height:44px;
   margin:0 0 0 auto;cursor:pointer;font-size:.9rem;color:var(--jd-text-soft);
 }
