@@ -68,7 +68,7 @@ def measure():
             values[key] = max(values.get(key, 0), size)
         for p in paths:
             if (p.name == 'guide-search.json' or p.name.startswith(('jd-discussion-article.', 'jd-discussion-hub.'))
-                or p.name.startswith('t2cn.') and rel != 'collectibles/timeline-completion.html'):
+                or p.name.startswith('t2cn.')):
                 print(f'::warning::Review eager loading of {p.name} on {rel}')
         values['peak.html'] = max(values.get('peak.html', 0), page.stat().st_size)
         if rel in ('index.html', 'guide/d18.html', 'discussions.html', 'save-check/index.html',

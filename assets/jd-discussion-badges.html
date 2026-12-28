@@ -63,6 +63,7 @@
     input.onchange = () => { apply(input.checked); write(hiddenKey,input.checked); };
     window.addEventListener('storage', e => { if (e.key === hiddenKey || !e.key) sync(); });
   }
+  // BEGIN badge composer
   function create({nameInput,saveDraft}) {
     const row = element('div','jd-badge-row');
     nameInput.before(row);
@@ -178,6 +179,7 @@
       }
     };
   }
+  // END badge composer
   window.__jdBadges = {append,visibility,create};
 })();
 </script>

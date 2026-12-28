@@ -114,7 +114,7 @@
           try {
             await transport.change(comment.id,type,!comment.resolved);
             await refresh();
-            postNotice.textContent = type === 'withdraw' ? '已撤回留言。' : comment.resolved ? '已重新开放求助。' : '求助已标记为已解决。';
+            if(type==='withdraw')window.route19?.('remove',comment.id);postNotice.textContent = type === 'withdraw' ? '已撤回留言。' : comment.resolved ? '已重新开放求助。' : '求助已标记为已解决。';
           } catch (error) {
             b.disabled = false;
             const reason = make('span','jd-discussion-field-error',error.message);

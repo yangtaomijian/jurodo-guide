@@ -215,6 +215,19 @@
     observer?.disconnect();
     window.removeEventListener('hashchange', checkHash);
     window.removeEventListener('popstate', checkHash);
+    const sheet = document.querySelector('link[data-discussion-href]');
+    if (sheet && !sheet.hasAttribute('href')) {
+      sheet.rel = 'stylesheet';
+      sheet.href = sheet.dataset.discussionHref;
+      sheet.onerror = () => {
+        sheet.removeAttribute('href');
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.textContent = '重新加载讨论样式';
+        retry.onclick = () => { retry.remove(); sheet.href = sheet.dataset.discussionHref; };
+        mount.prepend(retry);
+      };
+    }
     loadDiscussion(mount, '/assets/jd-discussion-article.js');
   }
   function checkHash() {

@@ -205,7 +205,7 @@
   persistent.append(persistentHeading, persistentNote, persistentComments, persistentMore);
   section.append(headingRow, explainer, persistent, versionContext, status, postNotice, subscriptionResults, lockedNotice,
     rootAction, composerHost, tools, comments, tailBar, versions);
-  mount.append(section);
+  mount.append(section);window.route19?.('launch',section);
   mount.hidden = false;
 
   const remoteMode = runtime.mode === 'staging' || runtime.mode === 'production';
@@ -817,6 +817,11 @@
     details.onfocusout = event => {
       if (!details.contains(event.relatedTarget)) details.open = false;
     };
+    // WebKit moves focus from the summary to the article on button press.
+    // Keep the panel mounted until its button receives the click.
+    panel.onmousedown = event => {
+      if (event.button === 0 && event.target.closest('button')) event.preventDefault();
+    };
     panel.onclick = () => { details.open = false; };
   }
   function renderComment(comment, isRoot, root = comment, byId = null) {
@@ -863,7 +868,7 @@
         community?.describe(replyAction, 'reply:' + comment.id);
         actions.append(replyAction);
       }
-      if (window.__jdShare) actions.append(window.__jdShare.comment(comment, root));
+      if (window.__jdShare) actions.append(window.__jdShare.comment(comment, root));window.route19?.('row',actions,comment,root);
       community?.actions(actions,comment,isRoot);
       if (reportEnabled) {
         const reportAction = make('button', 'jd-discussion-action jd-discussion-report-action', words.report);
@@ -1107,6 +1112,56 @@
   nameInput.id = 'jd-discussion-name'; nameInput.type = 'text'; nameInput.autocomplete = 'off';
   const nameError = make('p', 'jd-discussion-field-error');
   nameError.id = 'jd-discussion-name-error'; nameInput.setAttribute('aria-describedby', nameError.id);
+  const nickname=((input)=>{
+    const key='guide:remembered-name:v1:jd';
+    const row=make('div','comment-name-choice'),label=make('label'),box=make('input');
+    const clear=make('button','','清除已存昵称'),note=make('small');
+    box.type='checkbox'; box.autocomplete='off'; clear.type='button';
+    note.setAttribute('role','status');
+    label.append(box,'在此设备记住昵称');
+    row.append(label,clear,note);
+    let prev='',dirty;
+    function read() {
+      try {
+        const v=localStorage.getItem(key)||'';
+        return v.length<=80 && points(v)<=40?v:'';
+      } catch { box.disabled=true; note.textContent='无法保存昵称。'; return ''; }
+    }
+    function sync(name) {
+      note.textContent=''; box.disabled=false;
+      prev=read(); box.checked=!!prev; clear.hidden=!prev;
+      dirty=name != null; input.value=name ?? prev;
+    }
+    function forget() {
+      try { localStorage.removeItem(key); }
+      catch { box.checked=true; note.textContent='未能清除已存昵称。'; return; }
+      prev=note.textContent=''; clear.hidden=true; box.checked=false;
+      return true;
+    }
+    box.onchange=()=>{
+      if(!box.checked&&prev) forget();
+      else note.textContent=box.checked ? '发表成功后保存。' : '';
+    };
+    clear.onclick=()=>{
+      const same=input.value===prev;
+      if(forget()&&same){
+        input.value='';
+        input.dispatchEvent(new Event('input',{bubbles:true}));
+      }
+      input.focus();
+    };
+    input.oninput=()=>{ dirty=true; };
+    const refresh=()=>{if(read()!==prev) sync(dirty?input.value:null);};
+    addEventListener('storage',refresh);
+    addEventListener('pageshow',refresh);
+    return {row,sync,draft:()=>dirty?input.value:null,
+      commit(v) {
+        if(box.checked&&v.trim()&&read()===prev)
+          try { localStorage.setItem(key,v.trim()); } catch { box.checked=false; }
+      }
+    };
+  })(nameInput);
+
   const bodyLabel = make('label', '', words.body);
   bodyLabel.htmlFor = 'jd-discussion-new-body';
   const bodyInput = make('textarea', 'jd-discussion-input');
@@ -1169,7 +1224,7 @@
   cancel.type = 'button';
   actions.append(submit, cancel);
   bodyInput.setAttribute('aria-describedby', bodyError.id);
-  form.append(composerTarget, identity, nameLabel, nameInput, nameError, fields, bodyLabel, bodyInput, bodyError,
+  form.append(composerTarget, identity, nameLabel, nameInput, nameError, nickname.row, fields, bodyLabel, bodyInput, bodyError,
     subscriptionChoice, honeypot, verifySlot, formStatus, verifyRetry, confirmUnposted, actions);
   const attachments = runtime.transport.supportsImages && writeEnabled
     ? window.__jdImages.create({make,bodyInput,bodyError,saveDraft,updateSubmit}) : null;
@@ -1214,7 +1269,7 @@
   const points = value => Array.from(value).length;
   function saveDraft() {
     if (state.activeTarget) state.drafts.set(state.activeTarget,
-      { name: nameInput.value, body: bodyInput.value, category: category.value, spoiler: spoiler.value, image:attachments?.value(),
+      { name: nickname.draft(), body: bodyInput.value, category: category.value, spoiler: spoiler.value, image:attachments?.value(),
         badgeChoice:badges?.draft(),
         subscriptionOptIn: subscriptionOptIn.checked, subscriptionEmail: subscriptionEmail.value });
     if (state.activeTarget) community?.save(state.activeTarget,state.drafts.get(state.activeTarget));
@@ -1396,7 +1451,7 @@
       ? '欢迎提问、补充攻略或分享感想。同一话题可回复原留言，剧透请先注明范围。'
       : '写下你的回复。涉及后续剧情时，请先注明剧透范围。';
     categoryPrompt();
-    nameInput.value = draft?.name ?? ''; bodyInput.value = draft?.body ?? '';
+    nickname.sync(draft?.name); bodyInput.value = draft?.body ?? '';
     badges?.restore(draft?.badgeChoice);
     attachments?.restore(draft?.image);
     subscriptionOptIn.checked = draft?.subscriptionOptIn === true; subscriptionEmail.value = draft?.subscriptionEmail ?? '';
@@ -1635,6 +1690,8 @@
     try {
       const posted = await runtime.transport.postComment(payload);
       if (posted?.httpStatus !== 201) throw Error('DISCUSSION_POST_FAILED');
+      nickname.commit(payload.displayName);
+      window.route19?.('posted',posted.commentId,payload.parentCommentId,payload.guideVersion,selected?.root);
       subscriptionPostedId = posted.commentId;
       badges?.commit();
       if (target === 'root') {
@@ -1649,9 +1706,7 @@
       state.activeTarget = null; state.activeReplyRootId = null; state.replyUnavailable = false; state.opener = null;
       clearWidget(); composerHost.hidden = true; comments.before(composerHost);
       postNotice.textContent = target === 'root' ? words.rootSuccess : words.replySuccess;
-      if (payload.image) postNotice.textContent += runtime.transport.publishImagesImmediately === true
-        ? '图片已随评论公开。' : payload.image.visibility === 'private'
-        ? '图片仅维护者可见。' : '图片待审核，通过后才会公开。';
+      if (payload.image) postNotice.textContent += '图片已随评论公开。';
       postNotice.dataset.state = 'success';
       try {
         await refreshDiscussion();

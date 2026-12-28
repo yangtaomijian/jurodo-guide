@@ -105,11 +105,10 @@
   function loadFailed(error,reset,keepList){
     const expired=error?.message==='INVALID_CURSOR';
     const timeout=error?.name==='AbortError';
-    const message=!query?(timeout?'讨论加载超时。':words.error):
-      expired?'这页结果已过期，请重新搜索。':
+    const message=expired?'列表已过期，请重新加载。':!query?(timeout?'讨论加载超时。':words.error):
       error?.message==='SEARCH_UNAVAILABLE'?'搜索暂时停用，仍可浏览讨论和回复。':
       timeout?'搜索超时，请稍后重试。':'暂时无法加载搜索结果，请稍后重试。';
-    retry.textContent=expired?'重新搜索':!reset?'重试本页':query?'重试搜索':'重试';
+    retry.textContent=expired?(query?'重新搜索':'刷新列表'):!reset?'重试本页':query?'重试搜索':'重试';
     retry.onclick=()=>query?(expired||reset||hasEdits()?applySearch():load(false)):load(expired||reset,keepList);
     el('more').hidden=true;
     el('state').textContent='';
@@ -231,8 +230,8 @@
     const reply=d.matchId && d.matchId!==d.rootCommentId;
     if(d.matchId){
       article.classList.add('jd-match');
-      article.dataset.match=d.matchId;
     }
+    article.dataset.match=d.matchId||d.rootCommentId;
     const source=runtime.decodeSource(d.pageHash,d.pageKey);
     const label=source ? source.label.replace('来源 ','').replace(' · 对应段落','') : d.pageTitle;
     const title=node('h2',''); const link=node('a','');
@@ -263,7 +262,7 @@
       jump.href=d.href;
       activity.append(jump);
     }
-    if(window.__jdShare) activity.append(window.__jdShare.comment({id:d.matchId||d.rootCommentId},d,new URL(d.href).pathname));
+    window.route19?.('card',activity,d,new URL(d.href,location.href).pathname);if(window.__jdShare) activity.append(window.__jdShare.comment({id:d.matchId||d.rootCommentId},d,new URL(d.href).pathname));
     article.append(meta,title);
     if(compact)article.append(activity);
     return article;
@@ -311,10 +310,11 @@
   let pages=0;
   el('discussions').addEventListener('click',e=>{
     const hit=e.target.closest('a[href]')?.closest('[data-match]');
-    if(!hit||!query||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    if(!hit||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     history.replaceState({...history.state,jdResults:{
       query,byTopic,unanswered,previousCategory,scope:el('scope').value,category:category.value,
-      featured:featured.checked,open:search.querySelector('details').open,target:hit.dataset.match,pages
+      featured:featured.checked,open:search.querySelector('details').open,target:hit.dataset.match,pages,
+      expanded:[...expanded],offset:hit.getBoundingClientRect().top
     }},'');
   });
   function busy(value){
@@ -324,8 +324,103 @@
     category.disabled=value||unanswered;
     el('discussions').setAttribute('aria-busy',String(value));
   }
-  async function load(reset, keepList=false) {
+
+  const returnList19 = el('discussions');
+  const returnStatus19 = document.createElement('div');
+  returnStatus19.className = 'return19-status';
+  returnStatus19.tabIndex = -1;
+  returnStatus19.setAttribute('role','status');
+  returnStatus19.hidden = true;
+  returnList19.before(returnStatus19);
+  let activeReturn19 = null;
+
+  function clearReturn19() {
+    activeReturn19 = null;
+    returnStatus19.hidden = true;
+    returnStatus19.replaceChildren();
+    returnList19.querySelector('[data-return19]')?.removeAttribute('data-return19');
+  }
+
+  function reveal19(back) {
+    const hit = [...returnList19.querySelectorAll('[data-match]')].find(n => n.dataset.match === back.target);
+    if (!hit) return false;
+    clearReturn19();
+    const group = hit.closest('details');
+    if (group) group.open = true;
+    hit.setAttribute('data-return19','');
+    const link = hit.querySelector('h2 a[href]') || hit.querySelector('a[href]');
+    link?.focus({preventScroll:true});
+    const offset = back.offset;
+    if (Number.isFinite(offset) && offset >= 96 && offset <= innerHeight-96) {
+      window.scrollBy({top:hit.getBoundingClientRect().top-offset,behavior:'instant'});
+    } else hit.scrollIntoView({block:'center',behavior:'instant'});
+    const box = link?.getBoundingClientRect();
+    if (box && (box.top < 80 || box.bottom > innerHeight))
+      link.scrollIntoView({block:'center',behavior:'instant'});
+    return true;
+  }
+
+  function prompt19(job) {
+    const canContinue = !!cursor && !job.stalled;
+    returnStatus19.textContent = job.stalled
+      ? (en ? 'The list has changed. Refresh it to start again.' : '当前列表已变化，请刷新后重试。')
+      : canContinue
+      ? (en ? 'The post you opened isn’t in the pages loaded so far.' : '已加载的讨论里还没找到刚才那条发言。')
+      : (en ? 'Couldn’t locate that post. It may have been removed or no longer match these filters.' : '没有找到刚才的发言，可能已移除或不再符合筛选条件。');
+    if (canContinue) {
+      const next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'return19-more';
+      next.textContent = en ? 'Look further' : '继续定位';
+      next.onclick = () => {
+        if (pending || activeReturn19 !== job) return;
+        next.disabled = true;
+        job.remaining = 5;
+        return resume19(job,false);
+      };
+      returnStatus19.append(next);
+    }
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'return19-dismiss';
+    close.textContent = en ? 'Dismiss' : '关闭';
+    close.onclick = clearReturn19;
+    returnStatus19.append(close);
+    returnStatus19.hidden = false;
+    returnStatus19.focus({preventScroll:true});
+    returnStatus19.scrollIntoView({block:'center',behavior:'instant'});
+  }
+
+  // Count reads, including skipped empty search batches. Never store a server cursor.
+  async function resume19(job, first) {
+    const limit = first ? Math.min(5,Math.max(1,Number(job.back.pages)||1)) : pages + 5;
+    while (activeReturn19 === job && !pending && job.remaining > 0 && (first || (cursor && pages < limit))) {
+      const before = first ? 0 : pages;
+      const previous = first ? null : cursor;
+      await load(first, false, job);
+      if (activeReturn19 !== job) return;
+      if (pending || pages !== before+1) {
+        clearReturn19(); // Leave the existing network error and retry controls intact.
+        return;
+      }
+      if (reveal19(job.back)) return;
+      if (cursor && cursor === previous) { job.stalled = true; break; }
+      first = false;
+    }
+    if (activeReturn19 === job) prompt19(job);
+  }
+
+  window.addEventListener('pageshow', event => {
+    const back = history.state?.jdResults;
+    if (!event.persisted || !back) return;
+    history.replaceState({...history.state,jdResults:null},'');
+    // A browser-cached history entry already holds its loaded list.
+    if (!reveal19(back) && !pending)
+      prompt19(activeReturn19 = {back});
+  });
+  async function load(reset, keepList=false, job19=null) {
     if(pending)return;
+    if (!job19) clearReturn19();
     busy(true);
     recovery.replaceChildren();
     if(reset && !keepList){
@@ -347,6 +442,8 @@
       let next=reset?null:cursor,page;
       const started=performance.now();
       for(let n=0;n<3;n++){
+        if (job19 && !job19.remaining) break;
+        if (job19) job19.remaining--;
         if(next)params.set('cursor',next);
         const data=await runtime.transport.readSummary(Object.fromEntries(params));
         if(!data.ok||!Array.isArray(data.discussions))throw Error('DISCUSSION_READ_FAILED');
@@ -395,10 +492,11 @@
     const back=history.state?.jdResults;
     if(back){
       ({query,byTopic,unanswered,previousCategory}=back);
+      for(const key of back.expanded||[])expanded.add(key);
       el('scope').value=back.scope;category.value=back.category;featured.checked=back.featured;
-      for(const key of ['q','kind','author','source'])search.elements[key].value=query[key]||'';
-      search.elements.safe.checked=!!query.safe;
-      for(const [key,value] of [['from',query.since],['to',query.until]])if(value){
+      for(const key of ['q','kind','author','source'])search.elements[key].value=query?.[key]||'';
+      search.elements.safe.checked=!!query?.safe;
+      for(const [key,value] of [['from',query?.since],['to',query?.until]])if(value){
         const date=new Date(Date.parse(value)-(key==='to'?1:0));
         search.elements[key].value=[date.getFullYear(),date.getMonth()+1,date.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
       }
@@ -406,18 +504,8 @@
       showCriteria();
     }
     syncFilterAppearance();
-    await load(true);
-    if(!back||pending||pages!==1)return;
-    // Restore a few result pages at most. Long searches remain manually paged.
-    for(let i=1;cursor && i<Math.min(back.pages,5) && !entries.has(back.target);i++){
-      await load(false);
-      if(pages!==i+1)return;
-    }
-    const hit=Array.from(el('discussions').querySelectorAll('[data-match]')).find(n=>n.dataset.match===back.target);
-    if(hit){
-      hit.querySelector('h2 a').focus({preventScroll:true});
-      hit.scrollIntoView({block:'center',behavior:'instant'});
-    }
+    if (!back) return load(true);
+    await resume19(activeReturn19 = {back,remaining:5},true);
   }
   start();
 })();

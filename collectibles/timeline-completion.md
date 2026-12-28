@@ -1259,7 +1259,6 @@ toc: false
 ```{=html}
 <link rel="stylesheet" href="../assets/completion-finder.css">
 <link rel="stylesheet" href="../assets/completion-progress.css">
-<script src="../assets/vendor/opencc-js/t2cn.js" defer></script>
 <script src="../assets/completion-finder.js" defer></script>
 <script src="../assets/save-data.js" defer></script>
 <script src="../assets/save-core.js" defer></script>

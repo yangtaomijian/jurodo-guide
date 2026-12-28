@@ -23,15 +23,27 @@ assets = root / 'assets'
 sources = root.parent / 'assets'
 # Reuse the existing, independently maintained script fragments. Only the
 # article UI needs the composer. Neither bundle owns the host/API checks.
-def discussion_script(name):
+def discussion_script(name, bundle):
     fragment = (sources / f'jd-discussion-{name}.html').read_text()
     script, = re.findall(r'<script>(.*?)</script>', fragment, re.S)
+    if name == 'badges':
+        # The read-only hub displays badges and remembers their visibility,
+        # but only article pages expose the editor. Keep a single badge source.
+        before, rest = script.split('  // BEGIN badge composer\n')
+        editor, after = rest.split('  // END badge composer\n')
+        if bundle == 'hub':
+            full = 'window.__jdBadges = {append,visibility,create};'
+            if after.count(full) != 1:
+                raise ValueError('Check badge exports for the discussion hub')
+            after = after.replace(full, 'window.__jdBadges = {append,visibility};')
+            editor = ''
+        script = before + editor + after
     return script.strip()
 
-for bundle, parts in [('article', ('expressions', 'badges', 'community', 'ui')),
+for bundle, parts in [('article', ('expressions', 'badges', 'community', 'images', 'ui')),
                       ('hub', ('badges', 'hub'))]:
     (assets / f'jd-discussion-{bundle}.js').write_text(
-        '\n'.join(map(discussion_script, parts)) + '\n')
+        '\n'.join(discussion_script(name, bundle) for name in parts) + '\n')
 
 # Keep stable filenames for old links. New pages use content-addressed copies.
 def digest(data):
@@ -41,6 +53,15 @@ def version(source, data):
     variant = source.with_name(f"{source.stem}.{digest(data)}{source.suffix}")
     variant.write_bytes(data)
     return variant.name
+
+# Preserve the original rule order. The hub has no article editor.
+discussion = (assets / 'jd-discussion.css').read_text()
+article = discussion.index('#jd-public-discussion .jd-discussion {')
+shared = discussion.index(':is(#jd-public-discussion,#jd-discussion-hub)')
+assert article < shared and '#jd-discussion-hub' not in discussion[:shared]
+assert discussion[:article].rstrip().endswith('}')
+(assets / 'jd-discussion-list.css').write_text(discussion[:article] + discussion[shared:])
+critical = discussion[:article] + next(line for line in discussion.splitlines() if line.startswith('.jd-discussions-entry {'))
 
 versions = {}
 for source in assets.rglob('*'):
@@ -77,6 +98,14 @@ for page in root.rglob('*.html'):
     # large dark layer on light pages, retaining its original cascade order.
     text = re.sub(r'(<link href="[^"]*/bootstrap-dark-[a-f0-9]+\.min\.css" )rel="stylesheet"',
                   r'\1rel="disabled-stylesheet"', text)
+    if page.name == 'discussions.html':
+        text = text.replace('assets/jd-discussion.css', 'assets/jd-discussion-list.css')
+    elif 'assets/jd-discussion.css' in text:
+        def lazy_sheet(m):
+            return ('<style id="jd-comment-layout">' + critical + '</style>'
+                    '<link data-discussion-href="' + m[1] + 'assets/' + versions['assets/jd-discussion.css'] + '">')
+        text, count = re.subn(r'<link rel="stylesheet" href="([^"]*)assets/jd-discussion\.css">', lazy_sheet, text)
+        assert count == 1, page
     text = resource.sub(version_link, text)
     text = text.replace('window.localStorage.getItem("quarto-color-scheme"', 'window.__jdQuartoStorage.getItem("quarto-color-scheme"')
     text = text.replace('window.localStorage.setItem("quarto-color-scheme"', 'window.__jdQuartoStorage.setItem("quarto-color-scheme"')

@@ -1,3 +1,4 @@
+import os
 import hashlib
 """Validate and sanitize only the generated publication directory."""
 from collections import Counter
@@ -52,6 +53,15 @@ for source in (OUT/'assets').rglob('*'):
     if not variant.is_file() or source.read_bytes() != variant.read_bytes():
         errors.append(f'missing or incorrect asset: {variant.name}')
     versions[source.relative_to(OUT/'assets').as_posix()] = variant.relative_to(OUT/'assets').as_posix()
+# Reader bundles are content-addressed at packaging time. Check both source and output.
+from reader.reader_assets import bundles
+from reader import reader_upgrade, community
+for name, expected in (*bundles(), *reader_upgrade.bundles(), *community.bundles()):
+    path = OUT / 'assets/reader' / name
+    if not path.is_file() or path.read_bytes() != expected:
+        errors.append(f'missing or incorrect reader asset: {name}')
+    if path.suffix in ('.js', '.css'):
+        versions['reader/' + name] = 'reader/' + name
 checker = OUT/'save-check/index.html'
 timeline = OUT/'collectibles/timeline-completion.html'
 if checker not in pages:errors.append('missing save checker')
@@ -98,6 +108,11 @@ for p,h in pages.items():
     for k,n in Counter(h.ids).items():
         if n>1 and k not in ('quarto-text-highlighting-styles','quarto-bootstrap'):errors.append(f'duplicate {p.name} {k}')
     relative = p.relative_to(OUT).as_posix()
+    if relative == '404.html':
+        if (p.read_bytes() != (ROOT/'scripts/reader/not-found.html').read_bytes() or
+                'noindex,follow' not in p.read_text() or h.canonical or h.scripts != ['', '']):
+            errors.append('invalid standalone recovery page')
+        continue
     expected = SITE if relative == "index.html" else SITE + relative
     for link in h.links:
         target = urlsplit(urljoin(SITE + relative, link))
@@ -138,11 +153,18 @@ for p,h in pages.items():
     if t.count('class="jd-publication-footer"') != 1:errors.append(f'publication footer {p.name}')
     if h.ids.count('cursor-style') != 1:errors.append(f'missing cursor switch: {p.name}')
     if 'class="jd-feedback-slot"' not in t or '__jdFeedbackDialog' not in t:errors.append(f'feedback entry/dialog {p.name}')
-    required = ['jd-cursor.css', 'jd-discussion.css', 'jd-feedback.css', 'guide-lookup.js', 'guide-icons.css', 'vendor/opencc-js/t2cn.js']
+    required = ['jd-cursor.css', 'jd-feedback.css', 'guide-lookup.js', 'guide-icons.css', 'vendor/opencc-js/t2cn.js']
     if not re.search(r'bootstrap-dark-[a-f0-9]+\.min\.css" rel="disabled-stylesheet"', t):
         errors.append(f'missing lazy dark stylesheet: {relative}')
-    if sum('/vendor/opencc-js/' in src for src in h.scripts) != int(p == timeline):
+    if any('/vendor/opencc-js/' in src for src in h.scripts):
         errors.append(f'unexpected search converter loading: {relative}')
+    if relative == 'discussions.html':
+        required.append('jd-discussion-list.css')
+    else:
+        sheet = Path(os.path.relpath(OUT/'assets'/versions['jd-discussion.css'], p.parent)).as_posix()
+        if (f'data-discussion-href="{sheet}"' not in t or 'id="jd-comment-layout"' not in t
+                or 'sheet.href = sheet.dataset.discussionHref' not in t):
+            errors.append(f'invalid lazy discussion stylesheet: {relative}')
     if p == timeline:
         required.extend(['save-data.js','save-core.js','save-targets.js','completion-progress.js','completion-progress.css'])
     if p == OUT/'index.html':
@@ -165,7 +187,7 @@ for p,h in pages.items():
     if 'window.__jdQuartoStorage =' not in t or 'window.localStorage.' in t:
         errors.append(f'unguarded Quarto storage: {relative}')
 locs = [el.text for el in ElementTree.parse(OUT / "sitemap.xml").findall(".//{*}loc")]
-expected_locs = {SITE if p == OUT / "index.html" else SITE + p.relative_to(OUT).as_posix() for p in pages if p!=checker}
+expected_locs = {SITE if p == OUT / "index.html" else SITE + p.relative_to(OUT).as_posix() for p in pages if p!=checker and p!=OUT/'404.html'}
 if len(locs) != len(expected_locs) or set(locs) != expected_locs:
     errors.append("sitemap URLs must match canonical pages without duplicates")
 for row in json.loads((OUT/'guide-search.json').read_text()):

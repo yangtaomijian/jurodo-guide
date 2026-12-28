@@ -275,8 +275,9 @@ function loadConverter() {
   converterPromise ??= new Promise((resolve, reject) => {
     const script = document.createElement("script");
     script.src = converterURL;
-    script.onload = resolve;
-    script.onerror = reject;
+    const deadline = setTimeout(() => script.onerror(), 8000);
+    script.onload = () => { clearTimeout(deadline); resolve(); };
+    script.onerror = () => { clearTimeout(deadline); script.remove(); reject(Error("Converter unavailable")); };
     document.head.append(script);
   }).then(() => {
     convertSearchText = OpenCC.Converter({ from: "tw", to: "cn" });
@@ -302,11 +303,7 @@ function prepareIndex(entries) {
 }
 
 function loadEntries() {
-  entriesPromise ??= fetch(guideIndexURL)
-    .then((response) => {
-      if (!response.ok) throw new Error("Search index unavailable");
-      return response.json();
-    })
+  entriesPromise ??= window.guide7.json(guideIndexURL)
     .catch((error) => {
       entriesPromise = undefined;
       throw error;
@@ -492,7 +489,7 @@ async function updateResults() {
   try {
     const entries = await loadIndex();
     if (version !== queryVersion || !dialog.open) return;
-    const query = normalize(rawQuery);
+    const query = normalize(window.guide7.query(foldSearchScript(rawQuery)));
     const matches = findMatches(entries, query);
     for (const { entry } of matches.slice(0, resultLimit)) {
       const item = document.createElement("li");
@@ -515,6 +512,10 @@ async function updateResults() {
       const request = !matches.length && completionQuery(guideQuestion(query));
       status.textContent = matches.length ? "找到 " + matches.length + " 项" :
         request ? completionMismatch(request) : "攻略中没有找到。试试游戏原话或日期。";
+      if (!matches.length && !request) {
+        window.guideSuggest8?.empty(input, rawQuery, foldSearchScript(rawQuery), suggestion =>
+          findMatches(entries,normalize(window.guide7.query(foldSearchScript(suggestion)))).length > 0);
+      }
       if (!matches.length && window.__jdDiscussionRuntime?.transport?.readSummary) {
         if (rawQuery.length > 64) {
           status.append(" 缩短到 64 个字符以内，还可以搜索讨论区。");

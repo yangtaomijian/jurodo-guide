@@ -1,0 +1,202 @@
+<script>
+(() => {
+  'use strict';
+  const transport = window.__jdDiscussionRuntime?.transport;
+  if (!transport?.supportsImages) return;
+  function viewer(src) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'jd-image-viewer';
+    dialog.setAttribute('aria-label', '查看大图');
+    const close = document.createElement('button');
+    close.textContent = '关闭大图'; close.type = 'button';
+    const image = new Image();
+    image.alt = '评论图片';
+    if (!src.startsWith('data:')) image.crossOrigin='anonymous';
+    image.onerror=()=>{ image.hidden=true; dialog.append('图片暂时无法查看，请稍后重试。'); };
+    image.src = src;
+    dialog.append(close, image);
+    dialog.addEventListener('click', e => {
+      if (e.target === image) image.classList.toggle('actual');
+      else dialog.close();
+    });
+    dialog.onclose = () => dialog.remove();
+    document.body.append(dialog); dialog.showModal();
+  }
+  // Decode only still images. Render fresh pixels so the original file and its metadata stay local.
+  let encoder;
+  async function encodeFrame(canvas,ctx,quality) {
+    const native=canvas.toDataURL('image/webp',quality);
+    if(native.startsWith('data:image/webp;')) return frame(native);
+    // The local fallback is fetched only after an unsupported browser selects a file.
+    try {
+      const [codec,options]=await Promise.all([
+        import('/assets/vendor/webp-1.5.0/webp_enc.mjs'),
+        import('/assets/vendor/webp-1.5.0/meta.mjs')
+      ]);
+      const mod=await (encoder ??= codec.default());
+      const {width,height}=canvas;
+      const bytes=mod.encode(ctx.getImageData(0,0,width,height).data,width,height,
+        {...options.defaultOptions,quality:Math.round(quality*100)});
+      if(!bytes?.length) throw Error();
+      let raw='';
+      for(let i=0;i<bytes.length;i+=16384) raw+=String.fromCharCode(...bytes.subarray(i,i+16384));
+      return frame('data:image/webp;base64,'+btoa(raw));
+    } catch {
+      encoder=null;
+      throw Error('图片压缩失败，请重试或直接发表文字。');
+    }
+  }
+  // Some browsers add a color profile to canvas output. Send only the newly encoded opaque frame.
+  function frame(data) {
+    if (!data.startsWith('data:image/webp;base64,')) throw Error('当前浏览器无法生成 WebP 图片，请换个浏览器或直接发表文字。');
+    const binary = atob(data.split(',')[1]);
+    const n = i => binary.charCodeAt(i);
+    const le = i => n(i)+256*n(i+1)+65536*n(i+2)+16777216*n(i+3);
+    for (let i=12; i+8<=binary.length;) {
+      const len=le(i+4), next=i+8+len+len%2;
+      if (next>binary.length) break;
+      if (binary.slice(i,i+4)==='VP8 ') {
+        const size=next-i+4;
+        return 'data:image/webp;base64,'+btoa('RIFF'+String.fromCharCode(size&255,size>>8&255,size>>16&255,size>>24&255)+'WEBP'+binary.slice(i,next));
+      }
+      i=next;
+    }
+    throw Error('图片编码失败，请更换截图。');
+  }
+  async function prepare(file) {
+    if (file.size > 12 * 1024 * 1024) throw Error('图片不能超过 12 MB。');
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const header = new DataView(bytes.buffer);
+    const magic = pos => String.fromCharCode(...bytes.subarray(pos, pos + 4));
+    const png = magic(0) === '\x89PNG', webp = magic(0) === 'RIFF' && magic(8) === 'WEBP';
+    const jpeg = bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255;
+    const invalid = '仅支持静态 JPG、PNG 或 WebP 图片，不支持 GIF 和动图。';
+    if (!png && !jpeg && !webp) throw Error(invalid);
+    if (png || webp) {
+      for (let i = png ? 8 : 12; i+8 <= bytes.length;) {
+        const type = magic(png ? i+4 : i);
+        if (['acTL','ANIM','ANMF'].includes(type) || (type==='VP8X' && bytes[i+8]&2)) throw Error(invalid);
+        const length = header.getUint32(png ? i : i+4, webp);
+        i += length + (png ? 12 : 8 + length%2);
+      }
+    }
+    const bitmap = await createImageBitmap(file).catch(() => { throw Error('图片无法读取，请换一张截图。'); });
+    try {
+      if (bitmap.width * bitmap.height > 40000000) throw Error('图片分辨率过高，请先裁剪。');
+      async function encode(size, quality) {
+        const canvas = document.createElement('canvas');
+        const ratio = Math.min(1, size / Math.max(bitmap.width, bitmap.height));
+        canvas.width = Math.max(1, Math.floor(bitmap.width * ratio));
+        canvas.height = Math.max(1, Math.floor(bitmap.height * ratio));
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        return encodeFrame(canvas,ctx,quality);
+      }
+      const full=await encode(800,.75);
+      if(atob(full.split(',')[1]).length>1000000) throw Error('压缩后仍然太大，请裁剪截图再试。');
+      // Only the full image is sent. The server derives the public thumbnail.
+      const thumb=Math.max(bitmap.width,bitmap.height)<=300?full:await encode(300,.75);
+      return {full,thumb,visibility:'public',spoiler:false};
+    } finally { bitmap.close(); }
+  }
+  function create({make,bodyInput,bodyError,saveDraft,updateSubmit}) {
+    let draft=null, pending=false, generation=0, locked=false;
+    const host=make('div','jd-upload'), row=make('div','jd-upload-row');
+    const file=make('input'); file.type='file'; file.accept='image/png,image/jpeg,image/webp'; file.hidden=true;
+    const button=(text,action)=>{
+      const b=make('button','jd-discussion-action',text); b.type='button'; b.onclick=action; return b;
+    };
+    const add=button('＋ 添加图片',()=>file.click());
+    const tip=make('small','','可粘贴一张静态图，最大 12 MB，随评论公开');
+    if(transport.compact){
+      add.title=tip.textContent;
+      tip.id='jd-upload-hint';
+      tip.classList.add('visually-hidden');
+      add.setAttribute('aria-describedby',tip.id);
+    }
+    const remove=button('移除',()=>{restore(null);saveDraft();updateSubmit();add.focus();});
+    const info=make('div','jd-upload-info'), choices=make('div','jd-upload-choices');
+    const photo=button('',()=>viewer(draft.full)); photo.classList.add('jd-thumb');
+    const preview=new Image();preview.alt='预览所选图片';photo.append(preview);
+    const mark=make('input');mark.type='checkbox';
+    const label=make('label');label.append(mark,' 图片含剧透');
+    const hint=make('small');hint.setAttribute('aria-live','polite');
+    const status=make('small');status.setAttribute('role','status');
+    row.append(add,remove,tip,file);
+    choices.append(label,hint);
+    info.append(photo,choices);
+    if (transport.imageGuidance) {
+      const guide=make('small','','求助请写上天数和卡住的步骤。');
+      choices.append(guide);
+    }
+    host.append(row,status,info);bodyError.after(host);
+    function paint(){
+      add.textContent=draft?'更换图片':'＋ 添加图片';
+      if(transport.compact)add.textContent=draft?'换图':'＋ 图片';
+      remove.hidden=info.hidden=!draft;tip.hidden=!!draft;
+      if(!draft){preview.removeAttribute('src');return;}
+      if(preview.src!==draft.thumb)preview.src=draft.thumb;
+      mark.checked=draft.spoiler;
+      const kb=Math.ceil(atob(draft.full.split(',')[1]).length/1000);
+      hint.textContent='压缩后 '+kb+' KB，图片将随评论公开。请先遮住个人信息。';
+    }
+    function restore(value){
+      generation++; pending=false;draft=value?{...value}:null;status.textContent='';paint();
+    }
+    async function accept(files){
+      if(locked||!files.length)return;
+      const run=++generation;
+      pending=true;updateSubmit();status.textContent='正在处理图片…';
+      try{
+        if(files.length!==1)throw Error('每条留言只支持一张图片。');
+        const next=await prepare(files[0]);
+        if(generation!==run)return;
+        draft=next;status.textContent='';paint();saveDraft();
+      }catch(e){
+        if(generation===run)status.textContent=e.message+(draft?' 已保留之前选择的图片。':'');
+      }finally{if(generation===run){pending=false;updateSubmit();}}
+    }
+    file.onchange=()=>{const files=Array.from(file.files);file.value='';accept(files);};
+    bodyInput.addEventListener('paste',e=>{
+      const files=Array.from(e.clipboardData?.files||[]);
+      if(files.length){e.preventDefault();accept(files);}
+    });
+    mark.onchange=()=>{draft.spoiler=mark.checked;paint();saveDraft();};
+    function render(article,comment){
+      const img=comment.image;
+      const tile=button('',()=>viewer(transport.imageUrl(comment.id,'full')));
+      tile.classList.add('jd-thumb');
+      const thumb=new Image();thumb.alt='查看评论图片';thumb.loading='lazy';tile.append(thumb);
+      thumb.crossOrigin='anonymous';
+      thumb.onerror=()=>{
+        if(!thumb.hasAttribute('src'))return;
+        thumb.alt='图片暂时无法查看，点击重试';
+        tile.onclick=()=>{thumb.src=transport.imageUrl(comment.id,'thumb');};
+      };
+      thumb.onload=()=>{
+        thumb.alt='查看评论图片';
+        tile.onclick=()=>viewer(transport.imageUrl(comment.id,'full'));
+      };
+      const reveal=()=>{tile.hidden=false;thumb.src=transport.imageUrl(comment.id,'thumb');};
+      const protectedImage=img.spoiler || comment.spoiler;
+      if(protectedImage || img.collapsed){
+        tile.hidden=true;
+        const caption=protectedImage?'图片含剧透 · 查看图片':'查看配图';
+        const toggle=button(caption,()=>{
+          if(tile.hidden)reveal();else{tile.hidden=true;thumb.removeAttribute('src');}
+          toggle.textContent=tile.hidden?caption:'收起图片';
+          toggle.setAttribute('aria-expanded',String(!tile.hidden));
+        });
+        toggle.setAttribute('aria-expanded','false');article.append(toggle);
+      }else reveal();
+      article.append(tile);
+    }
+    paint();
+    return {render,restore,toolbar:row,value:()=>draft,busy:()=>pending,lock(value){
+      locked=value;for(const el of [mark,add,file,remove])el.disabled=value||pending;
+    }};
+  }
+  window.__jdImages={create};
+})();
+</script>

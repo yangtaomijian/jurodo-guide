@@ -35,6 +35,11 @@ body {
   font-size: 1.55rem;
   line-height: 1.4;
 }
+#jd-public-discussion .comment-name-choice {display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .8rem;font-size:.9em}
+#jd-public-discussion .comment-name-choice label {display:flex;align-items:center;gap:.45rem;min-height:2.4rem;cursor:pointer;margin:0;font-weight:400}
+#jd-public-discussion .comment-name-choice input {width:1.1rem;height:1.1rem;margin:0}
+#jd-public-discussion .comment-name-choice button {background:none;color:inherit;border:0;text-decoration:underline;font:inherit;cursor:pointer;min-height:2.4rem;padding:0}
+
 #jd-public-discussion .jd-discussion-explainer,
 #jd-public-discussion .jd-discussion-version,
 #jd-public-discussion .jd-discussion-time {
