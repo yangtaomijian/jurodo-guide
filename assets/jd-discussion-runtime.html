@@ -84,9 +84,9 @@
     return Object.freeze({ href: path + (anchor ? '#' + encodeURIComponent(anchor) : ''),
       label: '来源 D' + Number(match[1].match(/^d(\d+)/)[1]) + (match[1].endsWith('-lunch') ? ' 午休' : '') + (anchor ? ' · 对应段落' : '') });
   }
-  function getCommentPageHash() {
+  function getCommentPageHash(fragment = location.hash) {
     const context = getContext();
-    const hash = getSectionHash();
+    const hash = getSectionHash(fragment);
     if (!weekTitles[context?.pageKey]) return hash;
     const slug = context.pagePath.match(/^\/guide\/(d[0-9]+(?:-lunch)?)\.html$/)?.[1];
     if (!slug) return '';
@@ -104,8 +104,7 @@
 
   // Only existing anchors in guide prose can become a new comment's section link.
   // Discussion links and shell controls must never be stored as pageHash.
-  function getSectionHash() {
-    const hash = location.hash;
+  function getSectionHash(hash) {
     if (!hash || Array.from(hash).length > 256 || /[?#]/.test(hash.slice(1))) return '';
     let id;
     try { id = decodeURIComponent(hash.slice(1)); } catch { return ''; }

@@ -43,6 +43,12 @@ include-after-body:
 
 ## 讨论区 {#discussion-updates .update-group}
 
+### 留言可以直接关联到攻略里的选项 {#discussion-source}
+
+<time datetime="2026-12-30">2026 年 12 月 30 日</time>
+
+发表新留言时，可以在「关联」里选中你想问的选项或事件，其他人点开留言里的链接就能找到它。只想聊当天的剧情或午休见闻，保留默认选择即可。
+
 ### 在评论或回复里附上游戏截图 {#discussion-screenshots}
 
 <time datetime="2026-12-29">2026 年 12 月 29 日</time>

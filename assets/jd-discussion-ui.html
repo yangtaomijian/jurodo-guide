@@ -1246,7 +1246,78 @@
   cancel.type = 'button';
   actions.append(submit, cancel);
   bodyInput.setAttribute('aria-describedby', bodyError.id);
-  form.append(composerTarget, identity, nameLabel, nameInput, nameError, nickname.row, fields, bodyLabel, bodyInput, bodyError,
+  // A URL can still point at an earlier section. Offer it first, never attach it implicitly.
+  const sourceRow = make('div', 'jd-source-row');
+  const sourceLabel = make('label', '', '关联');
+  const source = make('select', 'jd-discussion-input');
+  const clearSource = make('button', 'jd-discussion-action', '取消关联');
+  source.id = 'jd-comment-source';
+  sourceLabel.htmlFor = source.id;
+  clearSource.type = 'button';
+  const picker = make('div', 'jd-source-picker');
+  const caption = make('span');
+  caption.setAttribute('aria-hidden','true');
+  picker.append(caption,source);
+  sourceRow.append(sourceLabel, picker, clearSource);
+  function syncSource() {
+    clearSource.hidden = source.selectedIndex <= 0;
+    caption.textContent = source.selectedOptions[0]?.text || '';
+  }
+  source.onchange = () => { syncSource(); saveDraft(); };
+  clearSource.onclick = () => { source.selectedIndex = 0; source.onchange(); source.focus(); };
+  function restoreSource(target, draft) {
+    sourceRow.hidden = true;
+    source.replaceChildren();
+    if (target !== 'root') return;
+    const dayLabel = day ? 'D' + day + (context.pagePath.endsWith('-lunch.html') ? ' 午休' : '') : '';
+    const base = runtime.getCommentPageHash('');
+    const suggested = runtime.getCommentPageHash();
+    const prefix = dayLabel ? dayLabel + ' · ' : '';
+    source.add(new Option(dayLabel || '本页', base));
+    const main = document.getElementById('quarto-document-content');
+    const items = 'section[id],.event-record[id],.choice-row[id],details.kt-read-more[id],details.ending-question[id]';
+    const labels = new Map(), groups = new Map();
+    for (const el of main.querySelectorAll(items)) {
+      const hash = runtime.getCommentPageHash('#' + encodeURIComponent(el.id));
+      if (hash === base) continue;
+      // Restore a previously chosen section even if its parent has since closed.
+      if (el.parentElement.closest('details:not([open])') || el.closest('[hidden],[inert],[aria-hidden=true],.collapse:not(.show)') || !el.getClientRects().length) {
+        if (hash === draft?.sourceHash) source.add(new Option(prefix + '草稿关联的小节（已折叠）',hash));
+        continue;
+      }
+      const title = el.querySelector(':scope > :is(h2,h3,h4,h5,h6,summary),:scope > p:first-child .lookup-name');
+      if (!title) continue;
+      const copy = (title.querySelector('.lookup-name') || title).cloneNode(true);
+      copy.querySelectorAll('button,svg,.anchorjs-link,[aria-hidden=true],.visually-hidden,[hidden],.gr-control').forEach(c => c.remove());
+      const text = copy.textContent.trim().replace(/\s+/g,' ');
+      if (!text) continue;
+      const number = el.matches('.achievement-entry') ? ' #' + el.id.slice(1) : '';
+      const owner = title.querySelector('.ending-person')?.textContent.trim();
+      const name = (owner ? owner + ' · ' : '') + text + number;
+      labels.set(el,name);
+      const option = new Option(prefix + name, hash);
+      source.add(option, hash === suggested ? 1 : null);
+      if (!groups.has(name)) groups.set(name,[]);
+      groups.get(name).push({option,el,place:el.closest('[data-place]')?.dataset.place});
+    }
+    for (const [name,rows] of groups) {
+      if (rows.length < 2) continue;
+      for (const {option,el,place} of rows) {
+        const unique = place && rows.filter(r => r.place === place).length === 1;
+        const scope = unique ? place : labels.get(el.parentElement.closest('section[id],details[id]'));
+        if (scope) option.text = prefix + scope + ' · ' + name;
+      }
+    }
+    if (draft?.sourceHash) source.value = draft.sourceHash;
+    if (source.selectedIndex < 0) source.selectedIndex = 0;
+    sourceRow.hidden = !day && source.length === 1;
+    syncSource();
+  }
+  document.getElementById('quarto-document-content')?.addEventListener('toggle', event => {
+    if (event.target.matches('details') && state.activeTarget === 'root' && !state.posting)
+      restoreSource('root', {sourceHash:source.value});
+  }, true);
+  form.append(composerTarget, sourceRow, identity, nameLabel, nameInput, nameError, nickname.row, fields, bodyLabel, bodyInput, bodyError,
     subscriptionChoice, honeypot, verifySlot, formStatus, verifyRetry, confirmUnposted, actions);
   richText.mount(bodyInput);
   const attachments = runtime.transport.supportsImages && writeEnabled
@@ -1293,6 +1364,7 @@
   function saveDraft() {
     if (state.activeTarget) state.drafts.set(state.activeTarget,
       { name: nickname.draft(), body: bodyInput.value, ranges:bodyInput.fx.spans(), category: category.value, spoiler: spoiler.value, image:attachments?.value(),
+        sourceHash:state.activeTarget === 'root' ? source.value : undefined,
         badgeChoice:badges?.draft(),
         subscriptionOptIn: subscriptionOptIn.checked, subscriptionEmail: subscriptionEmail.value });
     if (state.activeTarget) community?.save(state.activeTarget,state.drafts.get(state.activeTarget));
@@ -1322,6 +1394,7 @@
     const reply = activeReply();
     const unavailable = state.activeTarget !== 'root' && (!reply || !canReply(reply.root, reply.comment));
     confirmUnposted.disabled = state.pending || state.posting || unavailable;
+    source.disabled = clearSource.disabled = state.posting || uncertain;
     attachments?.lock(state.posting || uncertain);
     expressions?.lock(state.posting || uncertain);
     badges?.lock(state.posting || uncertain);
@@ -1467,6 +1540,7 @@
     if (state.activeTarget) closeComposer(false);
     state.activeTarget = target; state.activeReplyRootId = selected?.root.id ?? null; state.opener = opener;
     const draft = community ? community.restore(target) : state.drafts.get(target);
+    restoreSource(target, draft);
     categoryLabel.hidden = target !== 'root';
     category.value = draft?.category ?? (characters && target === 'root' ? 'story' : '');
     const minimum = selected?.comment.spoiler || selected?.root.spoiler || '';
@@ -1716,7 +1790,7 @@
     const payload = {
       pageKey: context.pageKey, locale: context.locale, guideVersion: context.guideVersion,
       displayName: nameInput.value, body: bodyInput.value, format:bodyInput.fx.spans(true),
-      pageHash: target === 'root' ? runtime.getCommentPageHash() : '',
+      pageHash: target === 'root' ? source.value : '',
       parentCommentId: selected?.root.id ?? null,
       replyToCommentId: selected?.comment.id ?? null,
       turnstileToken: usedToken, honeypot: honeypot.value,

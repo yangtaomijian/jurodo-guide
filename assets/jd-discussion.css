@@ -189,6 +189,26 @@ body {
 #jd-public-discussion .jd-discussion-action:disabled { opacity: .6; cursor: wait; }
 #jd-public-discussion .jd-discussion-add { margin: .1rem 0 1.25rem; }
 #jd-public-discussion .jd-discussion-reply-action { margin: .25rem 0 .5rem; }
+#jd-public-discussion .jd-source-row:not([hidden]) {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.5rem;align-items:center;min-width:0;
+}
+#jd-public-discussion .jd-source-row label {font-size:.9rem}
+#jd-public-discussion .jd-source-picker {
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:.55rem;
+  min-height:44px;padding:.35rem .65rem;color:var(--jd-text);background:var(--jd-surface);
+  border:1px solid var(--jd-border-strong);border-radius:var(--jd-radius-sm);overflow-wrap:anywhere;
+  font-size:.9rem;line-height:1.45;
+}
+#jd-public-discussion .jd-source-picker:after {
+  content:"";width:.45rem;height:.45rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  transform:translateY(-.1rem) rotate(45deg);flex:none;
+}
+#jd-public-discussion .jd-source-picker:focus-within {outline:2px solid var(--jd-primary);outline-offset:2px}
+#jd-public-discussion .jd-source-picker select {position:absolute;inset:0;height:100%;opacity:0;font-size:16px}
+#jd-public-discussion .jd-source-row button {
+  padding:.25rem;min-height:44px;font-size:.86rem;background:transparent;border-color:transparent;
+}
+#jd-public-discussion .jd-source-row button:hover {background:var(--jd-primary-soft)}
 #jd-public-discussion .jd-discussion-composer-host { min-width: 0; margin: .5rem 0 1.25rem; }
 #jd-public-discussion .jd-discussion-composer {
   display: grid;
