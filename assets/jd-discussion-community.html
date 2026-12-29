@@ -11,7 +11,7 @@
   function read(key) {
     try {
       const draft = JSON.parse(localStorage.getItem(key));
-      if (draft?.expires > Date.now() && typeof draft.body === 'string') return draft;
+      if (draft?.expires > Date.now() && typeof draft.body === 'string') return {...draft,body:(typeof draft.localText==="string" && Array.isArray(draft.ranges) ? draft.localText : draft.body)};
       if (draft) localStorage.removeItem(key);
     } catch {}
     return null;
@@ -89,7 +89,7 @@
         notice.hidden = false;
         try {
           const {body,category,spoiler} = draft;
-          localStorage.setItem(base + target,JSON.stringify({body,category,spoiler,expires:Date.now()+week,
+          localStorage.setItem(base + target,JSON.stringify({...bodyInput.fx.pack(),category,spoiler,expires:Date.now()+week,
             hadImage:!!draft.image || recoveredImage}));
           info.textContent = recoveredImage ? '仅恢复文字，请重新添加图片。' : '文字草稿在本机保留 7 天';
         } catch {info.textContent = '无法在本机保存，请在离开前复制正文。';}

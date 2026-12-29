@@ -159,7 +159,9 @@ for p,h in pages.items():
     if any('/vendor/opencc-js/' in src for src in h.scripts):
         errors.append(f'unexpected search converter loading: {relative}')
     if relative == 'discussions.html':
-        required.append('jd-discussion-list.css')
+        required.append('jd-discussion-index.css')
+        if 'jd-discussion-list.' in t:
+            errors.append('duplicate legacy discussion stylesheet')
     else:
         sheet = Path(os.path.relpath(OUT/'assets'/versions['jd-discussion.css'], p.parent)).as_posix()
         if (f'data-discussion-href="{sheet}"' not in t or 'id="jd-comment-layout"' not in t

@@ -60,7 +60,15 @@ article = discussion.index('#jd-public-discussion .jd-discussion {')
 shared = discussion.index(':is(#jd-public-discussion,#jd-discussion-hub)')
 assert article < shared and '#jd-discussion-hub' not in discussion[:shared]
 assert discussion[:article].rstrip().endswith('}')
+# Reactions, the editor, upload viewer and subscription forms only mount on articles.
+editor = discussion.index('/* Compact comment toolbar;', shared)
+footer = discussion.index('/* Publication footer', editor)
+badge_picker = discussion.index('#jd-public-discussion .jd-badge-row {', footer)
+pixels = discussion.index('/* Pixel badges,', badge_picker)
+assert '#jd-discussion-hub' not in discussion[editor:footer] + discussion[badge_picker:pixels]
+# Preserve the original sheet and its content-addressed URL for cached pages.
 (assets / 'jd-discussion-list.css').write_text(discussion[:article] + discussion[shared:])
+(assets / 'jd-discussion-index.css').write_text(discussion[:article] + discussion[shared:editor] + discussion[footer:badge_picker] + discussion[pixels:])
 critical = discussion[:article] + next(line for line in discussion.splitlines() if line.startswith('.jd-discussions-entry {'))
 
 versions = {}
@@ -99,7 +107,7 @@ for page in root.rglob('*.html'):
     text = re.sub(r'(<link href="[^"]*/bootstrap-dark-[a-f0-9]+\.min\.css" )rel="stylesheet"',
                   r'\1rel="disabled-stylesheet"', text)
     if page.name == 'discussions.html':
-        text = text.replace('assets/jd-discussion.css', 'assets/jd-discussion-list.css')
+        text = text.replace('assets/jd-discussion.css', 'assets/jd-discussion-index.css')
     elif 'assets/jd-discussion.css' in text:
         def lazy_sheet(m):
             return ('<style id="jd-comment-layout">' + critical + '</style>'

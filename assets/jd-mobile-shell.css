@@ -39,3 +39,18 @@
  html.jd-mobile-shell main.content [id]{scroll-margin-top:calc(var(--jd-mobile-header-height) + 1rem);}
 }
 @media(prefers-reduced-motion:reduce){html.jd-mobile-shell #quarto-header{transition:none;}}
+
+/* Extend both layers beneath floating mobile browser controls. Equal padding
+   keeps the panel's last item above the controls at the end of the scroll. */
+@media (max-width: 991.98px) and (hover: none) {
+  :root { --drawer-bleed: max(96px, 100lvh - 100dvh); }
+  .jd-mobile-panel:not([hidden]),
+  .jd-mobile-backdrop:not([hidden]) {
+    bottom: calc(-1 * var(--drawer-bleed)) !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  .jd-mobile-panel:not([hidden]) {
+    padding-bottom: calc(var(--drawer-bleed) + 1.2rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}

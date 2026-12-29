@@ -41,8 +41,12 @@
   "retained": {
     "assets/completion-finder.d6f607ced677.js": "d6f607ced677388cf97bbd813fbd08be2f4380d14aa1f57188146122c46c0241",
     "assets/guide-lookup.95016f739dd1.js": "95016f739dd1de6ed40a8fce7a0ee2dc488b075f867cc56251ec00d7dbbcf8a4",
+    "assets/jd-discussion-article.6fa124ee9557.js": "6fa124ee9557740ad96b4718a5d89325f2b3c3de9355155f79b5c47d09de1154",
     "assets/jd-discussion-article.e25a926fd66f.js": "e25a926fd66f012f2a8f890ff385d319190c68e26c43fef706c77db44cd58c02",
     "assets/jd-discussion-hub.6abc65af729a.js": "6abc65af729ab0b725c41811f06462fda20a077a38eac531558ef3f7b4203784",
-    "assets/jd-discussion-article.6fa124ee9557.js": "6fa124ee9557740ad96b4718a5d89325f2b3c3de9355155f79b5c47d09de1154"
+    "assets/jd-home.6a25ce28e0fe.js": "6a25ce28e0fe869bcab34f0f2bf0f61b53d9788a6f26ecdce341a025da126982",
+    "assets/jd-home.ad3da1b04b90.css": "ad3da1b04b90e5f9e1cd1a44e06ee87f80d723af47813378664ddfdac04cce7a",
+    "assets/jd-mobile-shell.298aeed254f4.css": "298aeed254f4af6b8f5eaaf3ed2595c1084d05bf12fad35d6fa77ec397f50a35",
+    "assets/jd-discussion-article.e5de5d2387c0.js": "e5de5d2387c0b0075de76735098420ce5220a860cdb18b2345469714b0c6d942"
   }
 }

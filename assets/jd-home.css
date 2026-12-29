@@ -117,3 +117,6 @@ body.guide-home #guide-index{padding-top:28px}
 @media (max-width: 480px) {
   .jd-home-visual .walk-bg { background-image: url(home-visual/worksite-phone-v13.webp); }
 }
+
+/* Keep the illustration's shadow off the opaque reading card. */
+.jd-home-visual .hero-copy .gr-resume { text-shadow: none; }
