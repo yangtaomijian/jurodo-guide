@@ -9,9 +9,9 @@ hide-description: true
 [第 1 周](#week-1) [第 2 周](#week-2) [第 3 周](#week-3) [第 4 周](#week-4) [第 5 周](#week-5) [番外](#side-stories) [系统成就](#system) [标题页立绘](#title-art)
 :::
 
-按日期查成就，展开对应的周次即可。知道成就名或编号，也可以在右上角搜索，官方简中和精翻译名都能搜到。成就标题含剧情剧透。
+成就标题含剧透。攻略译名与官方简中不同时，展开成就即可对照原名。
 
-带卡片图标的成就链接可预览。
+可以按周次和日期查找，也可以输入成就编号或任一版本的名称。带卡片图标的成就链接可预览。
 
 ## 回跳与补收 {#replay data-lookup="成就丢弃 成就已放弃 改选后保留 撤销 前置 已收集 记录"}
 
@@ -28,8 +28,8 @@ hide-description: true
 
 ### D1 · 夏的开始 {#day-1}
 
-<details id="a90" class="kt-read-more achievement-entry" data-day="D1" data-lookup="#90 独自度过了暑假">
-<summary><span class="lookup-name">一个人度过了暑假</span> <small>#90 · 失败后可重选</small></summary>
+<details id="a90" class="kt-read-more achievement-entry" data-day="D1" data-lookup="#90" data-official="一个人度过了暑假">
+<summary><span class="lookup-name">独自度过了暑假</span> <small>#90 · 失败后可重选</small></summary>
 
 ::: {.achievement-body}
 
@@ -43,8 +43,8 @@ hide-description: true
 
 </details>
 
-<details id="a91" class="kt-read-more achievement-entry" data-day="D1" data-lookup="#91 没吃干粮">
-<summary><span class="lookup-name">没有吃卡里卡里</span> <small>#91 · 可撤销</small></summary>
+<details id="a91" class="kt-read-more achievement-entry" data-day="D1" data-lookup="#91" data-official="没有吃卡里卡里">
+<summary><span class="lookup-name">没吃干粮</span> <small>#91 · 可撤销</small></summary>
 
 ::: {.achievement-body}
 
@@ -58,8 +58,8 @@ hide-description: true
 
 </details>
 
-<details id="a92" class="kt-read-more achievement-entry" data-day="D1" data-lookup="#92 从文治那儿收到了肉干">
-<summary><span class="lookup-name">从文治那里得到了肉干</span> <small>#92</small></summary>
+<details id="a92" class="kt-read-more achievement-entry" data-day="D1" data-lookup="#92" data-official="从文治那里得到了肉干">
+<summary><span class="lookup-name">从文治那儿收到了肉干</span> <small>#92</small></summary>
 
 ::: {.achievement-body}
 
@@ -75,8 +75,8 @@ hide-description: true
 
 ### D2 · 劳动 {#day-2}
 
-<details id="a191" class="kt-read-more achievement-entry" data-day="D2" data-lookup="#191 与雪之丞互相抚摸了裆部">
-<summary><span class="lookup-name">与雪之丞互相触摸了股间</span> <small>#191</small></summary>
+<details id="a191" class="kt-read-more achievement-entry" data-day="D2" data-lookup="#191" data-official="与雪之丞互相触摸了股间">
+<summary><span class="lookup-name">与雪之丞互相抚摸了裆部</span> <small>#191</small></summary>
 
 ::: {.achievement-body}
 
@@ -90,8 +90,8 @@ hide-description: true
 
 </details>
 
-<details id="a192" class="kt-read-more achievement-entry" data-day="D2" data-lookup="#192 狠狠踹了斗次郎的裆部">
-<summary><span class="lookup-name">向上踢了斗次郎的股间</span> <small>#192</small></summary>
+<details id="a192" class="kt-read-more achievement-entry" data-day="D2" data-lookup="#192" data-official="向上踢了斗次郎的股间">
+<summary><span class="lookup-name">狠狠踹了斗次郎的裆部</span> <small>#192</small></summary>
 
 ::: {.achievement-body}
 
@@ -137,8 +137,8 @@ hide-description: true
 
 ### D3 · 人类与兽人 {#day-3}
 
-<details id="a291" class="kt-read-more achievement-entry" data-day="D3" data-lookup="#291 闻了闻文治身上的味道">
-<summary><span class="lookup-name">闻了文治的气味</span> <small>#291</small></summary>
+<details id="a291" class="kt-read-more achievement-entry" data-day="D3" data-lookup="#291" data-official="闻了文治的气味">
+<summary><span class="lookup-name">闻了闻文治身上的味道</span> <small>#291</small></summary>
 
 ::: {.achievement-body}
 
@@ -152,8 +152,8 @@ hide-description: true
 
 </details>
 
-<details id="a292" class="kt-read-more achievement-entry" data-day="D3" data-lookup="#292 在厕所里吓了斗次郎一跳">
-<summary><span class="lookup-name">在厕所里吓到了斗次郎</span> <small>#292</small></summary>
+<details id="a292" class="kt-read-more achievement-entry" data-day="D3" data-lookup="#292" data-official="在厕所里吓到了斗次郎">
+<summary><span class="lookup-name">在厕所里吓了斗次郎一跳</span> <small>#292</small></summary>
 
 ::: {.achievement-body}
 
@@ -169,8 +169,8 @@ hide-description: true
 
 ### D4 · 雨 {#day-4}
 
-<details id="a391" class="kt-read-more achievement-entry" data-day="D4" data-lookup="#391 摸了北野门的裆部">
-<summary><span class="lookup-name">触摸了北野门左卫门的股间</span> <small>#391</small></summary>
+<details id="a391" class="kt-read-more achievement-entry" data-day="D4" data-lookup="#391" data-official="触摸了北野门左卫门的股间">
+<summary><span class="lookup-name">摸了北野门的裆部</span> <small>#391</small></summary>
 
 ::: {.achievement-body}
 
@@ -184,8 +184,8 @@ hide-description: true
 
 </details>
 
-<details id="a392" class="kt-read-more achievement-entry" data-day="D4" data-lookup="#392 给北野门口交了">
-<summary><span class="lookup-name">含住了北野门左卫门的鸡巴</span> <small>#392</small></summary>
+<details id="a392" class="kt-read-more achievement-entry" data-day="D4" data-lookup="#392" data-official="含住了北野门左卫门的鸡巴">
+<summary><span class="lookup-name">给北野门口交了</span> <small>#392</small></summary>
 
 ::: {.achievement-body}
 
@@ -199,8 +199,8 @@ hide-description: true
 
 </details>
 
-<details id="a393" class="kt-read-more achievement-entry" data-day="D4" data-lookup="#393 和斗次郎一起同床小憩">
-<summary><span class="lookup-name">与斗次郎一起午睡休息</span> <small>#393</small></summary>
+<details id="a393" class="kt-read-more achievement-entry" data-day="D4" data-lookup="#393" data-official="与斗次郎一起午睡休息">
+<summary><span class="lookup-name">和斗次郎一起同床小憩</span> <small>#393</small></summary>
 
 ::: {.achievement-body}
 
@@ -214,8 +214,8 @@ hide-description: true
 
 </details>
 
-<details id="a394" class="kt-read-more achievement-entry" data-day="D4" data-lookup="#394 在厕所里吓了文治一跳">
-<summary><span class="lookup-name">在厕所里吓到了文治</span> <small>#394</small></summary>
+<details id="a394" class="kt-read-more achievement-entry" data-day="D4" data-lookup="#394" data-official="在厕所里吓到了文治">
+<summary><span class="lookup-name">在厕所里吓了文治一跳</span> <small>#394</small></summary>
 
 ::: {.achievement-body}
 
@@ -231,8 +231,8 @@ hide-description: true
 
 ### D6 · 游戏 {#day-6}
 
-<details id="a591" class="kt-read-more achievement-entry" data-day="D6" data-lookup="#591 揉捏文治的裆部，让他有了晨勃">
-<summary><span class="lookup-name">揉了文治的股间让他晨勃</span> <small>#591</small></summary>
+<details id="a591" class="kt-read-more achievement-entry" data-day="D6" data-lookup="#591" data-official="揉了文治的股间让他晨勃">
+<summary><span class="lookup-name">揉捏文治的裆部，让他有了晨勃</span> <small>#591</small></summary>
 
 ::: {.achievement-body}
 
@@ -248,14 +248,14 @@ hide-description: true
 
 ### D7 · 第一个休息日 {#day-7}
 
-<details id="a691" class="kt-read-more achievement-entry" data-day="D7" data-lookup="#691 在员工宿舍客厅里为文治手淫并让他射了">
-<summary><span class="lookup-name">在社宅起居室里给文治打手枪并让他射精</span> <small>#691</small></summary>
+<details id="a691" class="kt-read-more achievement-entry" data-day="D7" data-lookup="#691" data-official="在社宅起居室里给文治打手枪并让他射精">
+<summary><span class="lookup-name">在员工宿舍客厅里为文治手淫并让他射了</span> <small>#691</small></summary>
 
 ::: {.achievement-body}
 
-[D7 · 从选择开始 · 文治](../guide/d7.md#sit-with-bunji)
+[D7 · 从选项开始 · 文治](../guide/d7.md#sit-with-bunji)
 
-选「和文治过」，看他打游戏时选「坐到文治腿间」（40 GP），读到成就通知。
+选「和文治一起度过」，看他打游戏时选「坐到文治胯下」（40 GP），读到成就通知。
 
 **回跳改选**　正常回跳改选时保留。
 
@@ -263,14 +263,14 @@ hide-description: true
 
 </details>
 
-<details id="a692" class="kt-read-more achievement-entry" data-day="D7" data-lookup="#692 在淋浴间为斗次郎手淫并让他射了">
-<summary><span class="lookup-name">在淋浴点给斗次郎打手枪并让他射精</span> <small>#692</small></summary>
+<details id="a692" class="kt-read-more achievement-entry" data-day="D7" data-lookup="#692" data-official="在淋浴点给斗次郎打手枪并让他射精">
+<summary><span class="lookup-name">在淋浴间为斗次郎手淫并让他射了</span> <small>#692</small></summary>
 
 ::: {.achievement-body}
 
-[D7 · 从选择开始 · 斗次郎](../guide/d7.md#take-swimsuit)
+[D7 · 从选项开始 · 斗次郎](../guide/d7.md#take-swimsuit)
 
-选「和斗次郎过」，等他冲澡时选「抢斗次郎的泳裤」（40 GP），把这段剧情读完。
+选「和斗次郎一起度过」，等他冲澡时选「抢走斗次郎的泳裤」（40 GP），把这段剧情读完。
 
 **回跳改选**　正常回跳改选时保留。
 
@@ -278,14 +278,14 @@ hide-description: true
 
 </details>
 
-<details id="a693" class="kt-read-more achievement-entry" data-day="D7" data-lookup="#693 在欢愉树下献出了童贞">
-<summary><span class="lookup-name">在伊库伊库之树丢掉了处男之身</span> <small>#693</small></summary>
+<details id="a693" class="kt-read-more achievement-entry" data-day="D7" data-lookup="#693" data-official="在伊库伊库之树丢掉了处男之身">
+<summary><span class="lookup-name">在欢愉树下献出了童贞</span> <small>#693</small></summary>
 
 ::: {.achievement-body}
 
-[D7 · 从选择开始 · 熊手](../guide/d7.md#try-tree)
+[D7 · 从选项开始 · 熊手](../guide/d7.md#try-tree)
 
-选「和熊手过」，到河边后无论接受还是婉拒邀约，都能走到树下。此时选「插入高潮树」（16 GP），继续读到成就通知。
+选「和熊手一起度过」，到河边后无论接受还是婉拒邀约，都能走到树下。此时选「插入高潮木」（16 GP），继续读到成就通知。
 
 **回跳改选**　正常回跳改选时保留。
 
@@ -293,14 +293,14 @@ hide-description: true
 
 </details>
 
-<details id="a694" class="kt-read-more achievement-entry" data-day="D7" data-lookup="#694 在欢愉树下让熊手射了">
-<summary><span class="lookup-name">在伊库伊库之树让熊手射精</span> <small>#694</small></summary>
+<details id="a694" class="kt-read-more achievement-entry" data-day="D7" data-lookup="#694" data-official="在伊库伊库之树让熊手射精">
+<summary><span class="lookup-name">在欢愉树下让熊手射了</span> <small>#694</small></summary>
 
 ::: {.achievement-body}
 
-[D7 · 从选择开始 · 熊手](../guide/d7.md#invite-kumade)
+[D7 · 从选项开始 · 熊手](../guide/d7.md#invite-kumade)
 
-选「和熊手过」，到树下先选「插入高潮树」（16 GP），再选「劝熊手也射」（32 GP）。如果两项都没买过，共需 48 GP。读到成就通知，就满足了 D34 与熊手结成伴侣的一个条件。
+选「和熊手一起度过」，到树下先选「插入高潮木」（16 GP），再选「劝熊手也射一次」（32 GP）。如果两项都没买过，共需 48 GP。读到成就通知，就满足了 D34 与熊手结成伴侣的一个条件。
 
 **回跳改选**　正常回跳改选时保留。
 
@@ -321,8 +321,8 @@ hide-description: true
 
 ### D8 · 兽人的誓言 {#day-8}
 
-<details id="a791" class="kt-read-more achievement-entry" data-day="D8" data-lookup="#791 在公司厕所里给雪之丞口交了">
-<summary><span class="lookup-name">在公司厕所含住了雪之丞的鸡巴</span> <small>#791</small></summary>
+<details id="a791" class="kt-read-more achievement-entry" data-day="D8" data-lookup="#791" data-official="在公司厕所含住了雪之丞的鸡巴">
+<summary><span class="lookup-name">在公司厕所里给雪之丞口交了</span> <small>#791</small></summary>
 
 ::: {.achievement-body}
 
@@ -353,8 +353,8 @@ hide-description: true
 
 ### D9 · 誓言的代价 {#day-9}
 
-<details id="a891" class="kt-read-more achievement-entry" data-day="D9" data-lookup="#891 让鹞鹰撞见了正在给文治口交的现场">
-<summary><span class="lookup-name">让鹞鹰目击了文治被口交</span> <small>#891</small></summary>
+<details id="a891" class="kt-read-more achievement-entry" data-day="D9" data-lookup="#891" data-official="让鹞鹰目击了文治被口交">
+<summary><span class="lookup-name">让鹞鹰撞见了正在给文治口交的现场</span> <small>#891</small></summary>
 
 ::: {.achievement-body}
 
@@ -368,8 +368,8 @@ hide-description: true
 
 </details>
 
-<details id="a892" class="kt-read-more achievement-entry" data-day="D9" data-lookup="#892 了解了斗次郎的家庭状况">
-<summary><span class="lookup-name">得知了斗次郎的家庭情况</span> <small>#892</small></summary>
+<details id="a892" class="kt-read-more achievement-entry" data-day="D9" data-lookup="#892" data-official="得知了斗次郎的家庭情况">
+<summary><span class="lookup-name">了解了斗次郎的家庭状况</span> <small>#892</small></summary>
 
 ::: {.achievement-body}
 
@@ -383,8 +383,8 @@ hide-description: true
 
 </details>
 
-<details id="a893" class="kt-read-more achievement-entry" data-day="D9" data-lookup="#893 让北野门在兜裆布里射了出来">
-<summary><span class="lookup-name">让北野门左卫门在褌中射精</span> <small>#893</small></summary>
+<details id="a893" class="kt-read-more achievement-entry" data-day="D9" data-lookup="#893" data-official="让北野门左卫门在褌中射精">
+<summary><span class="lookup-name">让北野门在兜裆布里射了出来</span> <small>#893</small></summary>
 
 ::: {.achievement-body}
 
@@ -398,8 +398,8 @@ hide-description: true
 
 </details>
 
-<details id="a894" class="kt-read-more achievement-entry" data-day="D9" data-lookup="#894 瞻仰了鹞鹰的那根肉棒">
-<summary><span class="lookup-name">观看了鹞鹰的鸡巴</span> <small>#894</small></summary>
+<details id="a894" class="kt-read-more achievement-entry" data-day="D9" data-lookup="#894" data-official="观看了鹞鹰的鸡巴">
+<summary><span class="lookup-name">瞻仰了鹞鹰的那根肉棒</span> <small>#894</small></summary>
 
 ::: {.achievement-body}
 
@@ -415,8 +415,8 @@ hide-description: true
 
 ### D10 · 萌芽 {#day-10}
 
-<details id="a991" class="kt-read-more achievement-entry" data-day="D10" data-lookup="#991 在工地现场和斗次郎接了吻">
-<summary><span class="lookup-name">在现场与斗次郎接吻</span> <small>#991 · 强吻情节</small></summary>
+<details id="a991" class="kt-read-more achievement-entry" data-day="D10" data-lookup="#991" data-official="在现场与斗次郎接吻">
+<summary><span class="lookup-name">在工地现场和斗次郎接了吻</span> <small>#991 · 强吻情节</small></summary>
 
 ::: {.achievement-body}
 
@@ -430,8 +430,8 @@ hide-description: true
 
 </details>
 
-<details id="a992" class="kt-read-more achievement-entry" data-day="D10" data-lookup="#992 在公司宿舍的浴缸里让文治射了">
-<summary><span class="lookup-name">在社宅浴缸里让文治射精</span> <small>#992</small></summary>
+<details id="a992" class="kt-read-more achievement-entry" data-day="D10" data-lookup="#992" data-official="在社宅浴缸里让文治射精">
+<summary><span class="lookup-name">在公司宿舍的浴缸里让文治射了</span> <small>#992</small></summary>
 
 ::: {.achievement-body}
 
@@ -447,8 +447,8 @@ hide-description: true
 
 ### D12 · 师傅、弟子与徒孙 {#day-12}
 
-<details id="a1191" class="kt-read-more achievement-entry" data-day="D12" data-lookup="#1191 在工地被斗次郎骑乘压制了">
-<summary><span class="lookup-name">在现场被斗次郎骑乘</span> <small>#1191 · 强迫情节</small></summary>
+<details id="a1191" class="kt-read-more achievement-entry" data-day="D12" data-lookup="#1191" data-official="在现场被斗次郎骑乘">
+<summary><span class="lookup-name">在工地被斗次郎骑乘压制了</span> <small>#1191 · 强迫情节</small></summary>
 
 ::: {.achievement-body}
 
@@ -464,8 +464,8 @@ hide-description: true
 
 ### D13 · 獠牙 {#day-13}
 
-<details id="a1291" class="kt-read-more achievement-entry" data-day="D13" data-lookup="#1291 在干活的时候喝下了斗次郎的精液">
-<summary><span class="lookup-name">在工作中喝下了斗次郎的精液</span> <small>#1291</small></summary>
+<details id="a1291" class="kt-read-more achievement-entry" data-day="D13" data-lookup="#1291" data-official="在工作中喝下了斗次郎的精液">
+<summary><span class="lookup-name">在干活的时候喝下了斗次郎的精液</span> <small>#1291</small></summary>
 
 ::: {.achievement-body}
 
@@ -479,8 +479,8 @@ hide-description: true
 
 </details>
 
-<details id="a1292" class="kt-read-more achievement-entry" data-day="D13" data-lookup="#1292 在厕所里握住了监督先生的肉棒">
-<summary><span class="lookup-name">在厕所握住了监督的鸡巴</span> <small>#1292</small></summary>
+<details id="a1292" class="kt-read-more achievement-entry" data-day="D13" data-lookup="#1292" data-official="在厕所握住了监督的鸡巴">
+<summary><span class="lookup-name">在厕所里握住了监督先生的肉棒</span> <small>#1292</small></summary>
 
 ::: {.achievement-body}
 
@@ -511,8 +511,8 @@ hide-description: true
 
 ### D14 · 第二个休息日 {#day-14}
 
-<details id="a1391" class="kt-read-more achievement-entry" data-day="D14" data-lookup="#1391 在风俗店里目睹了文治和雪之丞的射精">
-<summary><span class="lookup-name">在风俗店看到了文治和雪之丞的射精</span> <small>#1391</small></summary>
+<details id="a1391" class="kt-read-more achievement-entry" data-day="D14" data-lookup="#1391" data-official="在风俗店看到了文治和雪之丞的射精">
+<summary><span class="lookup-name">在风俗店里目睹了文治和雪之丞的射精</span> <small>#1391</small></summary>
 
 ::: {.achievement-body}
 
@@ -541,8 +541,8 @@ hide-description: true
 
 </details>
 
-<details id="a1393" class="kt-read-more achievement-entry" data-day="D14" data-lookup="#1393 把熊手带进公厕隔间里喝下了他的精液">
-<summary><span class="lookup-name">把熊手带进公共厕所隔间并喝下了他的精液</span> <small>#1393 · 强迫情节</small></summary>
+<details id="a1393" class="kt-read-more achievement-entry" data-day="D14" data-lookup="#1393" data-official="把熊手带进公共厕所隔间并喝下了他的精液">
+<summary><span class="lookup-name">把熊手带进公厕隔间里喝下了他的精液</span> <small>#1393 · 强迫情节</small></summary>
 
 ::: {.achievement-body}
 
@@ -569,14 +569,14 @@ hide-description: true
 
 ### D15 · 噩梦 {#day-15}
 
-<details id="a1491" class="kt-read-more achievement-entry" data-day="D15" data-lookup="#1491 插进了在工地睡觉的斗次郎的肉棒">
-<summary><span class="lookup-name">插入了在现场睡觉的斗次郎的鸡巴</span> <small>#1491 · 未经同意的接触</small></summary>
+<details id="a1491" class="kt-read-more achievement-entry" data-day="D15" data-lookup="#1491" data-official="插入了在现场睡觉的斗次郎的鸡巴">
+<summary><span class="lookup-name">插进了在工地睡觉的斗次郎的肉棒</span> <small>#1491 · 未经同意的接触</small></summary>
 
 ::: {.achievement-body}
 
 [D15 · 从午休开始 · 现场下层](../guide/d15-lunch.md#tojiro-sleeping-scene)
 
-进「现场下层」找睡着的斗次郎，选「把斗次郎的性器插进后穴」（80 GP），读到成就提示。场景含未经同意的接触。
+进「现场下层」找睡着的斗次郎，选「把斗次郎的肉棒插进屁穴里」（80 GP），读到成就提示。场景含未经同意的接触。
 
 **回跳改选**　正常回跳改选时保留。
 
@@ -584,14 +584,14 @@ hide-description: true
 
 </details>
 
-<details id="a1492" class="kt-read-more achievement-entry" data-day="D15" data-lookup="#1492 在休息室的桌子底下悄悄让文治射了">
-<summary><span class="lookup-name">在值班室桌子下偷偷让文治射精</span> <small>#1492</small></summary>
+<details id="a1492" class="kt-read-more achievement-entry" data-day="D15" data-lookup="#1492" data-official="在值班室桌子下偷偷让文治射精">
+<summary><span class="lookup-name">在休息室的桌子底下悄悄让文治射了</span> <small>#1492</small></summary>
 
 ::: {.achievement-body}
 
 [D15 · 从午休开始 · 值班室](../guide/d15-lunch.md#distract-bunji)
 
-去「值班室」选「含他性器去打扰」（64 GP），继续读到成就通知。
+成就名里的「休息室」就是午休地图上的「值班室」。进去后选「吮吸文治的性器打扰他」（64 GP），继续读到成就通知。
 
 **回跳改选**　正常回跳改选时保留。
 
@@ -601,8 +601,8 @@ hide-description: true
 
 ### D16 · 暑假的通知 {#day-16}
 
-<details id="a1591" class="kt-read-more achievement-entry" data-day="D16" data-lookup="#1591 在厕所里被北野门深度口交了">
-<summary><span class="lookup-name">在厕所被北野门左卫门深喉</span> <small>#1591 · 强迫情节</small></summary>
+<details id="a1591" class="kt-read-more achievement-entry" data-day="D16" data-lookup="#1591" data-official="在厕所被北野门左卫门深喉">
+<summary><span class="lookup-name">在厕所里被北野门深度口交了</span> <small>#1591 · 强迫情节</small></summary>
 
 ::: {.achievement-body}
 
@@ -616,8 +616,8 @@ hide-description: true
 
 </details>
 
-<details id="a1592" class="kt-read-more achievement-entry" data-day="D16" data-lookup="#1592 目击了文治在工地角落里打手冲">
-<summary><span class="lookup-name">目击了在现场阴影处自慰的文治</span> <small>#1592</small></summary>
+<details id="a1592" class="kt-read-more achievement-entry" data-day="D16" data-lookup="#1592" data-official="目击了在现场阴影处自慰的文治">
+<summary><span class="lookup-name">目击了文治在工地角落里打手冲</span> <small>#1592</small></summary>
 
 ::: {.achievement-body}
 
@@ -633,8 +633,8 @@ hide-description: true
 
 ### D18 · 选择 {#day-18}
 
-<details id="a1786" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1786 获得了文治的毛绒玩具">
-<summary><span class="lookup-name">得到了文治的布偶</span> <small>#1786</small></summary>
+<details id="a1786" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1786" data-official="得到了文治的布偶">
+<summary><span class="lookup-name">获得了文治的毛绒玩具</span> <small>#1786</small></summary>
 
 ::: {.achievement-body}
 
@@ -648,8 +648,8 @@ hide-description: true
 
 </details>
 
-<details id="a1787" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1787 了解了文治的过去与宿命">
-<summary><span class="lookup-name">得知了文治的过去与宿命</span> <small>#1787</small></summary>
+<details id="a1787" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1787" data-official="得知了文治的过去与宿命">
+<summary><span class="lookup-name">了解了文治的过去与宿命</span> <small>#1787</small></summary>
 
 ::: {.achievement-body}
 
@@ -663,8 +663,8 @@ hide-description: true
 
 </details>
 
-<details id="a1788" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1788 在文治的房间里做了色色的事">
-<summary><span class="lookup-name">在文治的房间做了色色的事</span> <small>#1788</small></summary>
+<details id="a1788" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1788" data-official="在文治的房间做了色色的事">
+<summary><span class="lookup-name">在文治的房间里做了色色的事</span> <small>#1788</small></summary>
 
 ::: {.achievement-body}
 
@@ -678,8 +678,8 @@ hide-description: true
 
 </details>
 
-<details id="a1790" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1790 和斗次郎一起享用了兽草">
-<summary><span class="lookup-name">与斗次郎一起品尝了兽草</span> <small>#1790</small></summary>
+<details id="a1790" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1790" data-official="与斗次郎一起品尝了兽草">
+<summary><span class="lookup-name">和斗次郎一起享用了兽草</span> <small>#1790</small></summary>
 
 ::: {.achievement-body}
 
@@ -700,7 +700,7 @@ hide-description: true
 
 [D18 · 从选择开始 · 斗次郎](../guide/d18.md#tojiro-family)
 
-选「斗次郎」，在公园拥抱后听他讲完家里的事就能拿到成就。午休时去现场下层拿到的则是 [D9「得知了斗次郎的家庭情况」](#a892)。
+选「斗次郎」，在公园拥抱后听他讲完家里的事就能拿到成就。午休时去现场下层拿到的则是 [D9「了解了斗次郎的家庭状况」](#a892)。
 
 **回跳改选**　正常回跳改选时保留。
 
@@ -708,8 +708,8 @@ hide-description: true
 
 </details>
 
-<details id="a1792" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1792 在斗次郎的房间里做了色色的事">
-<summary><span class="lookup-name">在斗次郎的房间做了色色的事</span> <small>#1792 · 未经同意的接触</small></summary>
+<details id="a1792" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1792" data-official="在斗次郎的房间做了色色的事">
+<summary><span class="lookup-name">在斗次郎的房间里做了色色的事</span> <small>#1792 · 未经同意的接触</small></summary>
 
 ::: {.achievement-body}
 
@@ -723,8 +723,8 @@ hide-description: true
 
 </details>
 
-<details id="a1794" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1794 扔掉了熊手精心培育的蔬菜">
-<summary><span class="lookup-name">扔掉了熊手精心种植的蔬菜</span> <small>#1794</small></summary>
+<details id="a1794" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1794" data-official="扔掉了熊手精心种植的蔬菜">
+<summary><span class="lookup-name">扔掉了熊手精心培育的蔬菜</span> <small>#1794</small></summary>
 
 ::: {.achievement-body}
 
@@ -738,8 +738,8 @@ hide-description: true
 
 </details>
 
-<details id="a1795" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1795 了解了熊手的悲哀">
-<summary><span class="lookup-name">得知了熊手的悲哀</span> <small>#1795</small></summary>
+<details id="a1795" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1795" data-official="得知了熊手的悲哀">
+<summary><span class="lookup-name">了解了熊手的悲哀</span> <small>#1795</small></summary>
 
 ::: {.achievement-body}
 
@@ -753,8 +753,8 @@ hide-description: true
 
 </details>
 
-<details id="a1796" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1796 在熊手的家里做了色色的事">
-<summary><span class="lookup-name">在熊手的家做了色色的事</span> <small>#1796 · 未经同意的接触</small></summary>
+<details id="a1796" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1796" data-official="在熊手的家做了色色的事">
+<summary><span class="lookup-name">在熊手的家里做了色色的事</span> <small>#1796 · 未经同意的接触</small></summary>
 
 ::: {.achievement-body}
 
@@ -768,8 +768,8 @@ hide-description: true
 
 </details>
 
-<details id="a1797" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1797 在熊手的浴室里射了">
-<summary><span class="lookup-name">在熊手的浴缸中射精</span> <small>#1797</small></summary>
+<details id="a1797" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1797" data-official="在熊手的浴缸中射精">
+<summary><span class="lookup-name">在熊手的浴室里射了</span> <small>#1797</small></summary>
 
 ::: {.achievement-body}
 
@@ -783,8 +783,8 @@ hide-description: true
 
 </details>
 
-<details id="a1798" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1798 让笹吉对自己产生了爱意">
-<summary><span class="lookup-name">让笹吉产生了好感</span> <small>#1798 · 可撤销</small></summary>
+<details id="a1798" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1798" data-official="让笹吉产生了好感">
+<summary><span class="lookup-name">让笹吉对自己产生了爱意</span> <small>#1798 · 可撤销</small></summary>
 
 ::: {.achievement-body}
 
@@ -798,8 +798,8 @@ hide-description: true
 
 </details>
 
-<details id="a1799" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1799 在笹吉的房间里做了色色的事">
-<summary><span class="lookup-name">在笹吉的房间做了色色的事</span> <small>#1799</small></summary>
+<details id="a1799" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1799" data-official="在笹吉的房间做了色色的事">
+<summary><span class="lookup-name">在笹吉的房间里做了色色的事</span> <small>#1799</small></summary>
 
 ::: {.achievement-body}
 
@@ -813,8 +813,8 @@ hide-description: true
 
 </details>
 
-<details id="a1800" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1800 在秘密房间里与笹吉培养了感情">
-<summary><span class="lookup-name">在秘密房间与笹吉培养了爱</span> <small>#1800 · 束缚情节 · 提前片尾</small></summary>
+<details id="a1800" class="kt-read-more achievement-entry" data-day="D18" data-lookup="#1800" data-official="在秘密房间与笹吉培养了爱">
+<summary><span class="lookup-name">在秘密房间里与笹吉培养了感情</span> <small>#1800 · 束缚情节 · 提前片尾</small></summary>
 
 ::: {.achievement-body}
 
@@ -830,8 +830,8 @@ hide-description: true
 
 ### D19 · 野营的灯火 {#day-19}
 
-<details id="a1890" class="kt-read-more achievement-entry" data-day="D19" data-lookup="#1890 在咖喱里混入了熊手的精液">
-<summary><span class="lookup-name">把熊手的精液混入了咖喱</span> <small>#1890</small></summary>
+<details id="a1890" class="kt-read-more achievement-entry" data-day="D19" data-lookup="#1890" data-official="把熊手的精液混入了咖喱">
+<summary><span class="lookup-name">在咖喱里混入了熊手的精液</span> <small>#1890</small></summary>
 
 ::: {.achievement-body}
 
@@ -845,8 +845,8 @@ hide-description: true
 
 </details>
 
-<details id="a1891" class="kt-read-more achievement-entry" data-day="D19" data-lookup="#1891 与文治畅谈了关于这个世界的看法">
-<summary><span class="lookup-name">与文治一起谈论了世界</span> <small>#1891</small></summary>
+<details id="a1891" class="kt-read-more achievement-entry" data-day="D19" data-lookup="#1891" data-official="与文治一起谈论了世界">
+<summary><span class="lookup-name">与文治畅谈了关于这个世界的看法</span> <small>#1891</small></summary>
 
 ::: {.achievement-body}
 
@@ -860,8 +860,8 @@ hide-description: true
 
 </details>
 
-<details id="a1892" class="kt-read-more achievement-entry" data-day="D19" data-lookup="#1892 献上了一记能改变因果的吻">
-<summary><span class="lookup-name">做了改变因果的吻</span> <small>#1892</small></summary>
+<details id="a1892" class="kt-read-more achievement-entry" data-day="D19" data-lookup="#1892" data-official="做了改变因果的吻">
+<summary><span class="lookup-name">献上了一记能改变因果的吻</span> <small>#1892</small></summary>
 
 ::: {.achievement-body}
 
@@ -875,8 +875,8 @@ hide-description: true
 
 </details>
 
-<details id="a1893" class="kt-read-more achievement-entry" data-day="D19" data-lookup="#1893 教会了斗次郎如何温柔地接吻">
-<summary><span class="lookup-name">教给斗次郎温柔的吻</span> <small>#1893</small></summary>
+<details id="a1893" class="kt-read-more achievement-entry" data-day="D19" data-lookup="#1893" data-official="教给斗次郎温柔的吻">
+<summary><span class="lookup-name">教会了斗次郎如何温柔地接吻</span> <small>#1893</small></summary>
 
 ::: {.achievement-body}
 
@@ -890,8 +890,8 @@ hide-description: true
 
 </details>
 
-<details id="a1894" class="kt-read-more achievement-entry" data-day="D19" data-lookup="#1894 让斗次郎帮自己口交了">
-<summary><span class="lookup-name">被斗次郎深喉</span> <small>#1894 · 强迫情节</small></summary>
+<details id="a1894" class="kt-read-more achievement-entry" data-day="D19" data-lookup="#1894" data-official="被斗次郎深喉">
+<summary><span class="lookup-name">让斗次郎帮自己口交了</span> <small>#1894 · 强迫情节</small></summary>
 
 ::: {.achievement-body}
 
@@ -905,8 +905,8 @@ hide-description: true
 
 </details>
 
-<details id="a1895" class="kt-read-more achievement-entry" data-day="D19" data-lookup="#1895 和野兽人玩了追逐游戏">
-<summary><span class="lookup-name">与野兽人玩了追逐游戏</span> <small>#1895 · 追逐、死亡</small></summary>
+<details id="a1895" class="kt-read-more achievement-entry" data-day="D19" data-lookup="#1895" data-official="与野兽人玩了追逐游戏">
+<summary><span class="lookup-name">和野兽人玩了追逐游戏</span> <small>#1895 · 追逐、死亡</small></summary>
 
 ::: {.achievement-body}
 
@@ -967,8 +967,8 @@ hide-description: true
 
 ### D20 · 男人之间 {#day-20}
 
-<details id="a1991" class="kt-read-more achievement-entry" data-day="D20" data-lookup="#1991 梦想着与兽人生下孩子的未来">
-<summary><span class="lookup-name">梦见与兽人孩子的未来</span> <small>#1991 · 可撤销</small></summary>
+<details id="a1991" class="kt-read-more achievement-entry" data-day="D20" data-lookup="#1991" data-official="梦见与兽人孩子的未来">
+<summary><span class="lookup-name">梦想着与兽人生下孩子的未来</span> <small>#1991 · 可撤销</small></summary>
 
 ::: {.achievement-body}
 
@@ -982,8 +982,8 @@ hide-description: true
 
 </details>
 
-<details id="a1992" class="kt-read-more achievement-entry" data-day="D20" data-lookup="#1992 那种守不住秘密的主人公">
-<summary><span class="lookup-name">无法保守秘密的主人公</span> <small>#1992 · 可撤销</small></summary>
+<details id="a1992" class="kt-read-more achievement-entry" data-day="D20" data-lookup="#1992" data-official="无法保守秘密的主人公">
+<summary><span class="lookup-name">那种守不住秘密的主人公</span> <small>#1992 · 可撤销</small></summary>
 
 ::: {.achievement-body}
 
@@ -997,8 +997,8 @@ hide-description: true
 
 </details>
 
-<details id="a1993" class="kt-read-more achievement-entry" data-day="D20" data-lookup="#1993 让文治和斗次郎同时射了">
-<summary><span class="lookup-name">让文治和斗次郎同时射精</span> <small>#1993</small></summary>
+<details id="a1993" class="kt-read-more achievement-entry" data-day="D20" data-lookup="#1993" data-official="让文治和斗次郎同时射精">
+<summary><span class="lookup-name">让文治和斗次郎同时射了</span> <small>#1993</small></summary>
 
 ::: {.achievement-body}
 
@@ -1014,8 +1014,8 @@ hide-description: true
 
 ### D21 · 第三个休息日 {#day-21}
 
-<details id="a2091" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2091 在帮文治刷毛时顺便让他射了">
-<summary><span class="lookup-name">在梳理的同时让文治射精</span> <small>#2091 · 无视对方要求停下</small></summary>
+<details id="a2091" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2091" data-official="在梳理的同时让文治射精">
+<summary><span class="lookup-name">在帮文治刷毛时顺便让他射了</span> <small>#2091 · 无视对方要求停下</small></summary>
 
 ::: {.achievement-body}
 
@@ -1029,8 +1029,8 @@ hide-description: true
 
 </details>
 
-<details id="a2092" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2092 在兽神祠堂感受到了未知的存在">
-<summary><span class="lookup-name">在兽神祠感受到未知的存在</span> <small>#2092</small></summary>
+<details id="a2092" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2092" data-official="在兽神祠感受到未知的存在">
+<summary><span class="lookup-name">在兽神祠堂感受到了未知的存在</span> <small>#2092</small></summary>
 
 ::: {.achievement-body}
 
@@ -1044,8 +1044,8 @@ hide-description: true
 
 </details>
 
-<details id="a2093" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2093 在情人旅馆与文治做了爱">
-<summary><span class="lookup-name">在情人旅馆与文治做爱</span> <small>#2093</small></summary>
+<details id="a2093" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2093" data-official="在情人旅馆与文治做爱">
+<summary><span class="lookup-name">在情人旅馆与文治做了爱</span> <small>#2093</small></summary>
 
 ::: {.achievement-body}
 
@@ -1074,8 +1074,8 @@ hide-description: true
 
 </details>
 
-<details id="a2094" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2094 在暴风雨天与斗次郎做了爱">
-<summary><span class="lookup-name">在暴风雨的日子与斗次郎做爱</span> <small>#2094</small></summary>
+<details id="a2094" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2094" data-official="在暴风雨的日子与斗次郎做爱">
+<summary><span class="lookup-name">在暴风雨天与斗次郎做了爱</span> <small>#2094</small></summary>
 
 ::: {.achievement-body}
 
@@ -1089,8 +1089,8 @@ hide-description: true
 
 </details>
 
-<details id="a2095" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2095 借着酒劲与熊手进行了热情的接吻">
-<summary><span class="lookup-name">在酒宴的气氛中与熊手热烈接吻</span> <small>#2095</small></summary>
+<details id="a2095" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2095" data-official="在酒宴的气氛中与熊手热烈接吻">
+<summary><span class="lookup-name">借着酒劲与熊手进行了热情的接吻</span> <small>#2095</small></summary>
 
 ::: {.achievement-body}
 
@@ -1104,14 +1104,14 @@ hide-description: true
 
 </details>
 
-<details id="a2089" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2089 许下了拯救熊毅的诺言">
-<summary><span class="lookup-name">承诺了要拯救熊毅</span> <small>#2089</small></summary>
+<details id="a2089" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2089" data-official="承诺了要拯救熊毅">
+<summary><span class="lookup-name">许下了拯救熊毅的诺言</span> <small>#2089</small></summary>
 
 ::: {.achievement-body}
 
 [D21 · 从选择开始 · 熊手](../guide/d21.md#defy-causality)
 
-取得「反抗因果之人」后选「跟熊手一起过」，酒局结束后到公园选「强行叫醒熊手」。听他讲完熊毅的事，再选「违抗因果」，继续读到成就通知。
+取得「抗拒因果之人」后选「跟熊手一起过」，酒局结束后到公园选「强行叫醒熊手」。听他讲完熊毅的事，再选「违抗因果」，继续读到成就通知。
 
 **回跳改选**　正常回跳改选时保留。
 
@@ -1119,8 +1119,8 @@ hide-description: true
 
 </details>
 
-<details id="a2096" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2096 趁着熊手喝得烂醉，和他偷偷做爱了">
-<summary><span class="lookup-name">与醉倒的熊手偷偷做爱</span> <small>#2096 · 未经同意的接触</small></summary>
+<details id="a2096" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2096" data-official="与醉倒的熊手偷偷做爱">
+<summary><span class="lookup-name">趁着熊手喝得烂醉，和他偷偷做爱了</span> <small>#2096 · 未经同意的接触</small></summary>
 
 ::: {.achievement-body}
 
@@ -1134,8 +1134,8 @@ hide-description: true
 
 </details>
 
-<details id="a2097" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2097 向文治传达了自己的心意">
-<summary><span class="lookup-name">向文治传达了有好感</span> <small>#2097 · 可撤销</small></summary>
+<details id="a2097" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2097" data-official="向文治传达了有好感">
+<summary><span class="lookup-name">向文治传达了自己的心意</span> <small>#2097 · 可撤销</small></summary>
 
 ::: {.achievement-body}
 
@@ -1149,8 +1149,8 @@ hide-description: true
 
 </details>
 
-<details id="a2098" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2098 向斗次郎传达了自己的心意">
-<summary><span class="lookup-name">向斗次郎传达了有好感</span> <small>#2098 · 可撤销</small></summary>
+<details id="a2098" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2098" data-official="向斗次郎传达了有好感">
+<summary><span class="lookup-name">向斗次郎传达了自己的心意</span> <small>#2098 · 可撤销</small></summary>
 
 ::: {.achievement-body}
 
@@ -1164,8 +1164,8 @@ hide-description: true
 
 </details>
 
-<details id="a2099" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2099 在山里撞见了文治在打手枪">
-<summary><span class="lookup-name">在山中目击了文治自慰</span> <small>#2099</small></summary>
+<details id="a2099" class="kt-read-more achievement-entry" data-day="D21" data-lookup="#2099" data-official="在山中目击了文治自慰">
+<summary><span class="lookup-name">在山里撞见了文治在打手枪</span> <small>#2099</small></summary>
 
 ::: {.achievement-body}
 
@@ -1192,8 +1192,8 @@ hide-description: true
 
 ### D22 · 收工 {#day-22}
 
-<details id="a2191" class="kt-read-more achievement-entry" data-day="D22" data-lookup="#2191 用文治的内裤撸了一发">
-<summary><span class="lookup-name">用文治的内裤射了</span> <small>#2191</small></summary>
+<details id="a2191" class="kt-read-more achievement-entry" data-day="D22" data-lookup="#2191" data-official="用文治的内裤射了">
+<summary><span class="lookup-name">用文治的内裤撸了一发</span> <small>#2191</small></summary>
 
 ::: {.achievement-body}
 
@@ -1207,8 +1207,8 @@ hide-description: true
 
 </details>
 
-<details id="a2192" class="kt-read-more achievement-entry" data-day="D22" data-lookup="#2192 用斗次郎的内裤撸了一发">
-<summary><span class="lookup-name">用斗次郎的内裤射了</span> <small>#2192</small></summary>
+<details id="a2192" class="kt-read-more achievement-entry" data-day="D22" data-lookup="#2192" data-official="用斗次郎的内裤射了">
+<summary><span class="lookup-name">用斗次郎的内裤撸了一发</span> <small>#2192</small></summary>
 
 ::: {.achievement-body}
 
@@ -1222,8 +1222,8 @@ hide-description: true
 
 </details>
 
-<details id="a2193" class="kt-read-more achievement-entry" data-day="D22" data-lookup="#2193 用熊手的内裤撸了一发">
-<summary><span class="lookup-name">用熊手的内裤射了</span> <small>#2193</small></summary>
+<details id="a2193" class="kt-read-more achievement-entry" data-day="D22" data-lookup="#2193" data-official="用熊手的内裤射了">
+<summary><span class="lookup-name">用熊手的内裤撸了一发</span> <small>#2193</small></summary>
 
 ::: {.achievement-body}
 
@@ -1237,8 +1237,8 @@ hide-description: true
 
 </details>
 
-<details id="a2194" class="kt-read-more achievement-entry" data-day="D22" data-lookup="#2194 下定决心共度余生">
-<summary><span class="lookup-name">共同前行的决心</span> <small>#2194</small></summary>
+<details id="a2194" class="kt-read-more achievement-entry" data-day="D22" data-lookup="#2194" data-official="共同前行的决心">
+<summary><span class="lookup-name">下定决心共度余生</span> <small>#2194</small></summary>
 
 ::: {.achievement-body}
 
@@ -1254,8 +1254,8 @@ hide-description: true
 
 ### D23 · 味噌与盐 {#day-23}
 
-<details id="a2291" class="kt-read-more achievement-entry" data-day="D23" data-lookup="#2291 向文治和斗次郎提议进行 3P">
-<summary><span class="lookup-name">向文治和斗次郎提议了3P</span> <small>#2291 · 可撤销</small></summary>
+<details id="a2291" class="kt-read-more achievement-entry" data-day="D23" data-lookup="#2291" data-official="向文治和斗次郎提议了3P">
+<summary><span class="lookup-name">向文治和斗次郎提议进行 3P</span> <small>#2291 · 可撤销</small></summary>
 
 ::: {.achievement-body}
 
@@ -1269,8 +1269,8 @@ hide-description: true
 
 </details>
 
-<details id="a2292" class="kt-read-more achievement-entry" data-day="D23" data-lookup="#2292 和文治、斗次郎进行了 3P">
-<summary><span class="lookup-name">与文治和斗次郎进行了3P</span> <small>#2292 · 无视对方要求暂停</small></summary>
+<details id="a2292" class="kt-read-more achievement-entry" data-day="D23" data-lookup="#2292" data-official="与文治和斗次郎进行了3P">
+<summary><span class="lookup-name">和文治、斗次郎进行了 3P</span> <small>#2292 · 无视对方要求暂停</small></summary>
 
 ::: {.achievement-body}
 
@@ -1286,8 +1286,8 @@ hide-description: true
 
 ### D24 · 暴风雨前的宁静 {#day-24}
 
-<details id="a2391" class="kt-read-more achievement-entry" data-day="D24" data-lookup="#2391 听到了鹞鹰对文治的爱慕之情">
-<summary><span class="lookup-name">听了鹞鹰对文治的心意</span> <small>#2391</small></summary>
+<details id="a2391" class="kt-read-more achievement-entry" data-day="D24" data-lookup="#2391" data-official="听了鹞鹰对文治的心意">
+<summary><span class="lookup-name">听到了鹞鹰对文治的爱慕之情</span> <small>#2391</small></summary>
 
 ::: {.achievement-body}
 
@@ -1301,8 +1301,8 @@ hide-description: true
 
 </details>
 
-<details id="a2392" class="kt-read-more achievement-entry" data-day="D24" data-lookup="#2392 在工人休息室里喝下了北野门留下的精液">
-<summary><span class="lookup-name">在值班室喝下了北野门左卫门的精液</span> <small>#2392</small></summary>
+<details id="a2392" class="kt-read-more achievement-entry" data-day="D24" data-lookup="#2392" data-official="在值班室喝下了北野门左卫门的精液">
+<summary><span class="lookup-name">在工人休息室里喝下了北野门留下的精液</span> <small>#2392</small></summary>
 
 ::: {.achievement-body}
 
@@ -1316,8 +1316,8 @@ hide-description: true
 
 </details>
 
-<details id="a2393" class="kt-read-more achievement-entry" data-day="D24" data-lookup="#2393 依偎在畏惧打雷的文治身边">
-<summary><span class="lookup-name">依偎在害怕雷声的文治身边</span> <small>#2393</small></summary>
+<details id="a2393" class="kt-read-more achievement-entry" data-day="D24" data-lookup="#2393" data-official="依偎在害怕雷声的文治身边">
+<summary><span class="lookup-name">依偎在畏惧打雷的文治身边</span> <small>#2393</small></summary>
 
 ::: {.achievement-body}
 
@@ -1333,8 +1333,8 @@ hide-description: true
 
 ### D25 · 台风 {#day-25}
 
-<details id="a2491" class="kt-read-more achievement-entry" data-day="D25" data-lookup="#2491 喝下文治的精液，恢复了体力">
-<summary><span class="lookup-name">喝下文治的精液恢复了体力</span> <small>#2491</small></summary>
+<details id="a2491" class="kt-read-more achievement-entry" data-day="D25" data-lookup="#2491" data-official="喝下文治的精液恢复了体力">
+<summary><span class="lookup-name">喝下文治的精液，恢复了体力</span> <small>#2491</small></summary>
 
 ::: {.achievement-body}
 
@@ -1348,8 +1348,8 @@ hide-description: true
 
 </details>
 
-<details id="a2492" class="kt-read-more achievement-entry" data-day="D25" data-lookup="#2492 喝下斗次郎的精液，恢复了体力">
-<summary><span class="lookup-name">喝下斗次郎的精液恢复了体力</span> <small>#2492</small></summary>
+<details id="a2492" class="kt-read-more achievement-entry" data-day="D25" data-lookup="#2492" data-official="喝下斗次郎的精液恢复了体力">
+<summary><span class="lookup-name">喝下斗次郎的精液，恢复了体力</span> <small>#2492</small></summary>
 
 ::: {.achievement-body}
 
@@ -1363,8 +1363,8 @@ hide-description: true
 
 </details>
 
-<details id="a2493" class="kt-read-more achievement-entry" data-day="D25" data-lookup="#2493 喝下熊手的精液，恢复了体力">
-<summary><span class="lookup-name">喝下熊手的精液恢复了体力</span> <small>#2493</small></summary>
+<details id="a2493" class="kt-read-more achievement-entry" data-day="D25" data-lookup="#2493" data-official="喝下熊手的精液恢复了体力">
+<summary><span class="lookup-name">喝下熊手的精液，恢复了体力</span> <small>#2493</small></summary>
 
 ::: {.achievement-body}
 
@@ -1380,8 +1380,8 @@ hide-description: true
 
 ### D26 · 不和谐 {#day-26}
 
-<details id="a2591" class="kt-read-more achievement-entry" data-day="D26" data-lookup="#2591 撞见斗次郎在工地的角落里打手枪">
-<summary><span class="lookup-name">目击了在现场阴影处自慰的斗次郎</span> <small>#2591</small></summary>
+<details id="a2591" class="kt-read-more achievement-entry" data-day="D26" data-lookup="#2591" data-official="目击了在现场阴影处自慰的斗次郎">
+<summary><span class="lookup-name">撞见斗次郎在工地的角落里打手枪</span> <small>#2591</small></summary>
 
 ::: {.achievement-body}
 
@@ -1395,8 +1395,8 @@ hide-description: true
 
 </details>
 
-<details id="a2592" class="kt-read-more achievement-entry" data-day="D26" data-lookup="#2592 在厕所前让文治射在了脸上">
-<summary><span class="lookup-name">在厕所前让文治颜射</span> <small>#2592</small></summary>
+<details id="a2592" class="kt-read-more achievement-entry" data-day="D26" data-lookup="#2592" data-official="在厕所前让文治颜射">
+<summary><span class="lookup-name">在厕所前让文治射在了脸上</span> <small>#2592</small></summary>
 
 ::: {.achievement-body}
 
@@ -1427,8 +1427,8 @@ hide-description: true
 
 ### D27 · 寿喜烧 {#day-27}
 
-<details id="a2691" class="kt-read-more achievement-entry" data-day="D27" data-lookup="#2691 对文治彻底死心">
-<summary><span class="lookup-name">对文治感到厌烦</span> <small>#2691 · 可撤销</small></summary>
+<details id="a2691" class="kt-read-more achievement-entry" data-day="D27" data-lookup="#2691" data-official="对文治感到厌烦">
+<summary><span class="lookup-name">对文治彻底死心</span> <small>#2691 · 可撤销</small></summary>
 
 ::: {.achievement-body}
 
@@ -1442,8 +1442,8 @@ hide-description: true
 
 </details>
 
-<details id="a2692" class="kt-read-more achievement-entry" data-day="D27" data-lookup="#2692 和文治交换了约定的吻">
-<summary><span class="lookup-name">与文治做了约定的吻</span> <small>#2692 · 可撤销</small></summary>
+<details id="a2692" class="kt-read-more achievement-entry" data-day="D27" data-lookup="#2692" data-official="与文治做了约定的吻">
+<summary><span class="lookup-name">和文治交换了约定的吻</span> <small>#2692 · 可撤销</small></summary>
 
 ::: {.achievement-body}
 
@@ -1451,7 +1451,7 @@ hide-description: true
 
 拔钉时选「已经不在意」，接着选「和文治接吻」，继续读到成就通知。走 D28 文治路线时，游戏会检查你是否仍持有这项成就。
 
-**回跳改选**　改选「什么都不做」或「拒绝文治」会失去这项成就，已解锁的回放仍在。想补回 D28 的前置，可以从上午重选「已经不在意」和「和文治接吻」，也可以读完[约定之吻的图库回放](gallery.md#replay-d27-promise-kiss){.gallery-ref}。两种走法都会撤销「对文治感到厌烦」，如果已经拒绝了文治，还会一并撤销「拒绝了文治」。已取得的提前片尾成就会保留。
+**回跳改选**　改选「什么都不做」或「拒绝文治」会失去这项成就，已解锁的回放仍在。想补回 D28 的前置，可以从上午重选「已经不在意」和「和文治接吻」，也可以读完[约定之吻的图库回放](gallery.md#replay-d27-promise-kiss){.gallery-ref}。两种走法都会撤销「对文治彻底死心」，如果已经拒绝了文治，还会一并撤销「拒绝了文治」。已取得的提前片尾成就会保留。
 
 :::
 
@@ -1472,14 +1472,14 @@ hide-description: true
 
 </details>
 
-<details id="a2694" class="kt-read-more achievement-entry" data-day="D27" data-lookup="#2694 撞见文治和监督在做爱">
-<summary><span class="lookup-name">目击了文治与监督的性爱</span> <small>#2694 · 提前片尾</small></summary>
+<details id="a2694" class="kt-read-more achievement-entry" data-day="D27" data-lookup="#2694" data-official="目击了文治与监督的性爱">
+<summary><span class="lookup-name">撞见文治和监督在做爱</span> <small>#2694 · 提前片尾</small></summary>
 
 ::: {.achievement-body}
 
 [D27 · 从起床开始，或带着 #2691 从上午工作开始](../guide/d27.md#witness-bunji-and-supervisor)
 
-如果还保留着「对文治感到厌烦」，可以直接选「从上午工作开始」，否则就从起床开始，连续两次选「什么都不说」。上午依次选「还在意」和「拒绝文治」，午饭后主角会自动去事务所，不用在午休地图上找。确认「失恋的尽头」即可取得成就，随后播放正式片尾。取得这项成就并解锁北野门左卫门的标题立绘后，回到标题页就能解锁监督的立绘，两项条件先后不限。
+如果还保留着「对文治彻底死心」，可以直接选「从上午工作开始」，否则就从起床开始，连续两次选「什么都不说」。上午依次选「还在意」和「拒绝文治」，午饭后主角会自动去事务所，不用在午休地图上找。确认「失恋的尽头」即可取得成就，随后播放正式片尾。取得这项成就并解锁北野门左卫门的标题立绘后，回到标题页就能解锁监督的立绘，两项条件先后不限。
 
 **回跳改选**　改选清掉 #2693 可回到正常午休与日结，已经拿到的片尾成就和回放都会保留。
 
@@ -1489,8 +1489,8 @@ hide-description: true
 
 ### D28 · 兽神祭 {#day-28}
 
-<details id="a2790" class="kt-read-more achievement-entry" data-day="D28" data-lookup="#2790 被斑和狮子堂肢解了">
-<summary><span class="lookup-name">被斑和狮子堂解体了</span> <small>#2790 · 血腥、死亡</small></summary>
+<details id="a2790" class="kt-read-more achievement-entry" data-day="D28" data-lookup="#2790" data-official="被斑和狮子堂解体了">
+<summary><span class="lookup-name">被斑和狮子堂肢解了</span> <small>#2790 · 血腥、死亡</small></summary>
 
 ::: {.achievement-body}
 
@@ -1504,8 +1504,8 @@ hide-description: true
 
 </details>
 
-<details id="a2791" class="kt-read-more achievement-entry" data-day="D28" data-lookup="#2791 吃了供品的文治">
-<summary><span class="lookup-name">吃了供物的文治</span> <small>#2791 · 可撤销</small></summary>
+<details id="a2791" class="kt-read-more achievement-entry" data-day="D28" data-lookup="#2791" data-official="吃了供物的文治">
+<summary><span class="lookup-name">吃了供品的文治</span> <small>#2791 · 可撤销</small></summary>
 
 ::: {.achievement-body}
 
@@ -1519,8 +1519,8 @@ hide-description: true
 
 </details>
 
-<details id="a2792" class="kt-read-more achievement-entry" data-day="D28" data-lookup="#2792 吃了供品的斗次郎">
-<summary><span class="lookup-name">吃了供物的斗次郎</span> <small>#2792 · 可撤销</small></summary>
+<details id="a2792" class="kt-read-more achievement-entry" data-day="D28" data-lookup="#2792" data-official="吃了供物的斗次郎">
+<summary><span class="lookup-name">吃了供品的斗次郎</span> <small>#2792 · 可撤销</small></summary>
 
 ::: {.achievement-body}
 
@@ -1534,8 +1534,8 @@ hide-description: true
 
 </details>
 
-<details id="a2793" class="kt-read-more achievement-entry" data-day="D28" data-lookup="#2793 在祭典中和文治做了爱">
-<summary><span class="lookup-name">在祭典中与文治做爱</span> <small>#2793</small></summary>
+<details id="a2793" class="kt-read-more achievement-entry" data-day="D28" data-lookup="#2793" data-official="在祭典中与文治做爱">
+<summary><span class="lookup-name">在祭典中和文治做了爱</span> <small>#2793</small></summary>
 
 ::: {.achievement-body}
 
@@ -1549,8 +1549,8 @@ hide-description: true
 
 </details>
 
-<details id="a2794" class="kt-read-more achievement-entry" data-day="D28" data-lookup="#2794 和文治三天三夜做到死为止">
-<summary><span class="lookup-name">与文治连续三天三夜做到死</span> <small>#2794 · 强迫、死亡 · 提前片尾</small></summary>
+<details id="a2794" class="kt-read-more achievement-entry" data-day="D28" data-lookup="#2794" data-official="与文治连续三天三夜做到死">
+<summary><span class="lookup-name">和文治三天三夜做到死为止</span> <small>#2794 · 强迫、死亡 · 提前片尾</small></summary>
 
 ::: {.achievement-body}
 
@@ -1564,8 +1564,8 @@ hide-description: true
 
 </details>
 
-<details id="a2795" class="kt-read-more achievement-entry" data-day="D28" data-lookup="#2795 在祭典中和斗次郎做了爱">
-<summary><span class="lookup-name">在祭典中与斗次郎做爱</span> <small>#2795 · 未经同意的接触</small></summary>
+<details id="a2795" class="kt-read-more achievement-entry" data-day="D28" data-lookup="#2795" data-official="在祭典中与斗次郎做爱">
+<summary><span class="lookup-name">在祭典中和斗次郎做了爱</span> <small>#2795 · 未经同意的接触</small></summary>
 
 ::: {.achievement-body}
 
@@ -1579,8 +1579,8 @@ hide-description: true
 
 </details>
 
-<details id="a2796" class="kt-read-more achievement-entry" data-day="D28" data-lookup="#2796 被斗次郎给吃了">
-<summary><span class="lookup-name">被斗次郎吃掉了</span> <small>#2796 · 强迫、血腥、死亡 · 提前片尾</small></summary>
+<details id="a2796" class="kt-read-more achievement-entry" data-day="D28" data-lookup="#2796" data-official="被斗次郎吃掉了">
+<summary><span class="lookup-name">被斗次郎给吃了</span> <small>#2796 · 强迫、血腥、死亡 · 提前片尾</small></summary>
 
 ::: {.achievement-body}
 
@@ -1594,8 +1594,8 @@ hide-description: true
 
 </details>
 
-<details id="a2797" class="kt-read-more achievement-entry" data-day="D28" data-lookup="#2797 逼得狮子堂建设破产了">
-<summary><span class="lookup-name">把狮子堂建设逼到了破产</span> <small>#2797 · 追逐、血腥 · 提前片尾</small></summary>
+<details id="a2797" class="kt-read-more achievement-entry" data-day="D28" data-lookup="#2797" data-official="把狮子堂建设逼到了破产">
+<summary><span class="lookup-name">逼得狮子堂建设破产了</span> <small>#2797 · 追逐、血腥 · 提前片尾</small></summary>
 
 ::: {.achievement-body}
 
@@ -1622,8 +1622,8 @@ hide-description: true
 
 ### D29 · 被传承的意志 {#day-29}
 
-<details id="a2891" class="kt-read-more achievement-entry" data-day="D29" data-lookup="#2891 和斗次郎友好地掰了手腕">
-<summary><span class="lookup-name">与斗次郎友好地比了腕力</span> <small>#2891</small></summary>
+<details id="a2891" class="kt-read-more achievement-entry" data-day="D29" data-lookup="#2891" data-official="与斗次郎友好地比了腕力">
+<summary><span class="lookup-name">和斗次郎友好地掰了手腕</span> <small>#2891</small></summary>
 
 ::: {.achievement-body}
 
@@ -1637,8 +1637,8 @@ hide-description: true
 
 </details>
 
-<details id="a2892" class="kt-read-more achievement-entry" data-day="D29" data-lookup="#2892 和斗次郎愉快地做了爱">
-<summary><span class="lookup-name">与斗次郎友好地做爱</span> <small>#2892 · 未经同意的接触</small></summary>
+<details id="a2892" class="kt-read-more achievement-entry" data-day="D29" data-lookup="#2892" data-official="与斗次郎友好地做爱">
+<summary><span class="lookup-name">和斗次郎愉快地做了爱</span> <small>#2892 · 未经同意的接触</small></summary>
 
 ::: {.achievement-body}
 
@@ -1654,8 +1654,8 @@ hide-description: true
 
 ### D30 · 雨中的兽 {#day-30}
 
-<details id="a2991" class="kt-read-more achievement-entry" data-day="D30" data-lookup="#2991 一边和文治互撸一边射精了">
-<summary><span class="lookup-name">与文治进行肉棒相碰并射精</span> <small>#2991</small></summary>
+<details id="a2991" class="kt-read-more achievement-entry" data-day="D30" data-lookup="#2991" data-official="与文治进行肉棒相碰并射精">
+<summary><span class="lookup-name">一边和文治互撸一边射精了</span> <small>#2991</small></summary>
 
 ::: {.achievement-body}
 
@@ -1669,8 +1669,8 @@ hide-description: true
 
 </details>
 
-<details id="a2992" class="kt-read-more achievement-entry" data-day="D30" data-lookup="#2992 在卡车里和雪之丞做了爱">
-<summary><span class="lookup-name">在卡车里与雪之丞做爱</span> <small>#2992</small></summary>
+<details id="a2992" class="kt-read-more achievement-entry" data-day="D30" data-lookup="#2992" data-official="在卡车里与雪之丞做爱">
+<summary><span class="lookup-name">在卡车里和雪之丞做了爱</span> <small>#2992</small></summary>
 
 ::: {.achievement-body}
 
@@ -1684,8 +1684,8 @@ hide-description: true
 
 </details>
 
-<details id="a2993" class="kt-read-more achievement-entry" data-day="D30" data-lookup="#2993 与雪之丞结成了配偶">
-<summary><span class="lookup-name">与雪之丞结成了伴侣</span> <small>#2993 · 提前片尾</small></summary>
+<details id="a2993" class="kt-read-more achievement-entry" data-day="D30" data-lookup="#2993" data-official="与雪之丞结成了伴侣">
+<summary><span class="lookup-name">与雪之丞结成了配偶</span> <small>#2993 · 提前片尾</small></summary>
 
 ::: {.achievement-body}
 
@@ -1701,8 +1701,8 @@ hide-description: true
 
 ### D31 · 疗养 {#day-31}
 
-<details id="a3091" class="kt-read-more achievement-entry" data-day="D31" data-lookup="#3091 把文治的精液当作感冒药喝了下去">
-<summary><span class="lookup-name">用文治的精液代替感冒药喝下</span> <small>#3091</small></summary>
+<details id="a3091" class="kt-read-more achievement-entry" data-day="D31" data-lookup="#3091" data-official="用文治的精液代替感冒药喝下">
+<summary><span class="lookup-name">把文治的精液当作感冒药喝了下去</span> <small>#3091</small></summary>
 
 ::: {.achievement-body}
 
@@ -1716,8 +1716,8 @@ hide-description: true
 
 </details>
 
-<details id="a3092" class="kt-read-more achievement-entry" data-day="D31" data-lookup="#3092 把斗次郎的精液当作感冒药喝了下去">
-<summary><span class="lookup-name">用斗次郎的精液代替感冒药喝下</span> <small>#3092</small></summary>
+<details id="a3092" class="kt-read-more achievement-entry" data-day="D31" data-lookup="#3092" data-official="用斗次郎的精液代替感冒药喝下">
+<summary><span class="lookup-name">把斗次郎的精液当作感冒药喝了下去</span> <small>#3092</small></summary>
 
 ::: {.achievement-body}
 
@@ -1731,8 +1731,8 @@ hide-description: true
 
 </details>
 
-<details id="a3093" class="kt-read-more achievement-entry" data-day="D31" data-lookup="#3093 把熊手的精液当作感冒药喝了下去">
-<summary><span class="lookup-name">用熊手的精液代替感冒药喝下</span> <small>#3093</small></summary>
+<details id="a3093" class="kt-read-more achievement-entry" data-day="D31" data-lookup="#3093" data-official="用熊手的精液代替感冒药喝下">
+<summary><span class="lookup-name">把熊手的精液当作感冒药喝了下去</span> <small>#3093</small></summary>
 
 ::: {.achievement-body}
 
@@ -1763,8 +1763,8 @@ hide-description: true
 
 </details>
 
-<details id="a3292" class="kt-read-more achievement-entry" data-day="D33" data-lookup="#3292 和公司的大家聊了恋爱话题">
-<summary><span class="lookup-name">与公司的大家聊了恋爱话题</span> <small>#3292</small></summary>
+<details id="a3292" class="kt-read-more achievement-entry" data-day="D33" data-lookup="#3292" data-official="与公司的大家聊了恋爱话题">
+<summary><span class="lookup-name">和公司的大家聊了恋爱话题</span> <small>#3292</small></summary>
 
 ::: {.achievement-body}
 
@@ -1778,8 +1778,8 @@ hide-description: true
 
 </details>
 
-<details id="a3293" class="kt-read-more achievement-entry" data-day="D33" data-lookup="#3293 和公司的大家一起制作了精液特饮">
-<summary><span class="lookup-name">与公司的大家制作了精液饮料</span> <small>#3293</small></summary>
+<details id="a3293" class="kt-read-more achievement-entry" data-day="D33" data-lookup="#3293" data-official="与公司的大家制作了精液饮料">
+<summary><span class="lookup-name">和公司的大家一起制作了精液特饮</span> <small>#3293</small></summary>
 
 ::: {.achievement-body}
 
@@ -1793,8 +1793,8 @@ hide-description: true
 
 </details>
 
-<details id="a3294" class="kt-read-more achievement-entry" data-day="D33" data-lookup="#3294 喝下了大家做的精液特饮">
-<summary><span class="lookup-name">喝下了大家的精液饮料</span> <small>#3294</small></summary>
+<details id="a3294" class="kt-read-more achievement-entry" data-day="D33" data-lookup="#3294" data-official="喝下了大家的精液饮料">
+<summary><span class="lookup-name">喝下了大家做的精液特饮</span> <small>#3294</small></summary>
 
 ::: {.achievement-body}
 
@@ -1808,8 +1808,8 @@ hide-description: true
 
 </details>
 
-<details id="a3295" class="kt-read-more achievement-entry" data-day="D33" data-lookup="#3295 让斑喝下了精液特饮">
-<summary><span class="lookup-name">让斑喝了精液饮料</span> <small>#3295</small></summary>
+<details id="a3295" class="kt-read-more achievement-entry" data-day="D33" data-lookup="#3295" data-official="让斑喝了精液饮料">
+<summary><span class="lookup-name">让斑喝下了精液特饮</span> <small>#3295</small></summary>
 
 ::: {.achievement-body}
 
@@ -1825,8 +1825,8 @@ hide-description: true
 
 ### D34 · 夏的结束 {#day-34}
 
-<details id="a3391" class="kt-read-more achievement-entry" data-day="D34" data-lookup="#3391 与文治结成了配偶">
-<summary><span class="lookup-name">与文治结成了伴侣</span> <small>#3391 · 可撤销</small></summary>
+<details id="a3391" class="kt-read-more achievement-entry" data-day="D34" data-lookup="#3391" data-official="与文治结成了伴侣">
+<summary><span class="lookup-name">与文治结成了配偶</span> <small>#3391 · 可撤销</small></summary>
 
 ::: {.achievement-body}
 
@@ -1840,8 +1840,8 @@ hide-description: true
 
 </details>
 
-<details id="a3392" class="kt-read-more achievement-entry" data-day="D34" data-lookup="#3392 与斗次郎结成了配偶">
-<summary><span class="lookup-name">与斗次郎结成了伴侣</span> <small>#3392 · 可撤销</small></summary>
+<details id="a3392" class="kt-read-more achievement-entry" data-day="D34" data-lookup="#3392" data-official="与斗次郎结成了伴侣">
+<summary><span class="lookup-name">与斗次郎结成了配偶</span> <small>#3392 · 可撤销</small></summary>
 
 ::: {.achievement-body}
 
@@ -1855,8 +1855,8 @@ hide-description: true
 
 </details>
 
-<details id="a3393" class="kt-read-more achievement-entry" data-day="D34" data-lookup="#3393 在温泉角落和熊手做了爱">
-<summary><span class="lookup-name">在温泉角落与熊手做爱</span> <small>#3393</small></summary>
+<details id="a3393" class="kt-read-more achievement-entry" data-day="D34" data-lookup="#3393" data-official="在温泉角落与熊手做爱">
+<summary><span class="lookup-name">在温泉角落和熊手做了爱</span> <small>#3393</small></summary>
 
 ::: {.achievement-body}
 
@@ -1870,8 +1870,8 @@ hide-description: true
 
 </details>
 
-<details id="a3390" class="kt-read-more achievement-entry" data-day="D34" data-lookup="#3390 与熊手结成了配偶">
-<summary><span class="lookup-name">与熊手结成了伴侣</span> <small>#3390 · 可撤销</small></summary>
+<details id="a3390" class="kt-read-more achievement-entry" data-day="D34" data-lookup="#3390" data-official="与熊手结成了伴侣">
+<summary><span class="lookup-name">与熊手结成了配偶</span> <small>#3390 · 可撤销</small></summary>
 
 ::: {.achievement-body}
 
@@ -1885,8 +1885,8 @@ hide-description: true
 
 </details>
 
-<details id="a3394" class="kt-read-more achievement-entry" data-day="D34" data-lookup="#3394 在温泉街的巷子里和雪之丞做了爱">
-<summary><span class="lookup-name">在温泉地的后巷与雪之丞做爱</span> <small>#3394 · 未经同意的接触</small></summary>
+<details id="a3394" class="kt-read-more achievement-entry" data-day="D34" data-lookup="#3394" data-official="在温泉地的后巷与雪之丞做爱">
+<summary><span class="lookup-name">在温泉街的巷子里和雪之丞做了爱</span> <small>#3394 · 未经同意的接触</small></summary>
 
 ::: {.achievement-body}
 
@@ -1900,8 +1900,8 @@ hide-description: true
 
 </details>
 
-<details id="a3395" class="kt-read-more achievement-entry" data-day="D34" data-lookup="#3395 在旅馆的房间里与狮子堂翻云覆雨">
-<summary><span class="lookup-name">在旅馆的房间里被狮子堂侵犯</span> <small>#3395 · 强迫情节</small></summary>
+<details id="a3395" class="kt-read-more achievement-entry" data-day="D34" data-lookup="#3395" data-official="在旅馆的房间里被狮子堂侵犯">
+<summary><span class="lookup-name">在旅馆的房间里与狮子堂翻云覆雨</span> <small>#3395 · 强迫情节</small></summary>
 
 ::: {.achievement-body}
 
@@ -1917,14 +1917,14 @@ hide-description: true
 
 ### D35 · 因果的终点 {#day-35}
 
-<details id="a3491" class="kt-read-more achievement-entry" data-day="D35" data-lookup="#3491 与文治约定了要留下爱的结晶">
-<summary><span class="lookup-name">与文治约定了生孩子</span> <small>#3491 · 可撤销</small></summary>
+<details id="a3491" class="kt-read-more achievement-entry" data-day="D35" data-lookup="#3491" data-official="与文治约定了生孩子">
+<summary><span class="lookup-name">与文治约定了要留下爱的结晶</span> <small>#3491 · 可撤销</small></summary>
 
 ::: {.achievement-body}
 
 [D35 · 尾声 · 文治](../guide/d35.md#bunji-child-promise)
 
-先确认[文治伴侣](../guide/d34.md#bunji-forest)并补齐[文治的三项前置](../guide/d35.md#bunji-child-prerequisites)。尾声见过家长后，首次选择「尝试人工子宫移植」时需先长按解锁（120 GP），再点选。读完两人的对话，看到「与文治约定了生孩子」的通知就算约定成功。 [选项与登记时点](../guide/d35.md#bunji-child-choice)
+先确认[文治伴侣](../guide/d34.md#bunji-forest)并补齐[文治的三项前置](../guide/d35.md#bunji-child-prerequisites)。尾声见过家长后，首次选择「尝试人工子宫移植」时需先长按解锁（120 GP），再点选。读完两人的对话，看到「与文治约定了要留下爱的结晶」的通知就算约定成功。 [选项与登记时点](../guide/d35.md#bunji-child-choice)
 
 **回跳改选**　D35 改选「放弃孩子」会取消约定，改 D20 的选项则会保留。回到 D34 时，能否保留约定取决于换同行人之前你和文治是否仍是伴侣。如果还是伴侣，直接换人会同时解除关系和取消约定。如果先在文治的伴侣题选「先想想」或「拒绝」，之后再换人，约定就会保留。
 
@@ -1932,14 +1932,14 @@ hide-description: true
 
 </details>
 
-<details id="a3492" class="kt-read-more achievement-entry" data-day="D35" data-lookup="#3492 与斗次郎约定了要留下爱的结晶">
-<summary><span class="lookup-name">与斗次郎约定了生孩子</span> <small>#3492 · 可撤销</small></summary>
+<details id="a3492" class="kt-read-more achievement-entry" data-day="D35" data-lookup="#3492" data-official="与斗次郎约定了生孩子">
+<summary><span class="lookup-name">与斗次郎约定了要留下爱的结晶</span> <small>#3492 · 可撤销</small></summary>
 
 ::: {.achievement-body}
 
 [D35 · 尾声 · 斗次郎](../guide/d35.md#tojiro-child-promise)
 
-先确认[斗次郎伴侣](../guide/d34.md#tojiro-river)并补齐[斗次郎的三项前置](../guide/d35.md#tojiro-child-prerequisites)。尾声见过家长后，首次选择「尝试人工子宫移植」时需先长按解锁（120 GP），再点选。读完两人的对话，看到「与斗次郎约定了生孩子」的通知就算约定成功。 [选项与登记时点](../guide/d35.md#tojiro-child-choice)
+先确认[斗次郎伴侣](../guide/d34.md#tojiro-river)并补齐[斗次郎的三项前置](../guide/d35.md#tojiro-child-prerequisites)。尾声见过家长后，首次选择「尝试人工子宫移植」时需先长按解锁（120 GP），再点选。读完两人的对话，看到「与斗次郎约定了要留下爱的结晶」的通知就算约定成功。 [选项与登记时点](../guide/d35.md#tojiro-child-choice)
 
 **回跳改选**　D35 改选「放弃孩子」会取消约定，改 D20 的选项则会保留。回到 D34 时，能否保留约定取决于换同行人之前你和斗次郎是否仍是伴侣。如果还是伴侣，直接换人会同时解除关系和取消约定。如果先在斗次郎的伴侣题选「先想想」或「拒绝」，之后再换人，约定就会保留。
 
@@ -1962,8 +1962,8 @@ hide-description: true
 
 </details>
 
-<details id="a3494" class="kt-read-more achievement-entry" data-day="D35" data-lookup="#3494 与文治一同生活下去">
-<summary><span class="lookup-name">与文治共同生活</span> <small>#3494</small></summary>
+<details id="a3494" class="kt-read-more achievement-entry" data-day="D35" data-lookup="#3494" data-official="与文治共同生活">
+<summary><span class="lookup-name">与文治一同生活下去</span> <small>#3494</small></summary>
 
 ::: {.achievement-body}
 
@@ -1977,8 +1977,8 @@ hide-description: true
 
 </details>
 
-<details id="a3495" class="kt-read-more achievement-entry" data-day="D35" data-lookup="#3495 与斗次郎一同生活下去">
-<summary><span class="lookup-name">与斗次郎共同生活</span> <small>#3495</small></summary>
+<details id="a3495" class="kt-read-more achievement-entry" data-day="D35" data-lookup="#3495" data-official="与斗次郎共同生活">
+<summary><span class="lookup-name">与斗次郎一同生活下去</span> <small>#3495</small></summary>
 
 ::: {.achievement-body}
 
@@ -1992,8 +1992,8 @@ hide-description: true
 
 </details>
 
-<details id="a3498" class="kt-read-more achievement-entry" data-day="D35" data-lookup="#3498 与熊手一同生活下去">
-<summary><span class="lookup-name">与熊手共同生活</span> <small>#3498</small></summary>
+<details id="a3498" class="kt-read-more achievement-entry" data-day="D35" data-lookup="#3498" data-official="与熊手共同生活">
+<summary><span class="lookup-name">与熊手一同生活下去</span> <small>#3498</small></summary>
 
 ::: {.achievement-body}
 
@@ -2007,8 +2007,8 @@ hide-description: true
 
 </details>
 
-<details id="a3496" class="kt-read-more achievement-entry" data-day="D35" data-lookup="#3496 将文治的基因留向了未来">
-<summary><span class="lookup-name">把文治的基因留到了未来</span> <small>#3496</small></summary>
+<details id="a3496" class="kt-read-more achievement-entry" data-day="D35" data-lookup="#3496" data-official="把文治的基因留到了未来">
+<summary><span class="lookup-name">将文治的基因留向了未来</span> <small>#3496</small></summary>
 
 ::: {.achievement-body}
 
@@ -2022,8 +2022,8 @@ hide-description: true
 
 </details>
 
-<details id="a3497" class="kt-read-more achievement-entry" data-day="D35" data-lookup="#3497 将斗次郎的基因留向了未来">
-<summary><span class="lookup-name">把斗次郎的基因留到了未来</span> <small>#3497</small></summary>
+<details id="a3497" class="kt-read-more achievement-entry" data-day="D35" data-lookup="#3497" data-official="把斗次郎的基因留到了未来">
+<summary><span class="lookup-name">将斗次郎的基因留向了未来</span> <small>#3497</small></summary>
 
 ::: {.achievement-body}
 
@@ -2053,8 +2053,8 @@ hide-description: true
 
 :::
 
-<details id="a3509" class="kt-read-more achievement-entry" data-day="D36" data-lookup="#3509 狸丸告诉文治的世界真相">
-<summary><span class="lookup-name">狸丸教给文治的世界真相</span> <small>#3509 · 番外剧透</small></summary>
+<details id="a3509" class="kt-read-more achievement-entry" data-day="D36" data-lookup="#3509" data-official="狸丸教给文治的世界真相">
+<summary><span class="lookup-name">狸丸告诉文治的世界真相</span> <small>#3509 · 番外剧透</small></summary>
 
 ::: {.achievement-body}
 
@@ -2068,8 +2068,8 @@ hide-description: true
 
 </details>
 
-<details id="a3510" class="kt-read-more achievement-entry" data-day="D37" data-lookup="#3510 利用Bug让文治连续射精">
-<summary><span class="lookup-name">用bug让文治连续射精</span> <small>#3510 · 番外剧透、成人情节</small></summary>
+<details id="a3510" class="kt-read-more achievement-entry" data-day="D37" data-lookup="#3510" data-official="用bug让文治连续射精">
+<summary><span class="lookup-name">利用Bug让文治连续射精</span> <small>#3510 · 番外剧透、成人情节</small></summary>
 
 ::: {.achievement-body}
 
@@ -2100,8 +2100,8 @@ hide-description: true
 
 </details>
 
-<details id="a4012" class="kt-read-more achievement-entry" data-lookup="#4012 抗拒因果之人">
-<summary><span class="lookup-name">反抗因果之人</span> <small>#4012</small></summary>
+<details id="a4012" class="kt-read-more achievement-entry" data-lookup="#4012" data-official="反抗因果之人">
+<summary><span class="lookup-name">抗拒因果之人</span> <small>#4012</small></summary>
 
 ::: {.achievement-body}
 
@@ -2130,8 +2130,8 @@ hide-description: true
 
 </details>
 
-<details id="a4521" class="kt-read-more achievement-entry" data-lookup="#4521 游戏精通者">
-<summary><span class="lookup-name">极致游戏之人</span> <small>#4521</small></summary>
+<details id="a4521" class="kt-read-more achievement-entry" data-lookup="#4521" data-official="极致游戏之人">
+<summary><span class="lookup-name">游戏精通者</span> <small>#4521</small></summary>
 
 ::: {.achievement-body}
 
@@ -2145,8 +2145,8 @@ hide-description: true
 
 </details>
 
-<details id="a4522" class="kt-read-more achievement-entry" data-lookup="#4522 游戏制霸者">
-<summary><span class="lookup-name">制霸游戏之人</span> <small>#4522</small></summary>
+<details id="a4522" class="kt-read-more achievement-entry" data-lookup="#4522" data-official="制霸游戏之人">
+<summary><span class="lookup-name">游戏制霸者</span> <small>#4522</small></summary>
 
 ::: {.achievement-body}
 
@@ -2171,7 +2171,7 @@ hide-description: true
 
 **取得任一项即可解锁**　[D21 情人旅馆](#a2093){.achievement-ref}、[D23 三人场景](#a2292){.achievement-ref}、[D27 提前片尾](#a2694){.achievement-ref}、[D28 普通祭典](#a2793){.achievement-ref}、[D28 供物结局](#a2794){.achievement-ref}、[D34 确认伴侣](#a3391){.achievement-ref}、[D35 孩子约定](#a3491){.achievement-ref}、[D35 共同生活片尾](#a3494){.achievement-ref}、[D35 孩子片尾](#a3496){.achievement-ref}。
 
-**也可累计积分解锁，每项 1 分**　[D7 社宅客厅](#a691){.achievement-ref}、[D9 现场上层](#a891){.achievement-ref}、[D10 社宅浴缸](#a992){.achievement-ref}、[D14 进店](#a1391){.achievement-ref}、[D16 材料存放处](#a1592){.achievement-ref}、[D18 文治房间](#a1788){.achievement-ref}、[D19 因果之吻](#a1892){.achievement-ref}、[D19 文治帐篷](#a1896){.achievement-ref}、[D20 浴室](#a1993){.achievement-ref}、[D21 梳毛](#a2091){.achievement-ref}、[D21 夜间上山](#a2099){.achievement-ref}、[D25 恢复体力](#a2491){.achievement-ref}、[D26 午休厕所](#a2592){.achievement-ref}、[D30 现场下层](#a2991){.achievement-ref}、[D31 文治照顾](#a3091){.achievement-ref}。D14 须满足[进店的版本条件](../guide/d14.md#d14-language)。
+**也可累计积分解锁，每项 1 分**　[D7 员工宿舍客厅](#a691){.achievement-ref}、[D9 现场上层](#a891){.achievement-ref}、[D10 社宅浴缸](#a992){.achievement-ref}、[D14 进店](#a1391){.achievement-ref}、[D16 材料存放处](#a1592){.achievement-ref}、[D18 文治房间](#a1788){.achievement-ref}、[D19 因果之吻](#a1892){.achievement-ref}、[D19 文治帐篷](#a1896){.achievement-ref}、[D20 浴室](#a1993){.achievement-ref}、[D21 梳毛](#a2091){.achievement-ref}、[D21 夜间上山](#a2099){.achievement-ref}、[D25 恢复体力](#a2491){.achievement-ref}、[D26 午休厕所](#a2592){.achievement-ref}、[D30 现场下层](#a2991){.achievement-ref}、[D31 文治照顾](#a3091){.achievement-ref}。D14 须满足[进店的版本条件](../guide/d14.md#d14-language)。
 
 :::
 
@@ -2184,7 +2184,7 @@ hide-description: true
 
 **取得任一项即可解锁**　[D21 暴风雨](#a2094){.achievement-ref}、[D23 三人场景](#a2292){.achievement-ref}、[D28 普通祭典](#a2795){.achievement-ref}、[D28 供物结局](#a2796){.achievement-ref}、[D29 值班室亲密场景](#a2892){.achievement-ref}、[D34 确认伴侣](#a3392){.achievement-ref}、[D35 孩子约定](#a3492){.achievement-ref}、[D35 共同生活片尾](#a3495){.achievement-ref}、[D35 孩子片尾](#a3497){.achievement-ref}。
 
-**也可累计积分解锁，每项 1 分**　[D7 淋浴点](#a692){.achievement-ref}、[D13 上午工作](#a1291){.achievement-ref}、[D14 岩礁](#a1392){.achievement-ref}、[D18 斗次郎房间](#a1792){.achievement-ref}、[D19 厕所的吻](#a1893){.achievement-ref}、[D19 厕所追加场景](#a1894){.achievement-ref}、[D19 斗次郎帐篷](#a1897){.achievement-ref}、[D20 浴室](#a1993){.achievement-ref}、[D25 恢复体力](#a2492){.achievement-ref}、[D26 午休现场上层](#a2591){.achievement-ref}、[D31 斗次郎照顾](#a3092){.achievement-ref}。
+**也可累计积分解锁，每项 1 分**　[D7 淋浴间](#a692){.achievement-ref}、[D13 上午工作](#a1291){.achievement-ref}、[D14 岩礁](#a1392){.achievement-ref}、[D18 斗次郎房间](#a1792){.achievement-ref}、[D19 厕所的吻](#a1893){.achievement-ref}、[D19 厕所追加场景](#a1894){.achievement-ref}、[D19 斗次郎帐篷](#a1897){.achievement-ref}、[D20 浴室](#a1993){.achievement-ref}、[D25 恢复体力](#a2492){.achievement-ref}、[D26 午休现场上层](#a2591){.achievement-ref}、[D31 斗次郎照顾](#a3092){.achievement-ref}。
 
 :::
 
@@ -2197,7 +2197,7 @@ hide-description: true
 
 **取得任一项即可解锁**　[D21 熊手醉倒后的场景](#a2096){.achievement-ref}或 [D34 温泉场景](#a3393){.achievement-ref}。读完温泉取得成就即可解锁立绘，之后的[六项前置](../guide/d34.md#kumade-prerequisites)用来确认伴侣。
 
-**也可累计积分解锁，每项 1 分**　[D7 伊库伊库之树](#a694){.achievement-ref}、[D14 公共厕所](#a1393){.achievement-ref}、[D18 熊手家](#a1796){.achievement-ref}、[D19 熊手帐篷](#a1898){.achievement-ref}、[D21 酒局接吻](#a2095){.achievement-ref}、[D25 恢复体力](#a2493){.achievement-ref}、[D31 熊手照顾](#a3093){.achievement-ref}。
+**也可累计积分解锁，每项 1 分**　[D7 欢愉树](#a694){.achievement-ref}、[D14 公共厕所](#a1393){.achievement-ref}、[D18 熊手家](#a1796){.achievement-ref}、[D19 熊手帐篷](#a1898){.achievement-ref}、[D21 酒局接吻](#a2095){.achievement-ref}、[D25 恢复体力](#a2493){.achievement-ref}、[D31 熊手照顾](#a3093){.achievement-ref}。
 
 :::
 

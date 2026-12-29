@@ -47,22 +47,22 @@ twitter-card:
 ::: {#tojiro-asleep .event-record data-lookup="斗次郎睡姿 插图 CG"}
 [斗次郎睡姿插图]{.lookup-name}
 
-一到现场下层就能看到睡姿插图，之后选「让他睡，离开」也不会错过。后面的付费场景含未经同意的接触。
+一到现场下层就能看到睡姿插图，之后选「让斗次郎继续睡，悄悄离开」也不会错过。后面的付费场景含未经同意的接触。
 :::
 
 ### 斗次郎在现场睡着 {#sleeping-tojiro}
 
 ::: {.choice-list data-place="现场下层"}
-::: {#leave-tojiro-asleep .choice-row data-lookup="让斗次郎继续睡，悄悄离开"}
-[让他睡，离开]{.lookup-name} [+4 GP]{.gp-in}
+::: {#leave-tojiro-asleep .choice-row data-lookup="让他睡，离开"}
+[让斗次郎继续睡，悄悄离开]{.lookup-name} [+4 GP]{.gp-in}
 
 主角悄悄离开，让斗次郎继续睡，独自度过午休后也能领地点奖。
 :::
 
-::: {#tojiro-sleeping-scene .choice-row data-lookup="把斗次郎的肉棒插进屁穴里 #1491 插进了在工地睡觉的斗次郎的肉棒 CG 图库"}
-[把斗次郎的性器插进后穴]{.lookup-name} [−80 GP]{.gp-out}
+::: {#tojiro-sleeping-scene .choice-row data-lookup="把斗次郎的性器插进后穴 #1491 插进了在工地睡觉的斗次郎的肉棒 CG 图库"}
+[把斗次郎的肉棒插进屁穴里]{.lookup-name} [−80 GP]{.gp-out}
 
-这段有成人 CG。拿到成就「[插入了在现场睡觉的斗次郎的鸡巴](../collectibles/achievements.md#a1491){.achievement-ref}」时就能解锁[图库回放](../collectibles/gallery.md#replay-d15-tojiro){.gallery-ref}。接下来视角会转到醒来的斗次郎，读完他的那一段才会发地点奖。
+这段有成人 CG。拿到成就「[插进了在工地睡觉的斗次郎的肉棒](../collectibles/achievements.md#a1491){.achievement-ref}」时就能解锁[图库回放](../collectibles/gallery.md#replay-d15-tojiro){.gallery-ref}。接下来视角会转到醒来的斗次郎，读完他的那一段才会发地点奖。
 :::
 :::
 
@@ -73,16 +73,16 @@ twitter-card:
 ### 文治在看图纸 {#bunji-studies-plans}
 
 ::: {.choice-list data-place="值班室"}
-::: {#stay-quiet-with-bunji .choice-row data-lookup="为了不打扰文治而保持安静"}
-[安静别打扰他]{.lookup-name} [+4 GP]{.gp-in}
+::: {#stay-quiet-with-bunji .choice-row data-lookup="安静别打扰他"}
+[为了不打扰文治而保持安静]{.lookup-name} [+4 GP]{.gp-in}
 
 主角先在旁边等，文治后来主动聊起他的暑假，聊完就能领地点奖。
 :::
 
-::: {#distract-bunji .choice-row data-lookup="吮吸文治的性器打扰他 #1492 在休息室的桌子底下悄悄让文治射了 CG 图库"}
-[含他性器去打扰]{.lookup-name} [−64 GP]{.gp-out}
+::: {#distract-bunji .choice-row data-lookup="含他性器去打扰 #1492 在休息室的桌子底下悄悄让文治射了 CG 图库"}
+[吮吸文治的性器打扰他]{.lookup-name} [−64 GP]{.gp-out}
 
-在桌下的成人场景中，拿到成就「[在值班室桌子下偷偷让文治射精](../collectibles/achievements.md#a1492){.achievement-ref}」时就能解锁[图库回放](../collectibles/gallery.md#replay-d15-bunji){.gallery-ref}，继续读完这段再领地点奖。
+在桌下的成人场景中，拿到成就「[在休息室的桌子底下悄悄让文治射了](../collectibles/achievements.md#a1492){.achievement-ref}」时就能解锁[图库回放](../collectibles/gallery.md#replay-d15-bunji){.gallery-ref}，继续读完这段再领地点奖。
 :::
 :::
 
@@ -97,7 +97,7 @@ twitter-card:
 ## 其他地点 {#other-locations}
 
 <details class="kt-read-more">
-<summary>事务所、材料存放处 · 固定对话，各 +8 GP</summary>
+<summary>事务所、材料堆放处 · 固定对话，各 +8 GP</summary>
 
 ::: {.choice-list}
 ::: {#office .choice-row data-lookup="办公室 左侧靠边 监督 笹吉 泡面"}
@@ -106,8 +106,8 @@ twitter-card:
 左侧靠边 · 监督和笹吉聊天，笹吉说起泡面。
 :::
 
-::: {#materials .choice-row data-lookup="材料堆放处 右下 熊手 笹吉 熊毅"}
-[材料存放处]{.lookup-name} [+8 GP]{.gp-in}
+::: {#materials .choice-row data-lookup="材料存放处 右下 熊手 笹吉 熊毅"}
+[材料堆放处]{.lookup-name} [+8 GP]{.gp-in}
 
 右下 · 熊手和笹吉整理回收材料，谈到熊毅。
 :::

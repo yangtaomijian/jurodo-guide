@@ -295,8 +295,8 @@ let queryVersion = 0;
 function prepareIndex(entries) {
   return entries.map((entry) => ({
     ...entry,
-    label: normalize(entry.name).replace(/^d\d+\s+(?:·\s+)?/, ""),
-    aliases: normalize(entry.aliases ?? ""),
+    label: normalize(entry.name).replace(/^d\d+\s+(?:·\s+)?/, "").replace(/[?!。]+$/, ""),
+    aliases: normalize(entry.aliases ?? "").replace(/[?!。]+(?= |$)/g, ""),
     locator: normalize(entry.name + " " + entry.context),
     words: normalize([entry.day, entry.name, entry.context, entry.aliases, entry.terms].join(" ")),
   }));
@@ -365,15 +365,23 @@ function completionMismatch(request) {
 
 // Translate complete player questions into existing index terms. Keep unknown
 // qualifiers, dates and numbers intact so a near miss cannot imply an answer.
-function guideQuestion(query) {
+function guideQuestion(query, entries) {
   if (query.length > 128) return query;
-  const text = query.replace(/^(?:请问(?:一下)?|想问一下|我想知道|麻烦问下)[ ,、]*/, "")
-    .replace(/[?！!。]+$/, "").replace(/(?:呢|呀|啊|吗)$/, "").trim()
+  const literal = query.replace(/^(?:请问(?:一下)?|想问一下|我想知道|麻烦问下)[ ,、]*/, "")
+    .replace(/[?!。]+$/, "").trim()
     .replace(/第([一二三四五六七八九]|[一二三]?十[一二三四五六七八九]?)天/g, (_, n) => {
       const digit = s => "零一二三四五六七八九".indexOf(s);
       const [a, b] = n.split("十");
       return "d" + (b === undefined ? digit(a) : (a ? digit(a) : 1) * 10 + digit(b)) + " ";
     });
+  // A final particle may be part of a choice. D21 行啊 and 可以啊 lead to different scenes.
+  const text = literal.replace(/[呢呀啊吗]$/, "");
+  if (entries && literal !== text) {
+    const dated = literal.replace(/^第?(\d+)天/, "d$1").match(/^d0*(\d+) *(.*)$/);
+    const key = dated ? dated[2] : literal;
+    if (key && entries.some(e => (!dated || e.day === "D" + dated[1]) &&
+        (e.label === key || (" " + e.aliases + " ").includes(" " + key + " ")))) return literal;
+  }
   const q = text.replace(/ /g, "").replace(/^第?(\d+)天/, "d$1")
     .replace(/要?怎么(?:样)?|如何|怎样/, "怎么").replace(/在哪[里儿]/, "在哪");
   const feature = q.match(/时间线|时间轴|图库|画廊|隐藏分支检测|无限午休/);
@@ -408,7 +416,7 @@ function guideQuestion(query) {
 }
 
 function findMatches(entries, query) {
-  query = guideQuestion(query);
+  query = guideQuestion(query, entries);
   const request = completionQuery(query);
   if (request) {
     const href = "collectibles/timeline-completion.html#completion-" + request.day.toLowerCase();
@@ -462,11 +470,13 @@ function findMatches(entries, query) {
     // An exact directory name or alias is navigation intent, ahead of
     // incidental aliases on individual rewards, scenes and endings.
     const score = !entry.href.includes("#") && (exactLabel || exactAlias) ? (day || !entry.day ? 10 : 6)
-      : entry.achievement && exactLabel ? 9
+      : entry.achievement && (exactLabel || exactAlias) ? (exactLabel ? 9 : 8)
       : (entry.ending || entry.titleArt) && exactLabel ? 8
       : entry.gallery && exactLabel ? 7
       : entry.href === dayPage && (parts.length === 1 || exactLabel) ? 6
+      : day && entry.choice && exactLabel ? 6
       : exactLabel ? 5
+      : entry.choice && exactAlias ? (day ? 5 : 4)
       : displayRule ? 4
       : exactAlias ? 3
       : phrase && entry.label.includes(phrase) ? 2

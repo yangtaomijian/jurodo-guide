@@ -1,7 +1,7 @@
 ---
 title: "D32 午休"
 subtitle: "8月28日（四） · 最后的现场"
-description: "《兽劳动》D32（8月28日）自由午休攻略：查找现场上层、现场下层、值班室、事务所、厕所、大门前、材料存放处的选择、前置与回跳入口。"
+description: "《兽劳动》D32（8月28日）自由午休攻略：查找现场上层、现场下层、值班室、事务所、厕所、大门前、材料堆放处的选择、前置与回跳入口。"
 hide-description: true
 pagetitle: "D32 午休地点与选项攻略"
 open-graph:
@@ -51,7 +51,7 @@ twitter-card:
     <small>狸丸状态改变开头对白 · 地点奖 +8 GP</small>
   </a>
   <a href="#materials">
-    <strong>材料存放处</strong>
+    <strong>材料堆放处</strong>
     <span>右下 · 熊手</span>
     <small>聊月底告别 · 地点奖 +8 GP</small>
   </a>
@@ -84,17 +84,17 @@ twitter-card:
 
 偏右下 · 斗次郎 · 地点奖 **+8 GP**
 
-### 你也讨厌吧。 {#tojiro-asks-about-the-president}
+### 斗次郎问主角是不是也讨厌社长 {#tojiro-asks-about-the-president data-lookup="你也讨厌吧。"}
 
 ::: {.choice-list data-place="现场下层 · 斗次郎"}
-::: {#agree-about-the-president .choice-row data-lookup="自己也讨厌社长"}
-[我自己也讨厌]{.lookup-name} [+6 GP]{.gp-in}
+::: {#agree-about-the-president .choice-row data-lookup="我自己也讨厌"}
+[自己也讨厌社长]{.lookup-name} [+6 GP]{.gp-in}
 
-斗次郎觉得主角也懂他为什么不期待这趟旅行。
+主角也受不了社长总是板着脸，能理解斗次郎为什么不想和他一起泡澡。
 :::
 
-::: {#disagree-about-the-president .choice-row data-lookup="自己并不讨厌社长"}
-[我自己不讨厌]{.lookup-name} [+4 GP]{.gp-in}
+::: {#disagree-about-the-president .choice-row data-lookup="我自己不讨厌"}
+[自己并不讨厌社长]{.lookup-name} [+4 GP]{.gp-in}
 
 斗次郎回了主角一句，接着聊起旅行，谈话结束后照样能领地点奖。
 :::
@@ -104,17 +104,17 @@ twitter-card:
 
 左侧小楼下方 · 北野门左卫门 · 地点奖 **+8 GP**
 
-### 怎样！有没有计划和哪个同事来一发！？ {#kitanomon-asks-about-the-trip}
+### 北野门左卫门问主角旅行时打算和谁亲热 {#kitanomon-asks-about-the-trip data-lookup="怎样！有没有计划和哪个同事来一发！？"}
 
 ::: {.choice-list data-place="值班室 · 北野门左卫门"}
-::: {#say-have-plans .choice-row data-lookup="有打算"}
-[有预定]{.lookup-name} [+6 GP]{.gp-in}
+::: {#say-have-plans .choice-row data-lookup="有预定"}
+[有打算]{.lookup-name} [+6 GP]{.gp-in}
 
 北野门左卫门顺势起哄，随后两人继续闲聊。
 :::
 
-::: {#say-dont-understand .choice-row data-lookup="听不懂你在说什么"}
-[不知道在说什么]{.lookup-name} [+4 GP]{.gp-in}
+::: {#say-dont-understand .choice-row data-lookup="不知道在说什么"}
+[听不懂你在说什么]{.lookup-name} [+4 GP]{.gp-in}
 
 北野门左卫门解释了自己的意思，两人又聊了一会儿。这里的回答不影响旅行时的选择。
 :::
@@ -138,7 +138,7 @@ twitter-card:
 
 如果狸丸还在，主角会发现他今天没来，和笹吉聊起他的去向。如果狸丸已经消失，两人开头会聊既视感。接下来都能听笹吉讲员工旅行和兽人的伴侣仪式，读完共用一笔地点奖。要补「狸丸的秘密」最后一次拜访，得回到 [D30 厕所](d30-lunch.md#restroom)。
 
-## [材料存放处]{.lookup-name} {#materials data-lookup="材料堆放处 右下 熊手 清空材料 员工旅行 告别 #3157"}
+## [材料堆放处]{.lookup-name} {#materials data-lookup="材料存放处 右下 熊手 清空材料 员工旅行 告别 #3157"}
 
 右下 · 熊手 · 地点奖 **+8 GP**
 

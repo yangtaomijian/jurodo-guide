@@ -93,6 +93,8 @@ def page_records(page, href):
             next_stage = subheading if heading and heading.tag == "h2" else stage
             anchor = child.attrs.get("id")
             aliases = child.attrs.get("data-lookup")
+            if child.attrs.get("data-official"):
+                aliases = " ".join(filter(None, (aliases, child.attrs["data-official"])))
             if anchor and (aliases is not None or heading is not None):
                 if child.tag == "details":
                     label = next(child.elements())
@@ -112,6 +114,8 @@ def page_records(page, href):
                 entry = dict(href=f"{href}#{anchor}", name=name,
                              context=" · ".join(filter(None, (page_name, location))),
                              terms=terms, aliases=aliases or "", day=child.attrs.get("data-day", day_number))
+                if child.has_class("choice-row"):
+                    entry["choice"] = True
                 if child.has_class("achievement-entry") or child.has_class("gallery-entry"):
                     is_achievement = child.has_class("achievement-entry")
                     day = child.attrs.get("data-day", "")
