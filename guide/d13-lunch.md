@@ -38,7 +38,7 @@ twitter-card:
 </nav>
 ```
 
-时间线选「从午休开始」。地图有八个地点。首次读完有人地点的场景，各得 **+8 GP**，选项的 GP 另算。
+在时间线选「从午休开始」就能看到八个地点。有人的地方首次聊完各得 **+8 GP**，选项的 GP 另算。
 
 ## [厕所]{.lookup-name} {#restroom data-lookup="监督 左下偏中 监督先生 #1292 标题立绘"}
 
@@ -50,13 +50,13 @@ twitter-card:
 ::: {#ask-supervisor-to-show .choice-row data-lookup="想看看监督的性器 #1292 在厕所里握住了监督先生的肉棒 标题立绘"}
 [让监督给看]{.lookup-name} [−24 GP]{.gp-out}
 
-对话中会登记成就「[在厕所握住了监督的鸡巴](../collectibles/achievements.md#a1292){.achievement-ref}」，读到收尾再领地点奖。这个成就给监督的标题立绘计 1 点。想解锁监督立绘，可以直接补 [D27「失恋的尽头」的成就](d27.md#witness-bunji-and-supervisor)，并先解锁北野门左卫门的标题立绘。
+对话中会拿到成就「[在厕所握住了监督的鸡巴](../collectibles/achievements.md#a1292){.achievement-ref}」，聊完再领地点奖。这项成就给监督的标题立绘计 1 点，但不影响能否解锁。只要拿到 [D27「失恋的尽头」的成就](d27.md#witness-bunji-and-supervisor)并解锁北野门左卫门的标题立绘，回到标题页就能看到监督的立绘，两项先后不限。
 :::
 
 ::: {#accept-own-body .choice-row data-lookup="算了，带着自己的小弟活下去吧"}
 [认命跟自己的性器过]{.lookup-name} [+4 GP]{.gp-in}
 
-监督开导主角，读到收尾领地点奖。
+听完监督的开导就能领地点奖。
 :::
 :::
 
@@ -65,12 +65,12 @@ twitter-card:
 最右侧 · 狸丸
 
 ::: {.event-record}
-狸丸在场时会和主角聊最近玩的游戏。把对话读完，自动登记「狸丸的秘密」的一项前置，并得 **+8 GP**。如果狸丸已经离开，这里是空地点，0 GP，随后回地图。
+狸丸还在时，会和主角聊起最近玩的游戏。第一次读完这段对话可得 **+8 GP**，并登记「狸丸的秘密」所需的 D13 拜访记录。如果他已经离开，大门前就没人了，进去后会回到地图，得 0 GP。
 :::
 
 ## [卡车前]{.lookup-name} {#truck data-lookup="卡车旁 下方偏左 雪之丞 #1293 CG 图库 标题立绘"}
 
-下方偏左 · 雪之丞。两项共用 **+8 GP** 的地点奖，首次读到场景收尾时领取。
+下方偏左 · 雪之丞 · 两项共用 **+8 GP** 的地点奖，第一次读完这段剧情时领取。
 
 ### 雪之丞聊自己的活法 {#yukinojou-outlook}
 
@@ -84,14 +84,14 @@ twitter-card:
 ::: {#help-yukinojou .choice-row data-lookup="打磨雪之丞的肉棒 #1293 CG 图库 标题立绘"}
 [打磨雪之丞的男根]{.lookup-name} [−36 GP]{.gp-out}
 
-进入卡车里的付费场景并出现 CG。成就「[在卡车里喝下了雪之丞的精液](../collectibles/achievements.md#a1293){.achievement-ref}」登记后可开放[图库回放](../collectibles/gallery.md#replay-d13-truck){.gallery-ref}，读到收尾再领地点奖。
+卡车里的付费场景有 CG。拿到成就「[在卡车里喝下了雪之丞的精液](../collectibles/achievements.md#a1293){.achievement-ref}」时就能解锁[图库回放](../collectibles/gallery.md#replay-d13-truck){.gallery-ref}，继续读到这段结束才能领地点奖。
 :::
 :::
 
 ::: {#yukinojou-title-art .event-record data-lookup="雪之丞 标题页 标题立绘 #791 #1293 #1391"}
 [雪之丞标题立绘]{.lookup-name}
 
-卡车里的成就与 [D8 厕所](d8-lunch.md#yukinojou-title-art)、[D14 进店](d14.md#d14-language)各计一项，三项齐了可解锁雪之丞的标题立绘。
+拿到卡车里的成就，再加上 [D8 厕所](d8-lunch.md#yukinojou-title-art)和[D14 进店](d14.md#d14-language)的成就，就能解锁雪之丞的标题立绘。
 :::
 
 ## 其他地点 {#other-locations}
@@ -103,19 +103,19 @@ twitter-card:
 ::: {#site-upper .choice-row data-lookup="工地上层 文治 家庭 寄养 中央偏上"}
 [现场上层]{.lookup-name} [+8 GP]{.gp-in}
 
-中央偏上。文治和主角聊各自的家。
+中央偏上 · 文治和主角聊各自的家。
 :::
 
 ::: {#site-lower .choice-row data-lookup="工地下层 斗次郎 社长 誓言 偏右下"}
 [现场下层]{.lookup-name} [+8 GP]{.gp-in}
 
-偏右下。斗次郎谈到社长和兽人的誓言。
+偏右下 · 斗次郎谈到社长和兽人的誓言。
 :::
 
 ::: {#guardroom .choice-row data-lookup="工棚 熊手 雪之丞 烤肉 左下"}
 [值班室]{.lookup-name} [+8 GP]{.gp-in}
 
-左下。熊手聊明天的烤肉聚会和雪之丞以前来公司时的事。
+左下 · 熊手聊明天的烤肉聚会和雪之丞以前来公司时的事。
 :::
 :::
 
@@ -128,13 +128,13 @@ twitter-card:
 ::: {#office .choice-row data-lookup="办公室 左侧靠边 没人 空地点"}
 [事务所]{.lookup-name}
 
-左侧靠边。没人，登记地点后回地图。
+左侧靠边 · 这里没人，登记地点后回到地图。
 :::
 
 ::: {#materials .choice-row data-lookup="材料堆放处 右下 没人 空地点"}
 [材料存放处]{.lookup-name}
 
-右下。没人，登记地点后回地图。
+右下 · 这里没人，登记地点后回到地图。
 :::
 :::
 
@@ -142,7 +142,7 @@ twitter-card:
 
 ## 选完后怎么补 {#revisit}
 
-- 有人地点读完会接下午工作，空地点会回地图。离开后可用[时间线的「从午休开始」](../mechanics/timeline.md#back-to-d13)回补。
+- 平常午休时，去没人的地方会回到地图，和人聊完则直接开始下午的工作。想再逛别处，可点[时间线的「从午休开始」](../mechanics/timeline.md#back-to-d13)。
 - 解锁[「无限午休功能」](../mechanics/gp.md#features)后，读完可回地图继续选，结束时点右侧箭头。已登记的成就和图库回放会保留。
 
 ::: {.day-pager .day-pager-footer aria-label="页尾切换午休" role="navigation"}

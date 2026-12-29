@@ -37,7 +37,7 @@ twitter-card:
 </nav>
 ```
 
-两处的地点奖各 **+8 GP**，读完到账。五项都接回主线，拥抱各有成就。
+值班室和材料存放处各有一项拥抱成就，五个选项都不影响主线。两处的地点奖各为 **+8 GP**，要等对话结束才能领，所以解锁拥抱时要先付 GP。
 
 ::: {.guide-jumps}
 [选完怎么补](#revisit) [8 GP 怎么算](../mechanics/gp.md#d2-budget) [GP 的加减规则](../mechanics/gp.md#balance)
@@ -51,7 +51,7 @@ twitter-card:
 ::: {#ask-kumade .choice-row data-lookup="打听关于文治和斗次郎的事 熊手"}
 [问文治和斗次郎]{.lookup-name} [+4 GP]{.gp-in}
 
-熊手聊起两人跟他学徒的经历。
+熊手聊起文治和斗次郎跟着他当学徒的经历。
 :::
 
 ::: {#hug-kumade .choice-row data-lookup="摸摸熊手的肚子 抱住了熊手的肚子 #193"}
@@ -88,14 +88,14 @@ twitter-card:
 ## [大门前]{.lookup-name} {#gate data-lookup="最右偏下 狸丸 狸丸的秘密 #156 前置"}
 
 ::: {.event-record}
-狸丸在场时进去搭话，把对白读到收尾，领取 **+8 GP** 并登记「狸丸的秘密」的一次拜访。
+趁狸丸还在时去大门前和他搭话，第一次读完这段对话可得 **+8 GP**，并登记「狸丸的秘密」所需的 D2 拜访记录。
 
-狸丸离开后，这里是空地点，0 GP，随后回午休地图。
+狸丸离开后，大门前就没人了，进去会直接回到午休地图，得 0 GP。
 
 <details class="kt-read-more">
 <summary>「狸丸的秘密」入口的显示条件</summary>
 
-确认官方「表现规制解除」补丁在当前存档中生效，收齐[十五次午休拜访](../collectibles/achievements.md#tanukimaru-visits)后打开时间线，从日期列表末尾进入。[番外走法](side-stories.md#tanukimaru-secret)
+要在时间线上看到番外入口，先确认官方「表现规制解除」补丁已在当前存档中生效。[十五次午休拜访](../collectibles/achievements.md#tanukimaru-visits)要在指定的 15 天各完成一次，同一天去几次都只算一次。收齐后，趁狸丸还在时打开时间线，在日期列表末尾就能找到入口。[番外走法](side-stories.md#tanukimaru-secret)
 
 </details>
 :::
@@ -106,19 +106,19 @@ twitter-card:
 ::: {#site-lower .choice-row data-lookup="工地下层 中右偏下 斗次郎 挤塑板"}
 [现场下层]{.lookup-name} [+8 GP]{.gp-in}
 
-中右偏下。斗次郎在挤塑板上午睡。
+中右偏下 · 斗次郎在挤塑板上午睡。
 :::
 
 ::: {#office .choice-row data-lookup="办公室 左侧靠边 监督"}
 [事务所]{.lookup-name} [+8 GP]{.gp-in}
 
-左侧靠边。和监督聊刚入行的事。
+左侧靠边 · 和监督聊刚入行的事。
 :::
 
 ::: {#truck .choice-row data-lookup="中下 雪之丞"}
 [卡车前]{.lookup-name} [+8 GP]{.gp-in}
 
-中下。和雪之丞聊午睡与工作。
+中下 · 和雪之丞聊午睡与工作。
 :::
 :::
 
@@ -129,13 +129,13 @@ twitter-card:
 ::: {#site-upper .choice-row data-lookup="工地上层 中间偏上 没人"}
 [现场上层]{.lookup-name}
 
-中间偏上。没人，随后回午休地图。
+中间偏上 · 这里没人，进去后会回到午休地图。
 :::
 
 ::: {#restroom .choice-row data-lookup="左下偏中 没人"}
 [厕所]{.lookup-name}
 
-左下偏中。没人，随后回午休地图。
+左下偏中 · 这里没人，进去后会回到午休地图。
 :::
 :::
 
@@ -143,9 +143,9 @@ twitter-card:
 
 ## 选完后怎么补 {#revisit}
 
-- **平常的午休**里，空地点会让你回地图。有人在的地点读完就接下午工作。离开后可从[时间线的「从午休开始」](../mechanics/timeline.md#back-to-d2)补。
-- **解锁「无限午休功能」后**，读完可以回地图重选。逛完点右侧的「午休结束」。
-- **回同一处**可以补另一项。已取得的这两项成就会保留，已买的选项免费重看。地图上的「？」表示地点还没登记。显示头像后，里面也可能还有没选过的回答。
+- **平常的午休**里，去没人的地方会回到地图。遇到人并读完对话后，就会开始下午的工作。想再逛别处，可点[时间线的「从午休开始」](../mechanics/timeline.md#back-to-d2)。
+- **解锁「无限午休功能」后**，读完可以回地图重选，逛完点右侧的「午休结束」。
+- **回同一处**可以补选其他回答，已经拿到的两项成就会保留，买过的选项也能免费重看。地图上的「？」表示地点还没登记，换成头像后也可能还有没选过的回答。
 
 ::: {.day-pager .day-pager-footer aria-label="页尾切换午休" role="navigation"}
 [<span class="bi bi-calendar3" aria-hidden="true"></span> 午休日历](lunch-calendar.md){.day-directory} [D3 →](d3-lunch.md){.day-next aria-label="下一个午休 D3"}

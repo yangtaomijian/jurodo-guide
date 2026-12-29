@@ -38,7 +38,7 @@ twitter-card:
 </nav>
 ```
 
-时间线选「从午休开始」。地点奖在收尾发，和选项的 GP 分开算。
+时间线选「从午休开始」。地点奖要等这一段剧情结束才能领，和选项的 GP 分开算。
 
 ## [现场下层]{.lookup-name} {#site-lower data-lookup="工地下层 偏右下 斗次郎 睡觉 #1491 CG 图库"}
 
@@ -47,7 +47,7 @@ twitter-card:
 ::: {#tojiro-asleep .event-record data-lookup="斗次郎睡姿 插图 CG"}
 [斗次郎睡姿插图]{.lookup-name}
 
-进地点就会出现。选「让他睡，离开」也能看到。后续付费场景含未经同意的接触。
+一到现场下层就能看到睡姿插图，之后选「让他睡，离开」也不会错过。后面的付费场景含未经同意的接触。
 :::
 
 ### 斗次郎在现场睡着 {#sleeping-tojiro}
@@ -56,13 +56,13 @@ twitter-card:
 ::: {#leave-tojiro-asleep .choice-row data-lookup="让斗次郎继续睡，悄悄离开"}
 [让他睡，离开]{.lookup-name} [+4 GP]{.gp-in}
 
-悄悄离开，让斗次郎继续睡。独自度过午休后也能领地点奖。
+主角悄悄离开，让斗次郎继续睡，独自度过午休后也能领地点奖。
 :::
 
 ::: {#tojiro-sleeping-scene .choice-row data-lookup="把斗次郎的肉棒插进屁穴里 #1491 插进了在工地睡觉的斗次郎的肉棒 CG 图库"}
 [把斗次郎的性器插进后穴]{.lookup-name} [−80 GP]{.gp-out}
 
-进入成人 CG。读到成就「[插入了在现场睡觉的斗次郎的鸡巴](../collectibles/achievements.md#a1491){.achievement-ref}」登记可开放[图库回放](../collectibles/gallery.md#replay-d15-tojiro){.gallery-ref}。继续读过斗次郎醒来的视角，才领地点奖。
+这段有成人 CG。拿到成就「[插入了在现场睡觉的斗次郎的鸡巴](../collectibles/achievements.md#a1491){.achievement-ref}」时就能解锁[图库回放](../collectibles/gallery.md#replay-d15-tojiro){.gallery-ref}。接下来视角会转到醒来的斗次郎，读完他的那一段才会发地点奖。
 :::
 :::
 
@@ -76,13 +76,13 @@ twitter-card:
 ::: {#stay-quiet-with-bunji .choice-row data-lookup="为了不打扰文治而保持安静"}
 [安静别打扰他]{.lookup-name} [+4 GP]{.gp-in}
 
-主角先在旁边等，文治后来主动聊起他的暑假。读完领地点奖。
+主角先在旁边等，文治后来主动聊起他的暑假，聊完就能领地点奖。
 :::
 
 ::: {#distract-bunji .choice-row data-lookup="吮吸文治的性器打扰他 #1492 在休息室的桌子底下悄悄让文治射了 CG 图库"}
 [含他性器去打扰]{.lookup-name} [−64 GP]{.gp-out}
 
-进入桌下的成人场景。读到成就「[在值班室桌子下偷偷让文治射精](../collectibles/achievements.md#a1492){.achievement-ref}」登记可开放[图库回放](../collectibles/gallery.md#replay-d15-bunji){.gallery-ref}，再继续读到收尾领地点奖。
+在桌下的成人场景中，拿到成就「[在值班室桌子下偷偷让文治射精](../collectibles/achievements.md#a1492){.achievement-ref}」时就能解锁[图库回放](../collectibles/gallery.md#replay-d15-bunji){.gallery-ref}，继续读完这段再领地点奖。
 :::
 :::
 
@@ -91,7 +91,7 @@ twitter-card:
 最右侧 · 狸丸
 
 ::: {.event-record}
-狸丸在场时会谈到兽神和祭品。把对话读到他离开，会自动登记「狸丸的秘密」的一项前置并得 **+8 GP**。如果狸丸已经离开，这里是空地点，0 GP，随后回地图。
+狸丸还在时，会谈到兽神和祭品。第一次读到他离开时可得 **+8 GP**，并登记「狸丸的秘密」所需的 D15 拜访记录。如果来之前狸丸就已离开，大门前会是空的，进去后回到地图，得 0 GP。
 :::
 
 ## 其他地点 {#other-locations}
@@ -103,13 +103,13 @@ twitter-card:
 ::: {#office .choice-row data-lookup="办公室 左侧靠边 监督 笹吉 泡面"}
 [事务所]{.lookup-name} [+8 GP]{.gp-in}
 
-左侧靠边。监督和笹吉聊天，笹吉说起泡面。
+左侧靠边 · 监督和笹吉聊天，笹吉说起泡面。
 :::
 
 ::: {#materials .choice-row data-lookup="材料堆放处 右下 熊手 笹吉 熊毅"}
 [材料存放处]{.lookup-name} [+8 GP]{.gp-in}
 
-右下。熊手和笹吉整理回收材料，谈到熊毅。
+右下 · 熊手和笹吉整理回收材料，谈到熊毅。
 :::
 :::
 
@@ -122,13 +122,13 @@ twitter-card:
 ::: {#site-upper .choice-row data-lookup="工地上层 中央偏上 没人 空地点"}
 [现场上层]{.lookup-name}
 
-中央偏上。没人，登记地点后回地图。
+中央偏上 · 这里没人，登记地点后回到地图。
 :::
 
 ::: {#restroom .choice-row data-lookup="厕所 左下偏中 没人 空地点"}
 [厕所]{.lookup-name}
 
-左下偏中。没人，主角上完厕所就回来。
+左下偏中 · 这里没人，主角上完厕所就回到地图。
 :::
 :::
 
@@ -136,8 +136,8 @@ twitter-card:
 
 ## 选完后怎么补 {#revisit}
 
-- 有人地点读到收尾会接下午工作，空地点会回地图。可从[时间线的「从午休开始」](../mechanics/timeline.md#back-to-d15)回补。
-- 解锁[「无限午休功能」](../mechanics/gp.md#features)后，读完地点也能回地图继续选，结束时点右侧箭头。
+- 平常午休时，去没人的地方会回到地图，和人聊完则直接开始下午的工作。想再逛别处，可点[时间线的「从午休开始」](../mechanics/timeline.md#back-to-d15)。
+- 解锁[「无限午休功能」](../mechanics/gp.md#features)后，读完剧情还能回地图继续逛，想结束午休就点右侧箭头。
 
 ::: {.day-pager .day-pager-footer aria-label="页尾切换午休" role="navigation"}
 [← D13](d13-lunch.md){.day-previous aria-label="上一个午休 D13"} [<span class="bi bi-calendar3" aria-hidden="true"></span> 午休日历](lunch-calendar.md){.day-directory} [D16 →](d16-lunch.md){.day-next aria-label="下一个午休 D16"}

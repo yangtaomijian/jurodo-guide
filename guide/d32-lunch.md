@@ -58,7 +58,7 @@ twitter-card:
 </nav>
 ```
 
-时间线选「从午休开始」。这是主线最后一张自由午休地图。想找雪之丞，从 [D30 午休的卡车前](d30-lunch.md#truck)补。
+在时间线上选「从午休开始」，就能进入主线最后一张自由午休地图。想找雪之丞，要回到 [D30 午休的卡车前](d30-lunch.md#truck)。
 
 ## [现场上层]{.lookup-name} {#site-upper data-lookup="工地上层 中间偏上 文治 收拾 工地 #3151"}
 
@@ -76,7 +76,7 @@ twitter-card:
 ::: {#dislike-the-site .choice-row data-lookup=""}
 [讨厌]{.lookup-name} [+6 GP]{.gp-in}
 
-文治理解工地的灰尘和噪音让人受不了。两项都接着帮他收拾，读完领地点奖。
+文治理解工地的灰尘和噪音让人受不了。不管喜不喜欢这里，接下来都会帮他收拾，读完就能领地点奖。
 :::
 :::
 
@@ -96,7 +96,7 @@ twitter-card:
 ::: {#disagree-about-the-president .choice-row data-lookup="自己并不讨厌社长"}
 [我自己不讨厌]{.lookup-name} [+4 GP]{.gp-in}
 
-斗次郎吐槽一句。两项都照常聊完旅行，可领地点奖。
+斗次郎回了主角一句，接着聊起旅行，谈话结束后照样能领地点奖。
 :::
 :::
 
@@ -110,13 +110,13 @@ twitter-card:
 ::: {#say-have-plans .choice-row data-lookup="有打算"}
 [有预定]{.lookup-name} [+6 GP]{.gp-in}
 
-北野门左卫门顺势起哄。后续仍是这场闲聊。
+北野门左卫门顺势起哄，随后两人继续闲聊。
 :::
 
 ::: {#say-dont-understand .choice-row data-lookup="听不懂你在说什么"}
 [不知道在说什么]{.lookup-name} [+4 GP]{.gp-in}
 
-他解释自己的意思，再继续闲聊。两项都不会锁定旅行分支。
+北野门左卫门解释了自己的意思，两人又聊了一会儿。这里的回答不影响旅行时的选择。
 :::
 :::
 
@@ -124,7 +124,7 @@ twitter-card:
 
 左侧小楼上方 · 监督 · 地点奖 **+8 GP**
 
-监督讲兽人信息素。到场后自动播放，读完登记地点。
+到事务所就能听到监督讲兽人信息素，读完自动登记地点。
 
 ## [厕所]{.lookup-name} {#restroom data-lookup="左下偏中 没人 空地点 #3155 0 GP"}
 
@@ -136,18 +136,18 @@ twitter-card:
 
 最右侧 · 笹吉 · 地点奖 **+8 GP**
 
-狸丸还在时，主角发现他今天没来，与笹吉聊起他的去向。狸丸已消失时，开头改为聊既视感。两段之后都会听笹吉讲员工旅行和兽人的伴侣仪式，读完共用同一笔地点奖。要补「狸丸的秘密」最后一次拜访，从 [D30 厕所](d30-lunch.md#restroom)回去。
+如果狸丸还在，主角会发现他今天没来，和笹吉聊起他的去向。如果狸丸已经消失，两人开头会聊既视感。接下来都能听笹吉讲员工旅行和兽人的伴侣仪式，读完共用一笔地点奖。要补「狸丸的秘密」最后一次拜访，得回到 [D30 厕所](d30-lunch.md#restroom)。
 
 ## [材料存放处]{.lookup-name} {#materials data-lookup="材料堆放处 右下 熊手 清空材料 员工旅行 告别 #3157"}
 
 右下 · 熊手 · 地点奖 **+8 GP**
 
-材料已经清空。熊手看到空地，聊到员工旅行和月底要道别的事。读完自动登记。
+材料已经清空，熊手看着空地，聊起员工旅行和月底要道别的事，读完就会自动登记地点。
 
 ## 选完后怎么补 {#revisit}
 
-- 普通午休看完一处有人的剧情就进下午。空厕所可以先登记，再回地图选其他地点。补收用时间线的[「从午休开始」](../mechanics/timeline.md#back-to-d32)。
-- 解锁[「无限午休功能」](../mechanics/gp.md#features)后同一轮可以逛多处。六处有人的地点各 **+8 GP**，合计 **+48 GP**。逛完点「午休结束」。
+- 普通午休看完一处有人的剧情就会进入下午，没人的厕所则可以先登记，再回地图另选地点。要补收，在时间线上选[「从午休开始」](../mechanics/timeline.md#back-to-d32)。
+- 解锁[「无限午休功能」](../mechanics/gp.md#features)后同一轮可以逛多处。六处有人的地点首次读完各得 **+8 GP**，合计 **+48 GP**。逛完点「午休结束」。
 
 ::: {.day-pager .day-pager-footer aria-label="页尾切换午休" role="navigation"}
 [← D30](d30-lunch.md){.day-previous aria-label="上一个午休 D30"} [<span class="bi bi-calendar3" aria-hidden="true"></span> 午休日历](lunch-calendar.md){.day-directory}

@@ -43,7 +43,7 @@ twitter-card:
 </nav>
 ```
 
-时间线选「从午休开始」。地图上有六处，进入地点后直接播剧情。四处有人，各给 **+8 GP**。另外两处记地点完成度。
+在时间线选「从午休开始」就能进入公司地图。六处都是固定剧情，其中四处有人，聊完各得 **+8 GP**，另外两处虽然没人，也算地点完成度。
 
 ## [休息处]{.lookup-name} {#break-room data-lookup="休息室 熊手 右侧偏上 监狱 人兽共处"}
 
@@ -61,13 +61,13 @@ twitter-card:
 
 下方中间 · 文治 · 地点奖 **+8 GP**
 
-文治聊起抽烟，话题转到兽心和思想线。要看上午的加工示范，可回到[加工演示与手伤插图](d5.md#fabrication-illustrations)。
+文治从抽烟聊到兽心和思想线。要看他上午示范怎么加工，可回到[加工演示与手伤插图](d5.md#fabrication-illustrations)。
 
 ## [材料存放处]{.lookup-name} {#materials data-lookup="材料堆放处 斗次郎 最左侧"}
 
 最左侧 · 斗次郎 · 地点奖 **+8 GP**
 
-和斗次郎闲聊，话题转到兽人怎样看待人类。
+主角和斗次郎闲聊，说起兽人怎么看待人类。
 
 <details class="kt-read-more">
 <summary>厕所、仓库 · 0 GP，记地点完成度</summary>
@@ -76,13 +76,13 @@ twitter-card:
 ::: {#restroom .choice-row data-lookup="厕所 右下 无人 空地点"}
 [厕所]{.lookup-name}
 
-右下，靠近事务所左侧。里面没人，方便后回地图。
+右下，靠近事务所左侧 · 里面没人，主角上完厕所就回到地图。
 :::
 
 ::: {#warehouse .choice-row data-lookup="仓库 左下 木材 无人 空地点"}
 [仓库]{.lookup-name}
 
-左下。进去可以看看堆着的木材，之后回地图。
+左下 · 进去可以看看堆着的木材，之后回到地图。
 :::
 :::
 
@@ -90,8 +90,8 @@ twitter-card:
 
 ## 选完后怎么补 {#revisit}
 
-- 平常的午休里，有人在的地点读完就接下午工作，空地点会回地图。离开后可从[「从午休开始」](../mechanics/timeline.md#back-to-d5)补。
-- 解锁[「无限午休功能」](../mechanics/gp.md#features)后，四段有人的剧情也可在同一轮午休读完，合计 **+32 GP**。逛完点右侧的「午休结束」。
+- 平常午休时，去厕所或仓库都会回到地图，和人聊完则直接开始下午的工作。想再去其他地方，在时间线选[「从午休开始」](../mechanics/timeline.md#back-to-d5)。
+- 解锁[「无限午休功能」](../mechanics/gp.md#features)后，一次午休就能和四个人都聊一遍，四处的地点奖如果都没领过，合计能拿 **+32 GP**。逛完点右侧的「午休结束」。
 
 ::: {.day-pager .day-pager-footer aria-label="页尾切换午休" role="navigation"}
 [← D4](d4-lunch.md){.day-previous aria-label="上一个午休 D4"} [<span class="bi bi-calendar3" aria-hidden="true"></span> 午休日历](lunch-calendar.md){.day-directory} [D8 →](d8-lunch.md){.day-next aria-label="下一个午休 D8"}

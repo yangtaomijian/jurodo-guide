@@ -43,7 +43,7 @@ twitter-card:
 </nav>
 ```
 
-时间线选「从午休开始」。上层和值班室各有 **+8 GP** 地点奖，读完到账，和选项的 GP 分开算。
+时间线选「从午休开始」。现场上层和值班室各有 **+8 GP** 的地点奖，读完对话才会发放，和选项的 GP 分开算。
 
 ## [现场上层]{.lookup-name} {#site-upper data-lookup="工地上层 文治 中央偏上"}
 
@@ -59,7 +59,7 @@ twitter-card:
 ::: {#smell-bunji .choice-row data-lookup="闻闻文治身上的味道 闻了闻文治身上的味道 闻了文治的气味 #291"}
 [闻文治的味道]{.lookup-name} [−16 GP]{.gp-out}
 
-靠近文治后登记成就「[闻了文治的气味](../collectibles/achievements.md#a291){.achievement-ref}」。若地点奖还没领，也要先有 16 GP 才能按标价解锁，读完再领 8 GP。
+靠近文治后会拿到成就「[闻了文治的气味](../collectibles/achievements.md#a291){.achievement-ref}」。按标价解锁要先付 16 GP，还没领过的 8 GP 地点奖要等对话结束才会到账。
 :::
 :::
 
@@ -79,7 +79,7 @@ twitter-card:
 ::: {#other-taste .choice-row data-lookup="那倒不是 笹吉 肚子"}
 [不是]{.lookup-name} [+4 GP]{.gp-in}
 
-主角说更喜欢肌肉，笹吉接受他的回答。两项都接到关于其他兽人的对话。
+主角说更喜欢肌肉，笹吉接受了这个回答，接着两人聊起其他兽人。
 :::
 :::
 
@@ -88,7 +88,7 @@ twitter-card:
 左下偏中 · 斗次郎 · 地点奖 **+8 GP**
 
 ::: {.event-record}
-主角在厕所吓到斗次郎，剧情中自动登记成就「[在厕所里吓到了斗次郎](../collectibles/achievements.md#a292){.achievement-ref}」。继续读到收尾，再领地点奖。
+主角在厕所里吓到了斗次郎，对话中会自动获得成就「[在厕所里吓到了斗次郎](../collectibles/achievements.md#a292){.achievement-ref}」，读完对话再领地点奖。
 :::
 
 ## [大门前]{.lookup-name} {#gate data-lookup="最右侧 狸丸 狸丸的秘密 #256 前置"}
@@ -96,9 +96,9 @@ twitter-card:
 最右侧 · 狸丸
 
 ::: {.event-record}
-狸丸在场时，主角会问他是不是岛上的兽人。把对白读到收尾可领 **+8 GP**，这次拜访也会计入「狸丸的秘密」的前置。
+狸丸在场时，主角会问他是不是岛上的兽人。第一次读完这段对话可得 **+8 GP**，并登记「狸丸的秘密」所需的 D3 拜访记录。
 
-若狸丸已经离开，这里会回午休地图，0 GP，也无法补这次拜访。[番外入口的显示条件](../mechanics/timeline.md#percent)
+如果狸丸已经离开，进去后就会回到午休地图，得 0 GP，也补不了这次拜访。[番外入口的显示条件](../mechanics/timeline.md#percent)
 :::
 
 <details class="kt-read-more">
@@ -108,19 +108,19 @@ twitter-card:
 ::: {#site-lower .choice-row data-lookup="工地下层 熊手 偏右下"}
 [现场下层]{.lookup-name} [+8 GP]{.gp-in}
 
-偏右下。熊手在看施工开口的收边，也聊到旧友。
+偏右下 · 熊手在看施工开口的收边，也聊到旧友。
 :::
 
 ::: {#office .choice-row data-lookup="办公室 监督 防暑糖 左侧"}
 [事务所]{.lookup-name} [+8 GP]{.gp-in}
 
-左侧靠边。监督介绍防暑糖，也聊现场监督的工作。
+左侧靠边 · 监督介绍防暑糖，也聊现场监督的工作。
 :::
 
 ::: {#materials .choice-row data-lookup="材料堆放处 空地点 右下"}
 [材料存放处]{.lookup-name}
 
-右下。没人，记地点完成度并返回地图，0 GP。
+右下 · 这里没人，登记地点完成度后回到地图，得 0 GP。
 :::
 :::
 
@@ -128,8 +128,8 @@ twitter-card:
 
 ## 选完后怎么补 {#revisit}
 
-- 平常的午休里，有人在的地点读完会接下午工作，空地点会回地图。离开后可从[「从午休开始」](../mechanics/timeline.md#back-to-d3)再进。
-- 解锁[「无限午休功能」](../mechanics/gp.md#features)后，读完可以回地图继续逛，结束时点右侧箭头。补文治或笹吉的另一项时，选项奖和已登记的地点奖各按自己的记录结算。
+- 平常午休时，去没人的地方会回到地图，和人聊完则会直接开始下午的工作。想再逛别处，在时间线选[「从午休开始」](../mechanics/timeline.md#back-to-d3)。
+- 解锁[「无限午休功能」](../mechanics/gp.md#features)后，聊完还能回地图继续逛，想结束午休就点右侧箭头。再去找文治或笹吉补选时，没领过的选项奖仍能领，领过的地点奖不会重发。
 
 ::: {.day-pager .day-pager-footer aria-label="页尾切换午休" role="navigation"}
 [← D2](d2-lunch.md){.day-previous aria-label="上一个午休 D2"} [<span class="bi bi-calendar3" aria-hidden="true"></span> 午休日历](lunch-calendar.md){.day-directory} [D4 →](d4-lunch.md){.day-next aria-label="下一个午休 D4"}

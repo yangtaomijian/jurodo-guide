@@ -58,7 +58,7 @@ twitter-card:
 </nav>
 ```
 
-时间线选「从午休开始」，直接进地图。地点奖在读完场景后发放，选项的 GP 另算。
+在时间线上选「从午休开始」就能直接进入地图。每处第一次读完才发地点奖，选项的 GP 另算。
 
 ## [现场上层]{.lookup-name} {#site-upper data-lookup="工地上层 中间偏上 鹞鹰 文治 #2351 #2391"}
 
@@ -76,7 +76,7 @@ twitter-card:
 ::: {#ask-hawk-about-bunji .choice-row data-lookup="鸡巴大这点 #2391 听到了鹞鹰对文治的爱慕之情"}
 [鸡巴大]{.lookup-name} [−8 GP]{.gp-out}
 
-鹞鹰说出自己对文治的心意，登记「[听了鹞鹰对文治的心意](../collectibles/achievements.md#a2391){.achievement-ref}」。继续读完台风对话还可领地点奖。
+听鹞鹰说完自己对文治的心意，就能取得「[听了鹞鹰对文治的心意](../collectibles/achievements.md#a2391){.achievement-ref}」，接着听完台风那段对话还可领地点奖。
 :::
 :::
 
@@ -84,13 +84,13 @@ twitter-card:
 
 偏右下 · 斗次郎 · 地点奖 **+8 GP**
 
-聊兽心和敲太鼓。斗次郎确认照原计划在兽神祭打鼓，读完即登记地点。
+两人聊起兽心和太鼓，斗次郎确认会照原计划在兽神祭打鼓，读完就会登记地点。
 
 ## [值班室]{.lookup-name} {#guardroom data-lookup="工棚 左下 北野门左卫门 北之门 成人 CG 图库 #2353 #2392"}
 
 左下 · 北野门左卫门 · 地点奖 **+8 GP**
 
-北野门左卫门聊起夏天的毛皮。这里的对话也写作「北之门」，指的就是他。随后他会提出成人邀约。**「可以」会进入成人 CG。**
+北野门左卫门先聊起夏天的毛皮，随后提出成人邀约。对话里的「北之门」也指他。**选「可以」会看到成人 CG。**
 
 ### 不行？ {#foreman-invitation}
 
@@ -98,13 +98,13 @@ twitter-card:
 ::: {#turn-down-kitanomon .choice-row data-lookup="不成"}
 [不行]{.lookup-name} [+4 GP]{.gp-in}
 
-主角坚持拒绝，北野门左卫门最后作罢。读完也能领地点奖。
+主角坚持拒绝，北野门左卫门最后作罢，读完也能领地点奖。
 :::
 
 ::: {#accept-kitanomon .choice-row data-lookup="行啊 #2392 在工人休息室里喝下了北野门留下的精液"}
 [可以]{.lookup-name} [−40 GP]{.gp-out}
 
-成人 CG 自动出现。继续读到「[在值班室喝下了北野门左卫门的精液](../collectibles/achievements.md#a2392){.achievement-ref}」登记，即可开放[图库回放](../collectibles/gallery.md#replay-d24-guardroom){.gallery-ref}，也计入北野门左卫门的标题立绘。地点奖在这段结束时发放。
+成人 CG 会自动出现。取得「[在值班室喝下了北野门左卫门的精液](../collectibles/achievements.md#a2392){.achievement-ref}」后即可解锁[图库回放](../collectibles/gallery.md#replay-d24-guardroom){.gallery-ref}，这项成就也计入北野门左卫门的标题立绘。地点奖要等这段剧情结束才能领。
 :::
 :::
 
@@ -130,7 +130,7 @@ twitter-card:
 ::: {#open-to-human-partner .choice-row data-lookup="人类男人我也行"}
 [人类男的也行]{.lookup-name} [+4 GP]{.gp-in}
 
-告诉熊手人类男性也可以。两项都回到同一段谈话，再领地点奖。
+主角告诉熊手，人类男性也可以。无论怎么答，听完熊手接下来的话就能领地点奖。
 :::
 :::
 
@@ -141,20 +141,20 @@ twitter-card:
 ::: {#tanukimaru-visit .event-record data-lookup="#2356 狸丸的秘密 番外 拜访 开场偏好 剧情缩短"}
 [狸丸谈风与兽心]{.lookup-name}
 
-狸丸在时，走到大门前会自动聊起台风和他如何察觉主角的兽心。把对话读完才登记 **#2356**，计入番外「狸丸的秘密」。三种开场偏好只改变他描述兽心的一句对白。开启「剧情缩短」也能收。
+趁狸丸还在，去大门前听他聊台风，以及他是怎么察觉主角的兽心的。读完对话才会登记 **#2356**，计入番外「狸丸的秘密」。三种开场偏好只改变他描述兽心的一句对白，开启「剧情缩短」也能收。
 :::
 
-上一次指定拜访在 [D16 大门前](d16-lunch.md#gate)，下一次在 [D26 大门前](d26-lunch.md#gate)。D22、D24 上工前的见面属于当天对白。狸丸已消失时，地点显示没人并返回地图，本次没有拜访记录或地点奖。
+上一次指定拜访在 [D16 大门前](d16-lunch.md#gate)，下一次在 [D26 大门前](d26-lunch.md#gate)，D22、D24 上工前的见面都不算。狸丸消失后再来，会提示这里没人，随后返回地图，既不登记拜访也不发地点奖。
 
 ## [材料存放处]{.lookup-name} {#materials data-lookup="材料堆放处 右下 文治 风向 天气 #2357"}
 
 右下 · 文治 · 地点奖 **+8 GP**
 
-和文治聊怎么从风向判断天气，话题转到不同兽人的感知能力。读完即可登记地点。
+文治和主角从如何根据风向判断天气聊到不同兽人的感知能力，读完即可登记地点。
 
 ## 选完后怎么补 {#revisit}
 
-- 普通午休读完一处有剧情的地点就接下午工作。要补别处，用时间线的[「从午休开始」](../mechanics/timeline.md#back-to-d24)回到地图。
+- 普通午休看完一处剧情就会进入下午工作，要去别处可以在时间线上选[「从午休开始」](../mechanics/timeline.md#back-to-d24)回到地图。
 - 解锁[「无限午休功能」](../mechanics/gp.md#features)后，同一轮可以逛多个地点。狸丸在时七处地点奖共 **+56 GP**，他已消失时其余六处共 **+48 GP**。选项奖励和花费另算。看完点「午休结束」。
 
 ::: {.day-pager .day-pager-footer aria-label="页尾切换午休" role="navigation"}

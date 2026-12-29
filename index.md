@@ -55,9 +55,9 @@ include-after-body:
 :::
 ::::::
 
-搜索可用官方名称或已收录的精翻别名；查某天时加上天数，例如「D2 值班室」。
+可以用官方名称或已收录的精翻别名搜索，想查某一天的剧情，还可以在关键词前加上天数，例如「D2 值班室」。
 
-D14 的部分剧情、日期完成度及番外涉及补丁条件，详见[版本与用语](#guide-version)。
+D14 文治路线能看到哪些剧情、时间线是否显示日期完成度和番外入口，都和补丁有关，详见[版本与用语](#guide-version)。
 
 ## 游玩顺序 {#getting-started data-lookup="快速开始 首通"}
 
@@ -65,19 +65,19 @@ D14 的部分剧情、日期完成度及番外涉及补丁条件，详见[版本
 ::: home-path
 ### 第一次玩 {#first-play data-lookup="首周目 首次通关 首通顺序"}
 
-1.  先看 [D1 开场设置](./guide/d1.html#setup)里的三档 GP。
-2.  从[日期目录](./guide/index.html)找到当前一天，展开对应时段。想走完整个暑假，可沿主线读到 D35。
+1.  先看 [D1 开场设置](./guide/d1.html#setup)里三种游玩预期各能拿多少 GP。
+2.  想走完整个暑假，可以从[日期目录](./guide/index.html)找到正在玩的一天，展开相应时段，沿主线读到 D35。
 
-想提早开放功能，可走[最早的正式片尾](./guide/endings.html#rejection-ending)。
+想早点解锁时间线，可以先走[最早的正式片尾](./guide/endings.html#rejection-ending)。
 :::
 
 ::: home-path
 ### 通关后补收 {#after-clear data-lookup="通关先买什么 补收顺序 收集顺序"}
 
-1.  看完片尾并继续确认，花 **100 GP** 买[时间线功能](./mechanics/gp.html#unlock-timeline)。
-2.  先走依赖当前状态的[结局](./guide/endings.html)，再对照[100% 补收清单](./collectibles/timeline-completion.html)、[成就条件](./collectibles/achievements.html)补收。改选前先查[回跳会保留哪些记录](./mechanics/timeline.html#carry)。
+1.  看完正式片尾，继续确认到功能解锁画面，花 **100 GP** 买[时间线功能](./mechanics/gp.html#unlock-timeline)。
+2.  趁当前路线的条件仍然满足，先看相应的[结局](./guide/endings.html)，再对照[100% 补收清单](./collectibles/timeline-completion.html)和[成就条件](./collectibles/achievements.html)查漏。改选前先查[回跳会保留哪些记录](./mechanics/timeline.html#carry)。
 
-缺 GP 可回[自由午休](./guide/lunch-calendar.html)补奖励；反复逛同一天可买[无限午休功能](./mechanics/gp.html#unlock-unlimited-lunch)。已登记的场景可用[图库功能](./mechanics/gp.html#unlock-gallery)重播。
+解锁时间线后，如果 GP 不够，可以回[自由午休](./guide/lunch-calendar.html)领取漏掉的奖励。想在同一天多逛几个地点，可以买[无限午休功能](./mechanics/gp.html#unlock-unlimited-lunch)。要重播已登记的场景，还需解锁[图库功能](./mechanics/gp.html#unlock-gallery)。
 :::
 :::::
 
@@ -85,13 +85,13 @@ D14 的部分剧情、日期完成度及番外涉及补丁条件，详见[版本
 
 攻略对应公开发行的 **1.3.1**。游戏选项、时间线时段、成就和图库标题沿用官方简体中文，正文参考非官方精翻补丁。[更新记录](./updates.html)
 
-默认简中和繁中会跳过 D14 文治路线的一段出行。启用官方「表现规制解除」补丁后，可以补看这段出行、查看各日完成度，并在满足条件时开启两篇番外。[D14 的语言与补丁](./guide/d14.html#d14-language) · [日期完成度](./mechanics/timeline.html#percent)
+默认简中和繁中会跳过 D14 文治出行时的进店剧情。官方「表现规制解除」补丁在当前存档中生效后，可以补看这段剧情，也能在时间线查看各日完成度。两篇番外还要分别满足解锁条件才会出现。[D14 的语言与补丁](./guide/d14.html#d14-language) · [日期完成度](./mechanics/timeline.html#percent)
 
 ## 游戏背景 {#game-background}
 
 [人物资料](./background/characters.html) · 查十位现场人员的年龄、工龄和血型，看看熊手、文治和斗次郎各是几岁入行的。涉及后期剧情的部分已折叠。
 
-[《兽劳动》里的工地](./background/construction.html) · 无剧透。看主角做的是什么工种，文治为什么要给钢筋工留位置，鹞鹰又为什么在台风前收网。
+[《兽劳动》里的工地](./background/construction.html) · 从主角的工种说起，讲讲文治为什么要给钢筋工留位置，鹞鹰又为什么在台风前收网（无剧透）。
 
 ## 官方入口 {#official-links}
 

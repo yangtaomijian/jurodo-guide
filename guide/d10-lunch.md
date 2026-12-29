@@ -48,7 +48,7 @@ twitter-card:
 </nav>
 ```
 
-时间线选「从午休开始」。有人地点各给 **+8 GP**，读到收尾到账，和选项的 GP 分开算。
+在时间线选「从午休开始」。有人的地方各有 **+8 GP** 的地点奖，聊完才能领，和选项的 GP 分开算。
 
 ## [现场上层]{.lookup-name} {#site-upper data-lookup="工地上层 斗次郎 拥抱 接吻 强吻 CG 图库 #991"}
 
@@ -62,13 +62,13 @@ twitter-card:
 ::: {#hug-tojiro .choice-row data-lookup="和斗次郎亲密地拥抱"}
 [跟斗次郎抱抱]{.lookup-name} [+6 GP]{.gp-in}
 
-主角抱住斗次郎，斗次郎很快挣开。读完领地点奖。
+主角抱住斗次郎，斗次郎很快就挣开了，读完这段即可领地点奖。
 :::
 
 ::: {#kiss-tojiro .choice-row data-lookup="和斗次郎亲密地接吻 #991 在工地现场和斗次郎接了吻"}
 [跟斗次郎接吻]{.lookup-name} [−24 GP]{.gp-out}
 
-出现接吻 CG，场景中登记成就「[在现场与斗次郎接吻](../collectibles/achievements.md#a991){.achievement-ref}」，并解锁[图库回放](../collectibles/gallery.md#replay-d10-tojiro){.gallery-ref}。接着读到离开，再领地点奖。
+这段会出现接吻 CG，拿到成就「[在现场与斗次郎接吻](../collectibles/achievements.md#a991){.achievement-ref}」时就能解锁[图库回放](../collectibles/gallery.md#replay-d10-tojiro){.gallery-ref}。继续读到离开现场上层，才能领地点奖。
 :::
 :::
 
@@ -82,7 +82,7 @@ twitter-card:
 ::: {#watch-streams .choice-row data-lookup=""}
 [看]{.lookup-name} [+4 GP]{.gp-in}
 
-文治聊到实况和剧透，对整段公开剧情的实况有意见。
+文治聊起实况和剧透，说自己不赞成把整段剧情都播出来。
 :::
 
 ::: {#skip-streams .choice-row data-lookup=""}
@@ -108,7 +108,7 @@ twitter-card:
 :::
 :::
 
-第一问两项都会接第二问，读完第二问的对话后发地点奖。
+第一问怎么答都会出现第二问，等两段对话都读完才能领地点奖。
 
 ## [厕所]{.lookup-name} {#restroom data-lookup="笹吉 左下偏中 肚子"}
 
@@ -126,7 +126,7 @@ twitter-card:
 ::: {#slap-sakichi-belly .choice-row data-lookup="拍打笹吉的肚子"}
 [拍笹吉的肚子]{.lookup-name} [+6 GP]{.gp-in}
 
-笹吉喊痛，随后离开。照常领地点奖。
+笹吉喊痛后就离开了，主角照常领到地点奖。
 :::
 :::
 
@@ -146,7 +146,7 @@ twitter-card:
 ::: {#decline-kitanomon-invite .choice-row data-lookup=""}
 [拒绝]{.lookup-name} [+4 GP]{.gp-in}
 
-主角拒绝，北野门左卫门说之后会去没人看得见的地方。只改当场对白。
+主角拒绝后，北野门左卫门说之后会去没人看得见的地方。怎么回答都不影响接下来的剧情。
 :::
 :::
 
@@ -154,7 +154,7 @@ twitter-card:
 
 最右侧 · 狸丸
 
-狸丸在场时，主角和他聊岛上与本土的区别，话题转到黄油。读完自动登记「狸丸的秘密」的一项前置，并得 **+8 GP**。如果狸丸已经离开，点这里会看到空地点，0 GP，随后回地图。
+狸丸还在时，主角和他从岛上与本土的区别聊到黄油。第一次读完这段对话可得 **+8 GP**，并登记「狸丸的秘密」所需的 D10 拜访记录。如果他已经离开，大门前就没人了，进去后会回到地图，得 0 GP。
 
 ## 其他地点 {#other-locations}
 
@@ -165,13 +165,13 @@ twitter-card:
 ::: {#guardroom .choice-row data-lookup="工棚 熊手 左下 领地"}
 [值班室]{.lookup-name} [+8 GP]{.gp-in}
 
-左下。熊手聊兽人的领地意识，也提醒主角和北野门左卫门相处时要留些分寸。
+左下 · 熊手聊兽人的领地意识，也提醒主角和北野门左卫门相处时要留些分寸。
 :::
 
 ::: {#office .choice-row data-lookup="办公室 左侧 监督 斑"}
 [事务所]{.lookup-name} [+8 GP]{.gp-in}
 
-左侧靠边。监督和斑聊熊手组怎么分工，为什么能把活干得快又整齐。
+左侧靠边 · 监督和斑聊熊手组怎么分工，为什么能把活干得快又整齐。
 :::
 :::
 
@@ -179,7 +179,7 @@ twitter-card:
 
 ## 选完后怎么补 {#revisit}
 
-- 有人地点读完会接下午工作。要换地点或补另一项，从[时间线的「从午休开始」](../mechanics/timeline.md#back-to-d10)再进。
+- 平常午休时，和人聊完就会开始下午的工作。想换地点或补选另一项，可点[时间线的「从午休开始」](../mechanics/timeline.md#back-to-d10)。
 - 解锁[「无限午休功能」](../mechanics/gp.md#features)后，读完可回地图继续选，结束时点右侧箭头。已登记的成就和图库回放会保留。
 
 ::: {.day-pager .day-pager-footer aria-label="页尾切换午休" role="navigation"}

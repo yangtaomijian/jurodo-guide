@@ -38,7 +38,7 @@ twitter-card:
 </nav>
 ```
 
-时间线选「从午休开始」。有人地点各给 **+8 GP**，读到收尾到账，和选项的 GP 分开算。
+在时间线选「从午休开始」。有人的地方各有 **+8 GP** 的地点奖，聊完才能领，和选项的 GP 分开算。
 
 ## [现场下层]{.lookup-name} {#site-lower data-lookup="工地下层 斗次郎 文治 争执 #1191 CG 图库"}
 
@@ -52,13 +52,13 @@ twitter-card:
 ::: {#reason-with-tojiro .choice-row data-lookup="劝说斗次郎"}
 [说服斗次郎]{.lookup-name} [+4 GP]{.gp-in}
 
-主角劝两人互相帮忙。斗次郎拒绝，主角离开，读完领地点奖。
+主角劝两人互相帮忙，斗次郎却不愿意，读到主角离开就能领地点奖。
 :::
 
 ::: {#belittle-tojiro .choice-row data-lookup="#1191 在工地现场被斗次郎骑乘了 在工地被斗次郎骑乘压制了"}
 [贬低斗次郎]{.lookup-name} [−24 GP]{.gp-out}
 
-激怒斗次郎，进入付费场景并出现 CG。读到成就「[在现场被斗次郎骑乘](../collectibles/achievements.md#a1191){.achievement-ref}」登记可解锁[图库回放](../collectibles/gallery.md#replay-d12-tojiro){.gallery-ref}，读到收尾再领地点奖。
+主角激怒斗次郎后会出现付费场景的 CG。拿到成就「[在现场被斗次郎骑乘](../collectibles/achievements.md#a1191){.achievement-ref}」时就能解锁[图库回放](../collectibles/gallery.md#replay-d12-tojiro){.gallery-ref}，继续读到这段结束才能领地点奖。
 :::
 :::
 
@@ -72,13 +72,13 @@ twitter-card:
 ::: {#can-get-close-to-both .choice-row data-lookup="能和文治或斗次郎做爱"}
 [能和文治、斗次郎发生关系]{.lookup-name} [+6 GP]{.gp-in}
 
-监督进一步解释他的建议。主角表示会考虑，之后离开事务所。
+听完监督的解释，主角表示会考虑，随后离开事务所。
 :::
 
 ::: {#cannot-get-close-to-both .choice-row data-lookup="无法和他们两人做爱"}
 [不能和那两人发生关系]{.lookup-name} [+4 GP]{.gp-in}
 
-主角说做不到，监督改提让文治和斗次郎多亲近。两项都只改对白，读完领地点奖。
+主角说做不到，监督就改口提议让文治和斗次郎多亲近。两种回答的对白不同，聊完都能领地点奖。
 :::
 :::
 
@@ -87,7 +87,7 @@ twitter-card:
 最右侧 · 狸丸
 
 ::: {.event-record}
-狸丸在场时，主角问他怎么处理文治和斗次郎的争吵。读完自动登记「狸丸的秘密」的一项前置，并得 **+8 GP**。如果狸丸已经离开，点这里会看到空地点，0 GP，随后回地图。
+狸丸还在时，主角会问他怎么处理文治和斗次郎的争吵。第一次读完这段对话可得 **+8 GP**，并登记「狸丸的秘密」所需的 D12 拜访记录。如果他已经离开，大门前就没人了，进去后会回到地图，得 0 GP。
 :::
 
 ## 其他地点 {#other-locations}
@@ -99,13 +99,13 @@ twitter-card:
 ::: {#guardroom .choice-row data-lookup="工棚 熊手 左下 争吵"}
 [值班室]{.lookup-name} [+8 GP]{.gp-in}
 
-左下。主角与熊手聊文治和斗次郎的争执。
+左下 · 主角与熊手聊文治和斗次郎的争执。
 :::
 
 ::: {#materials .choice-row data-lookup="材料堆放处 右下 文治 斗次郎"}
 [材料存放处]{.lookup-name} [+8 GP]{.gp-in}
 
-右下。主角问文治是不是讨厌斗次郎，两人聊到该如何相处。
+右下 · 主角问文治是不是讨厌斗次郎，两人聊到该如何相处。
 :::
 :::
 
@@ -118,13 +118,13 @@ twitter-card:
 ::: {#site-upper .choice-row data-lookup="工地上层 中央偏上 没人"}
 [现场上层]{.lookup-name}
 
-中央偏上。没人，读完回地图。
+中央偏上 · 这里没人，读完就回到地图。
 :::
 
 ::: {#restroom .choice-row data-lookup="左下偏中 没人 空地点"}
 [厕所]{.lookup-name}
 
-左下偏中。没人，主角上完厕所就回来。
+左下偏中 · 这里没人，主角上完厕所就回到地图。
 :::
 :::
 
@@ -132,7 +132,7 @@ twitter-card:
 
 ## 选完后怎么补 {#revisit}
 
-- 有人地点读完会接下午工作，空地点会回地图。离开后可从[时间线的「从午休开始」](../mechanics/timeline.md#back-to-d12)回补。
+- 平常午休时，去没人的地方会回到地图，和人聊完则直接开始下午的工作。想再逛别处，可点[时间线的「从午休开始」](../mechanics/timeline.md#back-to-d12)。
 - 解锁[「无限午休功能」](../mechanics/gp.md#features)后，读完可回地图继续选，结束时点右侧箭头。已登记的成就和图库回放会保留。
 
 ::: {.day-pager .day-pager-footer aria-label="页尾切换午休" role="navigation"}

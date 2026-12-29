@@ -53,7 +53,7 @@ twitter-card:
 </nav>
 ```
 
-时间线选「从午休开始」。地点奖读完才领，和各道题的 GP 分开计算。
+时间线选「从午休开始」。地点奖和每道题的 GP 分开算，要读完该处的剧情才能领。在材料存放处选「离开」会直接回到地图。
 
 ## [现场下层]{.lookup-name} {#site-lower data-lookup="工地下层 偏右下 斗次郎 上半身"}
 
@@ -71,7 +71,7 @@ twitter-card:
 ::: {#deny-watching .choice-row data-lookup=""}
 [没看]{.lookup-name} [+4 GP]{.gp-in}
 
-否认在看。之后也会出现下一问。
+主角否认在看，斗次郎还是会接着问。
 :::
 :::
 
@@ -93,7 +93,7 @@ twitter-card:
 ::: {#tease-about-arousal .choice-row data-lookup="直接勃起"}
 [会勃起]{.lookup-name} [−8 GP]{.gp-out}
 
-主角直说自己的反应，斗次郎让他去跟文治说。付费只增加对白，三项都能领地点奖。
+主角直说自己的反应，斗次郎让他去跟文治说。花 GP 只会多出这段对白，三个回答都能领地点奖。
 :::
 :::
 
@@ -119,7 +119,7 @@ twitter-card:
 ::: {#mention-wet-dream .choice-row data-lookup="熊手偶尔会梦遗"}
 [熊手偶尔梦遗]{.lookup-name} [−8 GP]{.gp-out}
 
-主角说起另一件私事，笹吉接着开玩笑。这笔 GP 解锁额外对白，三项都能领地点奖。
+主角说起另一件私事，笹吉接着开玩笑。花 GP 能多听这段对白，三个回答都能领地点奖。
 :::
 :::
 
@@ -139,7 +139,7 @@ twitter-card:
 ::: {#avoid-meeting-beastfolk .choice-row data-lookup="不想和兽人打交道"}
 [不想跟兽人来往]{.lookup-name} [+4 GP]{.gp-in}
 
-监督认可主角保持距离的打算。这项只改对白，后面照样能选各角色。
+监督赞成主角和兽人保持距离，这个回答不影响以后选择同行人。
 :::
 :::
 
@@ -155,7 +155,7 @@ twitter-card:
 ::: {#accept-kitanomon .choice-row data-lookup="含住北野门的性器 #1591 在厕所里被北野门深度口交了 CG 图库"}
 [含北野门]{.lookup-name} [−40 GP]{.gp-out}
 
-进入成人 CG。读到成就「[在厕所被北野门左卫门深喉](../collectibles/achievements.md#a1591){.achievement-ref}」登记可开放[图库回放](../collectibles/gallery.md#replay-d16-kitanomon){.gallery-ref}，也计入北野门左卫门的标题立绘。之后读到收尾再领地点奖。
+这段有成人 CG，拿到成就「[在厕所被北野门左卫门深喉](../collectibles/achievements.md#a1591){.achievement-ref}」时就能解锁[图库回放](../collectibles/gallery.md#replay-d16-kitanomon){.gallery-ref}，继续读完再领地点奖。这项成就也计入北野门左卫门标题立绘的解锁条件。
 :::
 
 ::: {#decline-kitanomon .choice-row data-lookup=""}
@@ -170,7 +170,7 @@ twitter-card:
 最右侧 · 狸丸
 
 ::: {.event-record}
-狸丸在场时，主角和他聊种田、需不需要人帮忙。读完自动登记「狸丸的秘密」的一项前置，并得 **+8 GP**。如果狸丸已经离开，这里是空地点，0 GP，随后回地图。
+狸丸还在时，主角会和他聊起种田的事，问他需不需要帮忙。第一次读完这段对话可得 **+8 GP**，并登记「狸丸的秘密」所需的 D16 拜访记录。如果他已经离开，大门前就没人了，进去后会回到地图，得 0 GP。
 :::
 
 ## [材料存放处]{.lookup-name} {#materials data-lookup="材料堆放处 右下 文治 #1592 CG 图库 回地图"}
@@ -183,13 +183,13 @@ twitter-card:
 ::: {#look-in-yard .choice-row data-lookup="悄悄去偷看 #1592 目击了文治在工地角落里打手冲 CG 图库"}
 [偷偷去看]{.lookup-name} [−36 GP]{.gp-out}
 
-进入成人 CG。文治离开后自动登记成就「[目击了在现场阴影处自慰的文治](../collectibles/achievements.md#a1592){.achievement-ref}」，可开放[图库回放](../collectibles/gallery.md#replay-d16-bunji){.gallery-ref}，也计入文治标题立绘。再读到收尾领 +8 GP 地点奖。
+这段有成人 CG，文治离开后会自动拿到成就「[目击了在现场阴影处自慰的文治](../collectibles/achievements.md#a1592){.achievement-ref}」并解锁[图库回放](../collectibles/gallery.md#replay-d16-bunji){.gallery-ref}，继续读完就能领到 +8 GP 地点奖。这项成就也计入文治标题立绘的解锁条件。
 :::
 
 ::: {#leave-yard .choice-row data-lookup="离开这里"}
 [离开]{.lookup-name} [+4 GP]{.gp-in}
 
-拿到这道题的 +4 GP 后回午休地图。此时地点仍未登记，+8 GP 可留到选「偷偷去看」时再领。
+首次选「离开」会拿到 +4 GP，随即回到午休地图，既不登记地点，也不发 +8 GP 地点奖。要补这两项，可以再来选「偷偷去看」。
 :::
 :::
 
@@ -201,15 +201,15 @@ twitter-card:
 ::: {#site-upper .event-record data-lookup="现场上层 工地上层 中央偏上 没人"}
 [现场上层]{.lookup-name}
 
-中央偏上。没人，登记地点后回地图。
+中央偏上 · 这里没人，登记地点后回到地图。
 :::
 
 </details>
 
 ## 选完后怎么补 {#revisit}
 
-- 平常的午休里，有人的场景读完会接下午工作。空地点和材料存放处的「离开」会回地图，仍可选别处。
-- 读完一个地点后，可从[时间线的「从午休开始」](../mechanics/timeline.md#back-to-d16)再进。解锁[「无限午休功能」](../mechanics/gp.md#features)后，可在同一轮继续选地点。
+- 平常午休时，和人聊完就会开始下午的工作。去没人的地方，或在材料存放处选「离开」，都能回到地图继续选。
+- 午休结束后，可以点[时间线的「从午休开始」](../mechanics/timeline.md#back-to-d16)再进来。解锁[「无限午休功能」](../mechanics/gp.md#features)后，和人聊完还能在同一次午休里继续逛。
 
 ::: {.day-pager .day-pager-footer aria-label="页尾切换午休" role="navigation"}
 [← D15](d15-lunch.md){.day-previous aria-label="上一个午休 D15"} [<span class="bi bi-calendar3" aria-hidden="true"></span> 午休日历](lunch-calendar.md){.day-directory} [D20 →](d20-lunch.md){.day-next aria-label="下一个午休 D20"}

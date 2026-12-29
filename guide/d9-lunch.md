@@ -58,7 +58,7 @@ twitter-card:
 </nav>
 ```
 
-时间线选「从午休开始」。有人地点各给 **+8 GP**，和选项奖分开算。付费选项按标价解锁，地点奖要读到该段收尾才到账。
+时间线选「从午休开始」。有人的地方各有 **+8 GP** 的地点奖，和选项奖分开算。想选付费项，要先按标价解锁，读完这一段才能领地点奖。
 
 ## [现场上层]{.lookup-name} {#site-upper data-lookup="工地上层 文治 标题立绘 CG 图库"}
 
@@ -76,11 +76,11 @@ twitter-card:
 ::: {#stay-with-bunji .choice-row data-lookup="和文治做些色色的事 #891 让鹞鹰撞见了正在给文治口交的现场"}
 [跟文治做色色的事]{.lookup-name} [−54 GP]{.gp-out}
 
-进入文治的付费场景，有 CG。读到鹞鹰离开后的收尾，登记成就「[让鹞鹰目击了文治被口交](../collectibles/achievements.md#a891){.achievement-ref}」，并解锁[图库回放](../collectibles/gallery.md#replay-d9-bunji){.gallery-ref}。
+文治的付费场景有 CG，等鹞鹰离开后再读完这段剧情，就能拿到成就「[让鹞鹰目击了文治被口交](../collectibles/achievements.md#a891){.achievement-ref}」并解锁[图库回放](../collectibles/gallery.md#replay-d9-bunji){.gallery-ref}。
 :::
 :::
 
-这项成就也计入文治的标题立绘累计条件。补完仍可从时间线去[看 D10 的洗澡分支](d10.md#bath)，两处分别解锁。
+这项成就也计入文治标题立绘的解锁条件。想从时间线去[看 D10 的洗澡分支](d10.md#bath)，不用先拿这项成就，两处可以分别解锁。
 
 ## [现场下层]{.lookup-name} {#site-lower data-lookup="工地下层 斗次郎 家庭 家人 弟弟"}
 
@@ -89,7 +89,7 @@ twitter-card:
 ::: {#family-achievement .event-record data-lookup="斗次郎 家庭 家庭状况 家庭情况 了解了斗次郎的家庭状况 #892"}
 [得知了斗次郎的家庭情况](../collectibles/achievements.md#a892){.achievement-ref .lookup-name}
 
-与斗次郎聊起父母和弟弟。整段没有选择，读到对话结束会自动登记这项成就，再发地点奖。
+和斗次郎聊起父母和弟弟时不用选回答，聊完就会自动拿到成就，随后再领地点奖。
 :::
 
 ## [值班室]{.lookup-name} {#guardroom data-lookup="工棚 北野门左卫门 CG 图库"}
@@ -102,13 +102,13 @@ twitter-card:
 ::: {#accept-kitanomon .choice-row data-lookup="和北野门互相抚弄性器 #893 让北野门在兜裆布里射了出来"}
 [跟北野门互相摸]{.lookup-name} [−32 GP]{.gp-out}
 
-进入付费场景，有 CG。读完登记成就「[让北野门左卫门在褌中射精](../collectibles/achievements.md#a893){.achievement-ref}」，解锁[图库回放](../collectibles/gallery.md#replay-d9-kitanomon){.gallery-ref}。
+看完这段付费 CG 可得成就「[让北野门左卫门在褌中射精](../collectibles/achievements.md#a893){.achievement-ref}」，同时解锁[图库回放](../collectibles/gallery.md#replay-d9-kitanomon){.gallery-ref}。
 :::
 
 ::: {#leave-guardroom .choice-row data-lookup="离开这里"}
 [离开]{.lookup-name} [+4 GP]{.gp-in}
 
-拒绝提议并离开值班室。读到收尾仍会发地点奖。
+主角拒绝后离开值班室，读完这段仍能领到地点奖。
 :::
 :::
 
@@ -128,23 +128,23 @@ twitter-card:
 ::: {#ask-about-shape .choice-row data-lookup="性器的形状 #894 瞻仰了鹞鹰的那根肉棒"}
 [性器形状]{.lookup-name} [−16 GP]{.gp-out}
 
-鹞鹰展示给主角看，读到末尾登记成就「[观看了鹞鹰的鸡巴](../collectibles/achievements.md#a894){.achievement-ref}」。这段用立绘演出。
+鹞鹰向主角展示时会出现立绘，读完这段可得成就「[观看了鹞鹰的鸡巴](../collectibles/achievements.md#a894){.achievement-ref}」。
 :::
 :::
 
-两项各有一段收尾，都用同一笔地点奖。回来看另一项时，已经领过的 **+8 GP** 不会再给。
+两种回答的结尾不同，但共用一笔地点奖。回来补选时，已经领过的 **+8 GP** 不会再发。
 
 ## [事务所]{.lookup-name} {#office data-lookup="办公室 监督 交往 兽迷"}
 
 左侧靠边 · 监督 · 地点奖 **+8 GP**
 
-监督和主角聊交往对象及兽迷的话题。读完即登记地点。
+监督和主角聊起交往对象和兽迷，聊完就会登记地点。
 
 ## [大门前]{.lookup-name} {#gate data-lookup="最右侧 狸丸 狸丸的秘密 #856 番外前置"}
 
 最右侧 · 狸丸
 
-狸丸在场时，和他聊为什么做保安。读完自动登记「狸丸的秘密」的一项前置，并得 **+8 GP**。如果狸丸已经离开，点这里会看到空地点，0 GP，随后回地图。
+狸丸还在时，主角会问他为什么做保安。第一次读完这段对话可得 **+8 GP**，并登记「狸丸的秘密」所需的 D9 拜访记录。如果他已经离开，大门前就没人了，进去后会回到地图，得 0 GP。
 
 ## [材料存放处]{.lookup-name} {#materials data-lookup="材料堆放处 右下 熊手 兽人的誓言 斗次郎"}
 
@@ -154,7 +154,7 @@ twitter-card:
 
 ## 选完后怎么补 {#revisit}
 
-- 有人地点读完会接下午工作。要换地点或补另一项，从[时间线的「从午休开始」](../mechanics/timeline.md#back-to-d9)再进。
+- 平常午休时，和人聊完就会开始下午的工作。想换地点或补选另一项，可点[时间线的「从午休开始」](../mechanics/timeline.md#back-to-d9)。
 - 解锁[「无限午休功能」](../mechanics/gp.md#features)后，读完可回地图继续选，结束时点右侧箭头。已取得的成就和图库回放会保留。
 
 ::: {.day-pager .day-pager-footer aria-label="页尾切换午休" role="navigation"}

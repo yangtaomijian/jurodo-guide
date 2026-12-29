@@ -58,7 +58,7 @@ twitter-card:
 </nav>
 ```
 
-时间线选「从午休开始」。游戏地图主要靠图标辨认，**左侧小楼下方是值班室，上方是事务所**。看过一个地点后，地图上的头像或横杠只表示地点已登记。值班室的两个分支还要各走一次。
+在时间线上选「从午休开始」，按图标找地点。**左侧小楼下方是值班室，上方是事务所**。地图上的头像或横杠只表示地点已经登记，要收齐值班室的两项成就，还得把两个分支各走一次。
 
 ## [值班室]{.lookup-name} {#guardroom data-lookup="工棚 左下 左侧小楼 斗次郎 扳手腕 掰手腕 腕力 64 GP #2853 #2891 #2892"}
 
@@ -72,13 +72,13 @@ twitter-card:
 ::: {#arm-wrestle-tojiro .choice-row data-lookup="友好地扳手腕 #2891 和斗次郎友好地掰了手腕 扳手腕"}
 [友好地腕力]{.lookup-name} [+6 GP]{.gp-in}
 
-和斗次郎扳手腕。比赛会自动播出 CG，读到斗次郎劝主角认输，就会登记[「与斗次郎友好地比了腕力」](../collectibles/achievements.md#a2891){.achievement-ref}。
+和斗次郎扳手腕时会自动播放比赛 CG，读到斗次郎劝主角认输就能取得[「与斗次郎友好地比了腕力」](../collectibles/achievements.md#a2891){.achievement-ref}。
 :::
 
 ::: {#choose-intimacy-with-tojiro .choice-row data-lookup="#2892 和斗次郎愉快地做了爱"}
 [友好地做爱]{.lookup-name} [−64 GP]{.gp-out}
 
-直接进亲密分支，先有吻 CG，再接成人 CG。读到成就通知可收[「与斗次郎友好地做爱」](../collectibles/achievements.md#a2892){.achievement-ref}。
+进入亲密场景后，先看吻 CG，再看成人 CG，读到成就通知就能取得[「与斗次郎友好地做爱」](../collectibles/achievements.md#a2892){.achievement-ref}。
 :::
 :::
 
@@ -87,21 +87,21 @@ twitter-card:
 
 ::: {.day-route-content}
 
-两条回放都从进值班室的对话起播，到分岔时自动进入对应的场景。播完熊手和文治回来的对白后回到图库。
+两条回放都从进值班室时的对话开始，自动播放对应的分支。等熊手和文治回来，说完话就会返回图库。
 
 ::: {#arm-wrestling-cg .event-record data-lookup="#2891 和斗次郎友好地掰了手腕 比腕力 扳手腕 CG 图库"}
 [与斗次郎友好地比了腕力](../collectibles/achievements.md#a2891){.achievement-ref .lookup-name}
 
-扳手腕是剧情演出。斗次郎占上风，读完比赛会自动登记成就。继续读完同事回来的段落可领地点奖。 [图库回放](../collectibles/gallery.md#replay-d29-arm-wrestling){.gallery-ref}
+扳手腕不用操作，斗次郎会占上风，比赛结束后自动取得成就。等同事回来，读完对话还可以领地点奖。 [图库回放](../collectibles/gallery.md#replay-d29-arm-wrestling){.gallery-ref}
 :::
 
 ::: {#tojiro-intimacy-cg .event-record data-lookup="#2892 和斗次郎愉快地做了爱 64 GP CG 图库 标题立绘"}
 [与斗次郎友好地做爱](../collectibles/achievements.md#a2892){.achievement-ref .lookup-name}
 
-「友好地做爱」的成就在成人 CG 之后、同事进门之前登记，也计入斗次郎的标题立绘。继续读到离开可领地点奖。 [图库回放](../collectibles/gallery.md#replay-d29-tojiro-intimacy){.gallery-ref}
+看过成人 CG、同事还没进门时就能取得「友好地做爱」的成就，也计入斗次郎的标题立绘。继续读到离开值班室才能领地点奖。 [图库回放](../collectibles/gallery.md#replay-d29-tojiro-intimacy){.gallery-ref}
 :::
 
-两项成就可以共存。用时间线再进值班室，或开启无限午休后重进，选另一项即可。值班室地点奖两项合计只发一笔 **+8 GP**。
+两项成就可以同时保留。用时间线再进一次值班室，或开启无限午休后重进，选另一个答案即可。两条路线共用一笔 **+8 GP** 地点奖。
 
 :::
 
@@ -111,7 +111,7 @@ twitter-card:
 
 中间偏上 · 文治、熊手 · 地点奖 **+8 GP**
 
-熊手教文治做工、带班。读完对话即可登记地点。
+熊手教文治怎样做工、带班，读完对话即可登记地点。
 
 ## [现场下层]{.lookup-name} {#site-lower data-lookup="工地下层 偏右下 空地点 #2852"}
 
@@ -123,7 +123,7 @@ twitter-card:
 
 左侧小楼上方 · 监督 · 地点奖 **+8 GP**
 
-自动接上[祭典前咖啡店](d28.md#outing)的话题。监督和主角聊他的经历与兽人同事，读完登记地点。
+监督接着[祭典前咖啡店](d28.md#outing)的话题，和主角聊自己的经历与兽人同事，读完即登记地点。
 
 ## [厕所]{.lookup-name} {#restroom data-lookup="左下偏中 没人 空地点 #2855"}
 
@@ -138,10 +138,10 @@ twitter-card:
 ::: {#tanukimaru-visit .event-record data-lookup="#2856 狸丸的秘密 拜访 番外 D27 D30 厕所"}
 [狸丸谈兽神祭与游戏]{.lookup-name}
 
-狸丸仍在时，会聊兽神祭和二次元。把对白读完，登记 **#2856**，计入「狸丸的秘密」。前一次是 [D27 大门前](d27-lunch.md#gate)，最后一次要去 [D30 厕所](d30-lunch.md#restroom)。
+趁狸丸还在，听他聊完兽神祭和二次元，就会登记 **#2856**，计入「狸丸的秘密」。前一次拜访在 [D27 大门前](d27-lunch.md#gate)，最后一次要去 [D30 厕所](d30-lunch.md#restroom)。
 :::
 
-狸丸已消失时，大门前显示没人，直接回地图。这一趟没有拜访记录或地点奖。
+如果狸丸已经消失，大门前就没人了，游戏会直接返回地图，既不登记拜访也不发地点奖。
 
 ## [材料存放处]{.lookup-name} {#materials data-lookup="材料堆放处 右下 没人 空地点 #2857"}
 
@@ -151,8 +151,8 @@ twitter-card:
 
 ## 选完后怎么补 {#revisit}
 
-- 普通午休看完一处有人的剧情会进下午。空地点可以登记后再选别处。用时间线的[「从午休开始」](../mechanics/timeline.md#back-to-d29)回补。
-- 解锁[「无限午休功能」](../mechanics/gp.md#features)后，同一轮可逛多处，也可两次进值班室收齐两个分支。狸丸在场时地点奖合计 **+32 GP**，他已消失时合计 **+24 GP**。逛完点「午休结束」。
+- 普通午休看完一处有人的剧情就会进入下午。可以先去现场下层、厕所和材料存放处登记，再去有人处。狸丸消失后，去大门前只能返回地图。要回地图补收，在时间线上选[「从午休开始」](../mechanics/timeline.md#back-to-d29)。
+- 解锁[「无限午休功能」](../mechanics/gp.md#features)后，同一轮可逛多处，也可两次进值班室收齐两个分支。每处地点奖只发一次，狸丸在场时合计 **+32 GP**，他已消失时合计 **+24 GP**。逛完点「午休结束」。
 
 ::: {.day-pager .day-pager-footer aria-label="页尾切换午休" role="navigation"}
 [← D27](d27-lunch.md){.day-previous aria-label="上一个午休 D27"} [<span class="bi bi-calendar3" aria-hidden="true"></span> 午休日历](lunch-calendar.md){.day-directory} [D30 →](d30-lunch.md){.day-next aria-label="下一个午休 D30"}
