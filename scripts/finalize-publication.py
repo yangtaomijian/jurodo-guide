@@ -70,6 +70,10 @@ assert '#jd-discussion-hub' not in discussion[editor:footer] + discussion[badge_
 (assets / 'jd-discussion-list.css').write_text(discussion[:article] + discussion[shared:])
 (assets / 'jd-discussion-index.css').write_text(discussion[:article] + discussion[shared:editor] + discussion[footer:badge_picker] + discussion[pixels:])
 critical = discussion[:article] + next(line for line in discussion.splitlines() if line.startswith('.jd-discussions-entry {'))
+# The publication footer also appears on pages that never request comments.
+# Keep it available from first paint without fetching the editor stylesheet.
+critical += discussion[footer:discussion.index('/* Optional player badges.', footer)]
+
 
 versions = {}
 for source in assets.rglob('*'):

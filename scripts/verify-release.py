@@ -167,6 +167,9 @@ for p,h in pages.items():
         if (f'data-discussion-href="{sheet}"' not in t or 'id="jd-comment-layout"' not in t
                 or 'sheet.href = sheet.dataset.discussionHref' not in t):
             errors.append(f'invalid lazy discussion stylesheet: {relative}')
+        layout = re.search(r'<style id="jd-comment-layout">(.*?)</style>', t, re.S)
+        if not layout or '.jd-publication-footer-links {' not in layout[1]:
+            errors.append(f'missing initial footer layout: {relative}')
     if p == timeline:
         required.extend(['save-data.js','save-core.js','save-targets.js','completion-progress.js','completion-progress.css'])
     if p == OUT/'index.html':
