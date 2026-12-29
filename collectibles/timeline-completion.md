@@ -36,7 +36,7 @@ toc: false
 </div>
 <div class="cp-line" id="cp-receipt" hidden><span id="cp-notice" role="status"></span><button type="button" id="cp-undo">撤销</button></div>
 <details id="cp-backup"><summary>备份与恢复进度</summary>
-<div>勾选备份包含勾选和 D14 设置。完整备份还包含逐项明细，可换设备恢复。两种备份都不含游戏存档。</div>
+<div>勾选备份保留勾选记录和 D14 设置，完整备份还包含逐项明细，可换设备恢复。两种备份都不含游戏存档。</div>
 <div class="cp-line"><button type="button" id="cp-export">导出勾选 (.json)</button><button type="button" id="cp-full-export" hidden>导出完整备份 (.json)</button><button type="button" id="cp-import">恢复备份 (.json)</button><button id="cp-reset" type="button" disabled>重置进度</button></div>
 <div id="cp-history" hidden><span id="cp-history-note"></span> <button type="button" id="cp-recover">预览恢复</button></div>
 <div id="cp-confirm" class="cp-line" hidden><strong>清空全部日期的勾选记录？</strong><button type="button" id="cp-cancel">取消</button><button type="button" id="cp-clear">确认清空</button></div>
@@ -50,12 +50,12 @@ toc: false
 <div class="finder-scope"><label for="completion-find-week">周次</label><select id="completion-find-week"><option value="">全部</option><option value="1">第 1 周</option><option value="2">第 2 周</option><option value="3">第 3 周</option><option value="4">第 4 周</option><option value="5">第 5 周</option></select><label for="completion-find-day">日期</label><select id="completion-find-day" disabled><option value="">全部日期</option></select><button type="submit">查找</button><button type="button" id="completion-find-reset">清空</button></div>
 </form>
 <div class="finder-shortcuts" aria-label="常用查找"><span>常查：</span><button type="button" data-find="D18 98%">D18 98%</button><button type="button" data-find="狸丸">狸丸拜访</button><button type="button" data-find="D14">D14 条件</button><button type="button" data-find="剧情缩短">剧情缩短</button></div>
-<p id="completion-find-status" role="status" aria-live="polite">选周次后可细选日期，也可直接输入关键词。</p>
+<p id="completion-find-status" role="status" aria-live="polite"></p>
 <ul id="completion-find-results" hidden></ul>
 </section>
 ```
 
-展开周次，选好日期，再打开「按入口核对」。清单按组勾选，每核对完一组就勾一次。要看游戏里的实际完成度，请回到时间线查看。
+清单按组统计已核对的进度，实际完成度以游戏时间线显示的百分比为准。
 
 ::: {#completion-days data-page-lookup="时间线100% 时间线100%补收 日期完成度全收集 怎么到100% 百分比补收 漏选项 补漏清单 100% 完成度 补收 补漏 缺漏 时间线全收集 时间线完成度"}
 

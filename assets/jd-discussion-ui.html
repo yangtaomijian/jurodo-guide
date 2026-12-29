@@ -1350,9 +1350,9 @@
   function categoryPrompt() {
     if (!compact || state.activeTarget !== 'root') return;
     bodyInput.placeholder = characters && (!category.value || category.value === 'story')
-      ? '哪段对话让你对某个角色有了新的看法？' : category.value === 'story' ? '分享你的发现吧。同一话题可以回复原留言继续补充。' :
-      category.value === 'help' ? '卡在哪一天、哪个选项？写下游戏版本和试过的方法，方便大家帮你。' :
-      '欢迎提问、补充攻略或分享感想。同一话题可回复原留言。';
+      ? '哪段对话让你对某个角色有了新的看法？' : category.value === 'story' ? '想聊哪段剧情？' :
+      category.value === 'help' ? '卡在哪一天、哪个选项？用的是哪个版本，试过哪些方法？' :
+      '提问、补充攻略或分享感想…';
   }
   if (writeEnabled) composerHost.append(form);
 
@@ -1550,10 +1550,10 @@
     if (spoiler.selectedOptions[0]?.disabled) spoiler.value = minimum;
     updateNote();
     bodyInput.placeholder = supportsLabels
-      ? (target === 'root' ? '欢迎提问、补充攻略或分享感想。同一话题可回复原留言。' : '写下你的回复…')
+      ? (target === 'root' ? '提问、补充攻略或分享感想…' : '写下你的回复…')
       : target === 'root'
-      ? '欢迎提问、补充攻略或分享感想。同一话题可回复原留言，剧透请先注明范围。'
-      : '写下你的回复。涉及后续剧情时，请先注明剧透范围。';
+      ? '提问、补充攻略或分享感想，涉及剧透请注明范围。'
+      : '回复中如有剧透，请注明范围。';
     categoryPrompt();
     nickname.sync(draft?.name); bodyInput.value = draft?.body ?? ''; bodyInput.fx.restore(draft);
     badges?.restore(draft?.badgeChoice);

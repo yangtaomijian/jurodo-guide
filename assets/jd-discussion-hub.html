@@ -457,9 +457,9 @@
       pages++;cursor=next;render();el('more').hidden=!cursor;
       el('state').textContent=entries.size?'':unanswered?'当前筛选范围内没有待解答的求助。':words.empty;
       if(query)el('state').textContent=cursor&&!page.length?
-        '还有更早的发言未查完。点击「继续查找」查看下一批。':entries.size?
+        '还有更早的发言未查完。':entries.size?
         (cursor?'已找到 ':'找到 ')+entries.size+' 条发言'+(query.safe?' · 已排除剧透标记':' · 剧透内容默认隐藏'):
-        '没有找到匹配的发言。试试减少关键词或放宽筛选。';
+        '没有符合条件的发言';
       if(!entries.size&&!cursor&&query?.author&&!query.q){
         el('state').textContent='当前筛选下，没有昵称包含「'+query.author+'」的发言。';
         el('state').append(retryBody);

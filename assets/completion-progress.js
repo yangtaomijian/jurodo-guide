@@ -239,7 +239,7 @@
     itemReport.append(track);
     if(!state.full&&extraCount!==null)itemReport.append(make('span','cp-item-hint','D14 文治出行 '+extraCount+' / 5 项，切换到「完整剧情」可计入。'));
     if(skipped)itemReport.append(make('span','cp-item-hint','待确认日期不参与统计，标注「上次」的明细仅供参考。'));
-    itemReport.append(make('span','cp-item-hint','点「还缺」看明细（含剧透）。补收后请保存游戏，再同步。'));
+    itemReport.append(make('span','cp-item-hint','「还缺」里的明细含剧透，补收后记得先在游戏里保存再同步。'));
   }
 
   function labelFor(day) {
@@ -462,12 +462,12 @@
     const {add,remove,skip,itemChange,next}=plan;
     const changed=add.length+remove.length, current=!changed&&!itemChange;
     const count=plan.collected;
-    if(skip.length===dates.length)return error('所有日期都待确认。请回到游戏时间线，重新保存后再试。');
+    if(skip.length===dates.length)return error('所有日期都待确认，请回到游戏时间线重新保存后再试。');
     byId('cp-kind').textContent='游戏存档 · 已收集 '+count+' 项 · '+(state.full?'完整剧情':'原版中文');
-    preview.textContent='按 1.3.1 清单核对。修改版的结果可能不准确。'+(current?'清单已是最新。':
-      '同步逐项明细。'+(add.length?'自动勾选 '+add.length+' 组，':'')+
+    preview.textContent='清单以 1.3.1 为准，修改版的结果可能不准确。'+(current?'清单已是最新。':
+      '同步逐项明细时，'+(add.length?'自动勾选 '+add.length+' 组，':'')+
       (remove.length?'取消 '+remove.length+' 组勾选。':'保留原有勾选。'))+
-      deltaText(state,next)+(skip.length?' '+skip.join('、')+' 待确认。保留勾选。':'');
+      deltaText(state,next)+(skip.length?' '+skip.join('、')+' 的记录待确认，保留原有勾选。':'');
     byId('cp-exact-wrap').hidden=!conflicts;
     byId('cp-exact-caption').textContent='以存档为准，取消 '+conflicts+' 个未收齐组的勾选';
     changes.hidden=!changed;
@@ -501,7 +501,7 @@
     transfer.focus({preventScroll:true});
     transfer.scrollIntoView({block:'center'});
     if(n!==1)return error('请一次选择一个文件。游戏存档只需要 file1.rmmzsave。');
-    if(!saved)return error('当前浏览器无法保存进度。请先允许本地存储。');
+    if(!saved)return error('浏览器需要允许本地存储才能保存进度。');
     try{baseRaw=progressRaw(valid);if(baseRaw!==currentRaw){changedElsewhere();return}}catch{return error('无法读取当前进度。')}
     if(/\.json$/i.test(source.name)){
       try{
@@ -514,7 +514,7 @@
       }catch{if(ticket===readId)error('备份格式或内容不完整。请使用本站导出的勾选备份或完整备份 (.json)。游戏进度请选 file1.rmmzsave。')}
       return;
     }
-    if(broken)return error('请先在下方恢复本地进度。也可以去存档体检页查看缺项。');
+    if(broken)return error('请先恢复本地进度，若只想查看缺项，也可直接用存档体检。');
     try{
       if(/\.rpgsave$/i.test(source.name))throw Error('mv');
       if(!/\.rmmzsave$/i.test(source.name))throw Error('name');

@@ -10,6 +10,12 @@ include-after-body:
 
 ## 搜索与补收 {#collection-updates .update-group}
 
+### 查找结果和存档同步提示更简洁了 {#collection-checks}
+
+<time datetime="2026-12-30">2026 年 12 月 30 日</time>
+
+在[成就](collectibles/achievements.md)、[图库](collectibles/gallery.md)和[时间线补收清单](collectibles/timeline-completion.md)里查找时，结果栏会显示匹配的数量，没找到时会另作提示。同步存档前的提示也写明了哪些组会自动勾选，哪些手动勾选会被取消。
+
 ### 站内搜索可以直接问「时间线怎么解锁」了 {#guide-questions}
 
 <time datetime="2026-12-27">2026 年 12 月 27 日</time>

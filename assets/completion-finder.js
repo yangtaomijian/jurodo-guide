@@ -95,11 +95,11 @@
   list.classList.toggle('finder-count',!!request);
   const tokens=request ? [request.day.toLowerCase()] : q.replace(/第?0*(\d+)天/g,'d$1').replace(/^d0+(\d+)/,'d$1').split(' ').filter(Boolean);
   list.replaceChildren();
-  if(!q&&!day&&!week.value){list.hidden=true;status.textContent='选周次后可细选日期，也可直接输入关键词。';return;}
+  if(!q&&!day&&!week.value){list.hidden=true;status.textContent='';return;}
   const hits=days.filter(d=>!d.el.hidden&&(!week.value||Math.ceil(Number(d.day.slice(1))/7)===Number(week.value))&&(!day||d.day===day)&&tokens.every(t=>matches(d,t)));
-  status.textContent=hits.length?'找到 '+hits.length+' 个日期，点击查看对应清单。':'没有匹配条目。可换用角色名、地点或较短的关键词。';
+  status.textContent=hits.length?'找到 '+hits.length+' 个日期':'没有符合条件的日期';
   if(!hits.length&&document.getElementById('cp-only')?.checked){
-   status.textContent='当前缺项中没有匹配日期。取消「只看缺项」可查全部日期。';
+   status.textContent='缺项中没有匹配的日期，取消「只看缺项」可查全部日期。';
    list.hidden=true;return;
   }
   if(request){

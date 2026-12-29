@@ -33,7 +33,7 @@
         const snapshot=read(),undo=snapshot.state.syncUndo;
         if(!readCheckpoint(undo,valid))return;
         receipt=snapshot;
-        el('saved').textContent=snapshot.state.items?'已同步逐项进度和勾选。'+deltaText(undo.before,snapshot.state)+'下次修改前可撤销。':'上次仅同步了勾选。重新选择存档即可同步逐项进度。';
+        el('saved').textContent=snapshot.state.items?'已同步逐项进度和勾选。'+deltaText(undo.before,snapshot.state)+'下次修改前可撤销。':'上次只同步了勾选，重新选择存档可同步逐项进度。';
         el('revert').hidden=false;el('receipt').hidden=false;
       }catch{}
     }
@@ -50,12 +50,12 @@
       const current=!changed&&!itemChange&&base.state.full===goal;
       const total=plan.collected;
       el('sync-count').textContent='已收集 '+total+' 项 · '+plan.complete+' 组已收齐';
-      el('sync-rule').textContent=demo?'示例仅供体验。选择自己的存档后，就能把每一项带到清单里。':
+      el('sync-rule').textContent=demo?'示例进度不会同步到补收清单。':
         blocked?'所有日期都待确认，请重新保存后再试。':
         current?'补收清单已是最新。':
-        '同步后可在清单查看每一项。'+(add.length?'自动勾选 '+add.length+' 组，':'')+(remove.length?'取消 '+remove.length+' 组勾选。':'保留原有勾选。');
+        '同步逐项明细时，'+(add.length?'自动勾选 '+add.length+' 组，':'')+(remove.length?'取消 '+remove.length+' 组勾选。':'保留原有勾选。');
       el('diff').classList.toggle('remove',remove.length>0);
-      el('diff').textContent=(demo||blocked?'':(goal!==base.state.full?'同步后清单也将切换为「'+(goal?'完整剧情':'原版中文')+'」。':'')+deltaText(base.state,plan.next))+(remove.length?'这会取消手动勾选，操作前可展开查看。':'')+
+      el('diff').textContent=(demo||blocked?'':(goal!==base.state.full?'同步后清单也将切换为「'+(goal?'完整剧情':'原版中文')+'」。':'')+deltaText(base.state,plan.next))+(remove.length?'以上变动会取消手动勾选，确认前可核对明细。':'')+
         (!blocked&&skip.length?'待确认日期 '+skip.join('、')+' 保留勾选。':'');
       el('changes').hidden=!changed||demo;
       el('change-list').replaceChildren();

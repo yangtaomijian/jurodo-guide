@@ -1,9 +1,7 @@
 {
   "required": {
-    "assets/completion-finder.41ee525a8257.js": "41ee525a825759298f42d5f754a7e718dc206e4bce88ba33a69585f8d0c3ae53",
     "assets/guide-lookup.c49230e5e5ef.js": "c49230e5e5ef4f3bee7c9f1303055d86381806871f92fa324714396e1730f5d7",
     "assets/guide-lookup.f2309c4953f9.js": "f2309c4953f91168dd211186ac27057f9e685439cd01935ea82959083108e39d",
-    "assets/jd-discussion-hub.8e98c8065172.js": "8e98c80651729e1ed50c7606aeab6613eb79674d21aa029f55e4531a9efbef43",
     "assets/jd-discussion-list.c54428de90a6.css": "c54428de90a62b113db16efcb9874fc2cabcbeae1cfe7eb8e6f38568818b3b09",
     "assets/jd-discussion-list.css": "c54428de90a62b113db16efcb9874fc2cabcbeae1cfe7eb8e6f38568818b3b09",
     "assets/reader/access.570193572dea.css": "570193572deac13e74e337dde97e80f19fde523a999380a418b5876a7d59d0e3",
@@ -36,7 +34,10 @@
     "assets/reader/shelf.998da6fc12a1.js": "998da6fc12a16132c9114c474da1c2b84987c2edc2923f795c4a6fbaa4b8a934",
     "assets/reader/shelf.ed50c1072bf2.js": "ed50c1072bf2fe765cfae6a3dfa31e49b98762d260da9d9a2c5d3aa8913dde2e",
     "assets/reader/visits.ba52965a007e.css": "ba52965a007e81f7795f5268c555354ed97827cd0aac10427f9a9cac5f21a7b3",
-    "assets/reader/visits.d7c63a0903a4.js": "d7c63a0903a4ddcfec039cffb7eae3268a214917d024283239876feeec603b82"
+    "assets/reader/visits.038eaadb9161.js": "038eaadb916199c597e4e65c5cf9c7501891f602250f24e7a7efdd4b062fd5a8",
+    "assets/completion-finder.e2374d12121a.js": "e2374d12121aa2d1d0d6c678fe7353cb2d2bcf702e649c98494006f200977b39",
+    "assets/jd-discussion-article.9d6ae66ea037.js": "9d6ae66ea0374e8d597bbb698617220b9dd3e1e6c564146842b5c1d0d887643c",
+    "assets/jd-discussion-hub.939a8173b978.js": "939a8173b97879be7ea1b024e5bf0ff44fcb8a6b5f118c861d57c56e7b5c758b"
   },
   "retained": {
     "assets/completion-finder.d6f607ced677.js": "d6f607ced677388cf97bbd813fbd08be2f4380d14aa1f57188146122c46c0241",
@@ -51,6 +52,10 @@
     "assets/jd-discussion.e86185d25559.css": "e86185d25559dddcf0b153659cab032493882446770f36f50b3a3503479f250a",
     "assets/jd-home.6a25ce28e0fe.js": "6a25ce28e0fe869bcab34f0f2bf0f61b53d9788a6f26ecdce341a025da126982",
     "assets/jd-home.ad3da1b04b90.css": "ad3da1b04b90e5f9e1cd1a44e06ee87f80d723af47813378664ddfdac04cce7a",
-    "assets/jd-mobile-shell.298aeed254f4.css": "298aeed254f4af6b8f5eaaf3ed2595c1084d05bf12fad35d6fa77ec397f50a35"
+    "assets/jd-mobile-shell.298aeed254f4.css": "298aeed254f4af6b8f5eaaf3ed2595c1084d05bf12fad35d6fa77ec397f50a35",
+    "assets/reader/visits.d7c63a0903a4.js": "d7c63a0903a4ddcfec039cffb7eae3268a214917d024283239876feeec603b82",
+    "assets/completion-finder.41ee525a8257.js": "41ee525a825759298f42d5f754a7e718dc206e4bce88ba33a69585f8d0c3ae53",
+    "assets/jd-discussion-article.e3ca5f99ed4a.js": "e3ca5f99ed4afc48e53116000b5ac098c1138ba2e8dfaa56486bf4f29a24e2de",
+    "assets/jd-discussion-hub.8e98c8065172.js": "8e98c80651729e1ed50c7606aeab6613eb79674d21aa029f55e4531a9efbef43"
   }
 }
