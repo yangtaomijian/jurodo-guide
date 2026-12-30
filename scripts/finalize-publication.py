@@ -67,7 +67,7 @@ badge_picker = discussion.index('#jd-public-discussion .jd-badge-row {', footer)
 pixels = discussion.index('/* Pixel badges,', badge_picker)
 assert '#jd-discussion-hub' not in discussion[editor:footer] + discussion[badge_picker:pixels]
 # Preserve the original sheet and its content-addressed URL for cached pages.
-(assets / 'jd-discussion-list.css').write_text(discussion[:article] + discussion[shared:])
+(assets / 'jd-discussion-list.css').write_bytes((Path(__file__).parent / 'compatible/assets/jd-discussion-list.css').read_bytes())
 (assets / 'jd-discussion-index.css').write_text(discussion[:article] + discussion[shared:editor] + discussion[footer:badge_picker] + discussion[pixels:])
 critical = discussion[:article] + next(line for line in discussion.splitlines() if line.startswith('.jd-discussions-entry {'))
 # The publication footer also appears on pages that never request comments.

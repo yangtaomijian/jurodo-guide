@@ -49,6 +49,12 @@ include-after-body:
 
 ## 讨论区 {#discussion-updates .update-group}
 
+### 角色徽章换上了像素头像 {#character-badges}
+
+<time datetime="2026-12-30">2026 年 12 月 30 日</time>
+
+新增了斑和狮子堂，现在共有 12 枚角色徽章。以前选过的徽章也会显示对应的头像和角色名，配色不变。
+
 ### 留言可以直接关联到攻略里的选项 {#discussion-source}
 
 <time datetime="2026-12-30">2026 年 12 月 30 日</time>

@@ -554,7 +554,7 @@ html.jd-hide-badges :is(#jd-public-discussion,#jd-discussion-hub) .jd-public-bad
 #jd-public-discussion .jd-badge-head {border-bottom:1px solid var(--jd-border);padding-bottom:.5rem}
 #jd-public-discussion .jd-badge-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));gap:.4rem}
 @container (min-width:40rem) {
-  #jd-public-discussion .jd-badge-options:has(> :nth-child(5)) {grid-template-columns:repeat(5,minmax(0,1fr))}
+  #jd-public-discussion .jd-badge-options:has(> :nth-child(5)) {grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 #jd-public-discussion :is(.jd-badge-option,.jd-badge-clear,.jd-badge-tone) {
   display:inline-flex;align-items:center;justify-content:center;gap:.42rem;
@@ -577,6 +577,7 @@ html.jd-hide-badges :is(#jd-public-discussion,#jd-discussion-hub) .jd-public-bad
   color:transparent;line-height:1;
 }
 #jd-public-discussion .jd-badge-tone[aria-pressed=true] i {color:white;outline:1px solid var(--accent);outline-offset:3px}
+#jd-public-discussion .jd-badge-tone[aria-pressed=true] i::before {content:"✓";font-family:system-ui!important}
 #jd-public-discussion .jd-badge-foot {margin-top:.6rem;border-top:1px solid var(--jd-border);padding-top:.65rem}
 #jd-public-discussion label.jd-badge-remember {font-size:.84rem;color:var(--jd-text-soft);font-weight:400;cursor:pointer;min-height:40px}
 #jd-public-discussion .jd-badge-remember input {width:1rem;height:1rem;accent-color:var(--jd-primary);margin:0}
@@ -597,7 +598,7 @@ html.jd-hide-badges :is(#jd-public-discussion,#jd-discussion-hub) .jd-public-bad
 :is(#jd-public-discussion,#jd-discussion-hub) [data-tone="orange"] {--ink:#a94409;--night:#ffb16c;--swatch:#d75b0e}
 .jd-pixel-face {
   width:24px;height:24px;display:inline-block;flex:none;image-rendering:pixelated;
-  background:url('./jd-pixel-badges.svg') no-repeat;background-size:500% 200%;
+  background:url('./characters.e4ab0d7ceaf9.svg') no-repeat;background-size:1200% 100%;
 }
 :is(#jd-public-discussion,#jd-discussion-hub) .jd-badge:has(.jd-pixel-face) {padding:1px .55rem 1px .18rem;gap:.28rem}
 #jd-public-discussion .jd-badge-option:has(.jd-pixel-face) {padding:.28rem;gap:.34rem}

@@ -30,7 +30,7 @@
     if (!window.__jdDiscussionRuntime.transport.community || index < 0) return icon(symbol);
     const face = element('span','jd-pixel-face');
     face.setAttribute('aria-hidden','true');
-    face.style.backgroundPosition = (index % 5 * 25) + '% ' + (index < 5 ? 0 : 100) + '%';
+    face.style.backgroundPosition = (100 * index / (Object.keys(catalog.characters).length - 1)) + '% 0';
     return face;
   }
   function chip(badge) {
@@ -72,7 +72,7 @@
     row.append(nameInput,toggle);
     const panel = element('fieldset','jd-badge-panel');
     panel.id = 'jd-badge-panel';
-    panel.setAttribute('aria-label','选择个人徽章');
+    panel.setAttribute('aria-label','选择徽章');
     row.after(panel);
     toggle.setAttribute('aria-controls',panel.id);
     function open(show) {
@@ -110,7 +110,7 @@
       }
       panel.append(element('div','jd-badge-caption',title),grid);
     }
-    group('喜欢的角色',catalog.characters);
+    group('角色徽章',catalog.characters);
     group('游玩偏好',catalog.interests);
     const palette = element('div','jd-badge-palette');
     palette.setAttribute('role','group');
