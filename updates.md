@@ -149,6 +149,12 @@ include-after-body:
 
 ## 攻略与版本 {#guide-versions .update-group}
 
+### D17 归省后的梦境与完成度 {#d17-dream}
+
+<time datetime="2026-12-31">2026 年 12 月 31 日</time>
+
+修正了[图库](collectibles/gallery.md#cg-d17-dream)里「从时间线补看」的标注。1.3.0 和 1.3.1 都会跳过[归省后的梦境](guide/d17.md#dream-memory)，母亲的四道题怎么答都不会触发这段剧情。[D17 的完成度](collectibles/timeline-completion.md#completion-d17)只算 10 个答案。
+
 ### [现场人员资料与人物关系]{#background-updates} {#character-profiles}
 
 <time datetime="2026-12-21">2026 年 12 月 21 日</time>

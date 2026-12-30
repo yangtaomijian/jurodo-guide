@@ -146,7 +146,7 @@ hide-description: true
 
 ## 回到 D17 {#back-to-d17}
 
-选择 **8月13日（三） · 归处**，再选「从归省开始」，可以补和母亲的问答。即使装了官方表现规制解除补丁，游戏也可能跳过之后的[梦境回忆](../guide/d17.md#dream-memory)，换答案不会改变结果。
+在 **8月13日（三） · 归处** 选「从归省开始」，可以补齐母亲的四道问答。1.3.0 和 1.3.1 都会跳过之后的[梦境回忆](../guide/d17.md#dream-memory)，换答案也看不到这段回忆。
 
 ::: {.guide-jumps}
 [从起床开始](../guide/d17.md#wakeup) [从归省开始](../guide/d17.md#homecoming) [从就寝开始](../guide/d17.md#bedtime)

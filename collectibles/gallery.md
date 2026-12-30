@@ -1235,16 +1235,16 @@ hide-description: true
 
 </details>
 
-<details id="cg-d17-dream" class="kt-read-more gallery-entry" data-day="D17" data-lookup="梦遗 梦境插画 归乡 #4980 CG 插图 从时间线补看">
-<summary><span class="lookup-name">归省后的梦境回忆</span> <small>D17 · 从时间线补看 · 条件显示</small></summary>
+<details id="cg-d17-dream" class="kt-read-more gallery-entry" data-day="D17" data-lookup="梦遗 梦境插画 归乡 #4980 CG 插图 归省 跳过">
+<summary><span class="lookup-name">归省后的梦境回忆</span> <small>D17 · 1.3.0 和 1.3.1 跳过</small></summary>
 
 ::: {.gallery-body}
 
-[D17 · 从归省开始](../guide/d17.md#dream-memory)
+[D17 · 归省](../guide/d17.md#dream-memory)
 
-和母亲聊完后，如果下一句就是主角睡醒时问的「嗯……现在几点……？」，说明游戏跳过了整段独白和梦境 CG。即使装了官方表现规制解除补丁，也可能遇到这种情况。
+在 1.3.0 和 1.3.1 中，即使装上官方表现规制解除补丁，游戏也会跳过主角回房后的独白和梦境 CG。
 
-**回看入口**　从时间线选「从归省开始」可以重看母子对话。母亲的四道题怎么答都不影响梦境是否出现，游戏跳过这段时，换个答案也补不出这组图。
+从时间线选「从归省开始」可以重看母子对话，四道题怎么答都不会触发梦境。其他版本能否看到这组图，目前还不确定。
 
 :::
 
