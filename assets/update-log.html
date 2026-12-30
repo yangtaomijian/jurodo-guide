@@ -71,6 +71,38 @@
   #quarto-document-content .update-group .update-meta { font-size: .8rem; }
   #quarto-document-content .update-group > details > summary { column-gap: .35rem; }
 }
+/* A single link per release on touch screens. Keep every original fragment. */
+.update-share-options { display: none; }
+@media (hover:none), (pointer:coarse), (max-width:767.98px) {
+  #quarto-document-content .update-share-options {
+    display: block; margin: 0 0 .45rem auto; min-height:44px;
+    padding:.3rem .5rem; background:none; border:0; color:var(--jd-read-link);
+    font-size:.88rem;
+  }
+  body.nav-fixed #quarto-content main#quarto-document-content:has(.update-share-options[aria-pressed="false"]) :is(p,h2).jd-share-unit {
+    padding-inline-end:0 !important;
+  }
+  #quarto-document-content:has(.update-share-options[aria-pressed="false"]) :is(p,h2) > button.jd-share-anchor {
+    display:none;
+  }
+  #quarto-document-content .update-group h3.jd-share-unit {min-height: 40px}
+  #quarto-document-content .update-group h3 > button.jd-share-anchor {width:40px;height:40px}
+  body.nav-fixed #quarto-content main#quarto-document-content .update-group h3.jd-share-unit {padding-inline-end:44px !important}
+}
+@media (hover:hover) and (pointer:fine) and (min-width:768px) {
+  #quarto-document-content .update-group :is(h2,h3):not(:hover,:focus-within) > button.jd-share-anchor {opacity:0}
+}
+
+@media screen {
+  html[data-gr-size=large] { --log-text-size:1.125rem; }
+  html[data-gr-size=larger] { --log-text-size:1.25rem; }
+  html[data-gr-size] #quarto-document-content .update-group :is(p:not(:has(time)),li) {
+    font-size:var(--log-text-size) !important; overflow-wrap:anywhere;
+  }
+  html[data-gr-spacing=loose] #quarto-document-content .update-group :is(p:not(:has(time)),li) {
+    line-height:2.05 !important;
+  }
+}
 </style>
 <script>
 (() => {
@@ -97,6 +129,30 @@
     details.append(summary, ...group.childNodes);
     group.append(details);
   }
+
+  // The log has no bookshelf, so offer paragraph links here directly.
+  document.addEventListener("DOMContentLoaded", () => {
+    const main = document.getElementById("quarto-document-content");
+    if (!main?.querySelector("p > .jd-share-anchor")) return;
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "update-share-options";
+    toggle.setAttribute("aria-pressed", "false");
+    toggle.textContent = "显示段落链接";
+    toggle.addEventListener("click", () => {
+      const show = toggle.getAttribute("aria-pressed") !== "true";
+      toggle.setAttribute("aria-pressed", String(show));
+      toggle.textContent = show ? "收起段落链接" : "显示段落链接";
+    });
+    main.querySelector(".update-group").before(toggle);
+  }, {once:true});
+
+  // Read the existing display preference without creating a history entry.
+  try {
+    const pref = JSON.parse(localStorage.getItem("carambi.display.v1.jd"));
+    if (["large","larger"].includes(pref?.size)) document.documentElement.dataset.grSize = pref.size;
+    if (pref?.spacing === "loose") document.documentElement.dataset.grSpacing = "loose";
+  } catch {}
 
   function revealTarget() {
     const target = document.getElementById(location.hash.slice(1));

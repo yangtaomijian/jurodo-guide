@@ -49,6 +49,33 @@ def theme(text):
 def homepage(root, file, page):
     page, n = re.subn(r'(href="assets/home-visual/worksite-[\w-]+-v13.webp" media="[^"]+" fetchpriority=")low"',r'\1high"',page)
     assert n == 2
+    # Quarto layers dark styles over the base. Its normal preference script
+    # runs after blocking stylesheets, so start the download earlier on dark
+    # visits only. Keep the original links for theme changes and the cascade.
+    dark, = re.findall(r'<link href="(site_libs/bootstrap/bootstrap-dark-[a-f0-9]+\.min\.css)"', page)
+    preload = """<script>
+{
+  let pref = null;
+  try { if (location.protocol !== 'file:') pref = localStorage.getItem('quarto-color-scheme'); } catch {}
+  if (pref === 'alternate' || (pref === null && matchMedia('(prefers-color-scheme: dark)').matches)) {
+    const style = document.createElement('link');
+    style.rel = 'preload';
+    style.as = 'style';
+    style.href = '%s';
+    document.head.append(style);
+  }
+}
+</script>""" % dark
+    assert page.count('</title>') == 1
+    page = page.replace('</title>', '</title>' + preload)
+
+    # These dependencies are only used at DOMContentLoaded or on interaction.
+    for src in ('clipboard/clipboard.min.js', 'quarto-html/popper.min.js',
+                'quarto-html/tippy.umd.min.js', 'bootstrap/bootstrap.min.js'):
+        tag = f'<script src="site_libs/{src}"></script>'
+        assert page.count(tag) == 1
+        page = page.replace(tag, f'<script defer src="site_libs/{src}"></script>')
+
     # Only syntax highlighting was still loading both themes here.
     page = re.sub(r'(<link href="[^"]*highlighting-dark-[^"]+" rel=")stylesheet"',r'\1disabled-stylesheet"',page)
     return theme(page)

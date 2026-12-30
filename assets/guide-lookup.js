@@ -23,14 +23,13 @@ if (themeToggle) {
     }
   };
   autoTheme.addEventListener("click", () => {
-    try {
-      if (window.__jdQuartoStorage.getItem(themePreference) === null) return;
-      window.__jdQuartoStorage.removeItem(themePreference);
-    } catch {
-      return;
+    const followsDark = matchMedia("(prefers-color-scheme: dark)").matches;
+    if (document.body.classList.contains("quarto-dark") !== followsDark) {
+      window.quartoToggleColorScheme();
     }
-    // Let Quarto refresh its saved and system color-scheme state together.
-    location.reload();
+    // Quarto saves manual toggles. Clear that override after applying the system palette.
+    window.__jdQuartoStorage.removeItem(themePreference);
+    syncTheme();
   });
   themeToggle.after(autoTheme);
   autoTheme.hidden = false;

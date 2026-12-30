@@ -121,6 +121,9 @@ for page in root.rglob('*.html'):
     text = resource.sub(version_link, text)
     text = text.replace('window.localStorage.getItem("quarto-color-scheme"', 'window.__jdQuartoStorage.getItem("quarto-color-scheme"')
     text = text.replace('window.localStorage.setItem("quarto-color-scheme"', 'window.__jdQuartoStorage.setItem("quarto-color-scheme"')
+    # System colors may have changed while a manual override was active.
+    text = text.replace('return storageValue != null ? storageValue : localAlternateSentinel;',
+                        "return storageValue ?? (queryPrefersDark.matches ? 'alternate' : 'default');")
     text = re.sub(r'data-guide-index="[^"]*"', f'data-guide-index="{index_version}"', text)
     relative = page.relative_to(root).as_posix()
     # This guide also accepts local files. Keep the normal discussion UI,
