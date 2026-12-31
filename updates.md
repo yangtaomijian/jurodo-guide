@@ -8,13 +8,33 @@ include-after-body:
 
 游戏补丁请到[《兽劳动》官网](https://www.untendo.com/jurodo)下载。
 
+## 人物资料 {#people-updates .update-group}
+
+### 兽劳动人物志 {#character-book}
+
+<time datetime="2026-12-31">2026 年 12 月 31 日</time>
+
+[人物志](background/profiles.html)收录了十二人的身世、性格和交情。读到文治如何照顾斗次郎时，也能翻到斗次郎那一页，看看他眼里的师兄。
+
+[人物对读](background/profiles.html#compare)整理了十九个话题。拿木工出师的标准来说，熊手师徒三人各有各的看法。三熊组合的往事以及狮子堂、斑和监督之间的交情也可以对照着读。
+
+后续剧情和结局默认折叠，开启「显示剧透」后当前浏览器会记住这个选择。人物志和攻略正文共用字号、行距和阅读进度条设置。
+
+原来的「人物资料」改名为[人物一览](background/characters.md)，年龄、工龄和血型仍可在表里查到。文治比斗次郎早几年入行，D4 的进场表和 D12 的对白有出入，[师徒三人的入行经历](background/characters.md#apprentices)里保留了两处说法。
+
+### [人物一览与人物关系]{#background-updates} {#character-profiles}
+
+<time datetime="2026-12-21">2026 年 12 月 21 日</time>
+
+- [人物一览](background/characters.md)最初收录在顶栏的「背景」菜单里，从 [D4 午休的事务所](guide/d4-lunch.md#office)也能查到十个人的年龄、工龄、血型和学历。
+- 斗次郎比文治大一岁，却是文治的师弟。人物页整理了[三人的入行经历](background/characters.md#apprentices)和[师徒、发小之间的关系](background/characters.md#relationships)，涉及后期剧情的段落默认折叠。
+- 搜「熊手年龄」「文治工龄」或「监督真名」，可以直接跳到对应那一行。
+
 ## 搜索与补收 {#collection-updates .update-group}
 
 ### 人物志与站内搜索 {#profile-search}
 
 <time datetime="2026-12-31">2026 年 12 月 31 日</time>
-
-[人物志](background/profiles.html)有了独立入口，原来的「小游戏」「人物一览」和「工地与建筑」移到了「参考」菜单。
 
 在人物志里也能搜索全站攻略了。搜「文治」时排在最前面的是他的人物资料，搜「D18 文治」则优先显示当天的攻略。
 
@@ -30,6 +50,18 @@ include-after-body:
 
 在[成就](collectibles/achievements.md)、[图库](collectibles/gallery.md)和[时间线补收清单](collectibles/timeline-completion.md)里查找时，结果栏会显示匹配的数量，没找到时会另作提示。同步存档前的提示也写明了哪些组会自动勾选，哪些手动勾选会被取消。
 
+### 繁体字、别名与近似词 {#search-matches}
+
+<time datetime="2026-12-29">2026 年 12 月 29 日</time>
+
+站内搜索支持繁体字和常用别名。结果按页面分组，可筛选页面或展开查看其他匹配位置。没有结果时可以试试推荐的近似词。
+
+### 网络不稳定时的搜索 {#loading-and-search}
+
+<time datetime="2026-12-27">2026 年 12 月 27 日</time>
+
+- 网络慢时，站顶搜索会显示加载提示，失败后可以点「重新搜索」，不用重输关键词。
+
 ### 站内搜索可以直接问「时间线怎么解锁」了 {#guide-questions}
 
 <time datetime="2026-12-27">2026 年 12 月 27 日</time>
@@ -44,7 +76,7 @@ include-after-body:
 - 在游戏时间线右上角保存后，打开[存档体检](./save-check/)，只需选择 `save` 文件夹里的 `file1.rmmzsave`。浏览器会在本机读取存档，不会上传或改写。
 - 也可以把存档拖到[补收清单](collectibles/timeline-completion.md#completion-progress)，先预览再同步。清单会自动勾选已收齐的组，默认保留原有勾选，选「以存档为准」才会取消未收齐组的勾选。两种方式都保留「待确认」日期的原有勾选，D14 的文治出行也只在开启「完整剧情」后才同步勾选状态。下次修改前可以撤销这次同步。
 - 展开「还缺」或「已收集」可看逐项明细，也可以选「只看缺项」。下次从首页点「继续补收」就能接着查。换设备前，可以在「备份与恢复进度」里导出勾选和 D14 设置。清单里已有逐项明细时，还能导出包含这些明细的完整备份。
-- 没有存档时，搜「D18 98%」也能查到还差几项，再手动核对。成就 [#1800](collectibles/achievements.md#a1800) 的日期归类已从 D19 更正为 D18。
+- 没有存档时，搜「D18 98%」也能查到还差几项，再手动核对。
 
 ### 时间线补收支持批量勾选和继续核对 {#timeline-progress}
 
@@ -55,11 +87,62 @@ include-after-body:
 - [D14](collectibles/timeline-completion.md#completion-d14-checklist) 默认按原版中文的 15 项核对，勾选「完整剧情」后再计入文治出行的 5 项。切换时会保留已有记录。
 - 同一浏览器会记住勾选进度，点「继续核对」可回到上次没核对完的日期。清除站点数据会清空记录，游戏完成度仍以游戏里的时间线为准。
 
+### 按周次查成就和图库 {#weekly-collections}
+
+<time datetime="2026-12-15">2026 年 12 月 15 日</time>
+
+[成就](collectibles/achievements.md)和[图库](collectibles/gallery.md)可以按周次跳转，选中的周次下方有一道线。
+
 ### [站内搜索支持繁体字]{#traditional-search} {#search-2026-12-08}
 
 <time datetime="2026-12-08">2026 年 12 月 8 日</time>
 
 站顶搜索支持繁体字，搜「釣魚」也能找到简体的「钓鱼」攻略。
+
+## 阅读与导航 {#layout-updates .update-group}
+
+### [人物志入口与参考菜单]{#jd-p-grhu3b} {#reference-menu}
+
+<time datetime="2026-12-31">2026 年 12 月 31 日</time>
+
+[人物志](background/profiles.html)有了独立入口，原来的「小游戏」「人物一览」和「工地与建筑」移到了「参考」菜单。
+
+### 收藏章节，下次接着读 {#reader-tools}
+
+<time datetime="2026-12-29">2026 年 12 月 29 日</time>
+
+- **书架**　可按标题或备注查找收藏，也能在手机上选一段攻略收藏或分享。复制链接时可以附上标题，设备支持系统分享时还可以直接选择应用。
+- **本机记录**　可查看未发草稿，也可以隐藏首页的「继续阅读」，隐藏后仍会记录阅读进度。
+- **换设备**　最近阅读、收藏和备注可以一起导出，备份不含草稿，时间线补收进度也要单独导出。在新设备上可先预览再导入，如需撤销，请在关闭面板或再次修改前操作。
+- **阅读设置**　手机上可以切换深浅模式或跟随系统。攻略页的字号和行距都可以调整，电脑上还能设置正文宽度。
+- **纠错**　用「反馈此处」私下联系维护者时，可选择是否附上段落位置。
+
+### 首页主图加载 {#home-image}
+
+<time datetime="2026-12-27">2026 年 12 月 27 日</time>
+
+[首页](index.md)会优先加载适合当前屏幕的主图。
+
+### 可以分享整页攻略、具体选项和留言 {#share-links}
+
+<time datetime="2026-12-26">2026 年 12 月 26 日</time>
+
+可以分享整页攻略，也可以把某个选项、段落或留言的链接直接发给朋友。
+
+### 午休日期与手套指针 {#lunch-and-weekly-collections}
+
+<time datetime="2026-12-15">2026 年 12 月 15 日</time>
+
+- 午休页也标出了日期，在 [D27 午休](guide/d27-lunch.md)里，可以逐行对照去哪里、能遇到谁、能拿多少 GP。
+- 工作手套指针移到链接或按钮上会伸出食指。在页脚关掉「作品风格指针」即可换回系统指针，浏览器会记住这个选择。
+
+### 每日攻略标出日期，选项与 GP 对齐 {#guide-layout}
+
+<time datetime="2026-12-14">2026 年 12 月 14 日</time>
+
+- 每日攻略开头加上了工地题图，各时段标题旁都标有日期编号。从搜索结果跳到 [D27 上午](guide/d27.md#morning)，也能一眼看出是哪一天。每个选项和对应的 GP 增减用点线连起来，方便逐项核对。
+- [《兽劳动》里的工地](background/construction.md)等背景文章重新排了小标题和段落，正文改用宋体。
+- 从 [GP 功能说明](mechanics/gp.md#unlock-timeline)的「时间线功能」可以直接查看[完成度显示条件](mechanics/timeline.md#percent)。
 
 ## 讨论区 {#discussion-updates .update-group}
 
@@ -120,60 +203,11 @@ include-after-body:
 - **发言与回复**　同一楼里的匿名访客各有编号，楼主另有标记。留言时可以插入表情和颜文字，也可以选一枚角色徽章。
 - **草稿与撤回**　草稿正文在当前浏览器保留 7 天。发表后 15 分钟内可以撤回自己的留言，其他人的回复仍会保留。
 
-## 阅读与分享 {#layout-updates .update-group}
-
-### 收藏章节，下次接着读 {#reader-tools}
-
-<time datetime="2026-12-29">2026 年 12 月 29 日</time>
-
-- **书架**　可按标题或备注查找收藏，也能在手机上选一段攻略收藏或分享。复制链接时可以附上标题，设备支持系统分享时还可以直接选择应用。
-- **本机记录**　可查看未发草稿，也可以隐藏首页的「继续阅读」，隐藏后仍会记录阅读进度。
-- **换设备**　最近阅读、收藏和备注可以一起导出，备份不含草稿，时间线补收进度也要单独导出。在新设备上可先预览再导入，如需撤销，请在关闭面板或再次修改前操作。
-- **阅读设置**　手机上可以切换深浅模式或跟随系统。攻略页的字号和行距都可以调整，电脑上还能设置正文宽度。
-- **站内搜索**　支持繁体字和常用别名。结果按页面分组，可筛选页面或展开查看其他匹配位置。没有结果时可以试试推荐的近似词。
-- **纠错**　用「反馈此处」私下联系维护者时，可选择是否附上段落位置。
-
-### 首页加载和网络不稳定时的搜索 {#loading-and-search}
-
-<time datetime="2026-12-27">2026 年 12 月 27 日</time>
-
-- [首页](index.md)会优先加载适合当前屏幕的主图。网络慢时，站顶搜索会显示加载提示，失败后可以点「重新搜索」，不用重输关键词。
-
-### 可以分享整页攻略、具体选项和留言 {#share-links}
-
-<time datetime="2026-12-26">2026 年 12 月 26 日</time>
-
-可以分享整页攻略，也可以把某个选项、段落或留言的链接直接发给朋友。
-
-### 午休日期签、周次定位与手套指针 {#lunch-and-weekly-collections}
-
-<time datetime="2026-12-15">2026 年 12 月 15 日</time>
-
-- 午休页也标出了日期，在 [D27 午休](guide/d27-lunch.md)里，可以逐行对照去哪里、能遇到谁、能拿多少 GP。
-- [成就](collectibles/achievements.md)和[图库](collectibles/gallery.md)可以按周次跳转，选中的周次下方有一道线。
-- 工作手套指针移到链接或按钮上会伸出食指。在页脚关掉「作品风格指针」即可换回系统指针，浏览器会记住这个选择。
-
-### 每日攻略标出日期，选项与 GP 对齐 {#guide-layout}
-
-<time datetime="2026-12-14">2026 年 12 月 14 日</time>
-
-- 每日攻略开头加上了工地题图，各时段标题旁都标有日期编号。从搜索结果跳到 [D27 上午](guide/d27.md#morning)，也能一眼看出是哪一天。每个选项和对应的 GP 增减用点线连起来，方便逐项核对。
-- [《兽劳动》里的工地](background/construction.md)等背景文章重新排了小标题和段落，正文改用宋体。
-- 从 [GP 功能说明](mechanics/gp.md#unlock-timeline)的「时间线功能」可以直接查看[完成度显示条件](mechanics/timeline.md#percent)。
-
 ## 攻略与版本 {#guide-versions .update-group}
 
-### 兽劳动人物志 {#character-book}
+### [D26 午休前的人名勘误]{#jd-p-txj07p} {#d26-name}
 
 <time datetime="2026-12-31">2026 年 12 月 31 日</time>
-
-[人物志](background/profiles.html)收录了十二人的身世、性格和交情。读到文治如何照顾斗次郎时，也能翻到斗次郎那一页，看看他眼里的师兄。
-
-[人物对读](background/profiles.html#compare)整理了十九个话题。拿木工出师的标准来说，熊手师徒三人各有各的看法。三熊组合的往事以及狮子堂、斑和监督之间的交情也可以对照着读。
-
-后续剧情和结局默认折叠，开启「显示剧透」后当前浏览器会记住这个选择。人物志和攻略正文共用字号、行距和阅读进度条设置。
-
-原来的「人物资料」改名为[人物一览](background/characters.md)，年龄、工龄和血型仍可在表里查到。文治比斗次郎早几年入行，D4 的进场表和 D12 的对白有出入，[师徒三人的入行经历](background/characters.md#apprentices)里保留了两处说法。
 
 更正了 [D26 午休前](guide/d26.md#before-lunch)的一处人名。主角去买午饭时遇到的是笹吉，原先误写成了斑。
 
@@ -183,13 +217,11 @@ include-after-body:
 
 修正了[图库](collectibles/gallery.md#cg-d17-dream)里「从时间线补看」的标注。1.3.0 和 1.3.1 都会跳过[归省后的梦境](guide/d17.md#dream-memory)，母亲的四道题怎么答都不会触发这段剧情。[D17 的完成度](collectibles/timeline-completion.md#completion-d17)只算 10 个答案。
 
-### [现场人员资料与人物关系]{#background-updates} {#character-profiles}
+### 成就 #1800 的日期勘误 {#achievement-1800-date}
 
-<time datetime="2026-12-21">2026 年 12 月 21 日</time>
+<time datetime="2026-12-27">2026 年 12 月 27 日</time>
 
-- 顶栏「背景」里新增了[人物资料](background/characters.md)，从 [D4 午休的事务所](guide/d4-lunch.md#office)也能查到十个人的年龄、工龄、血型和学历。
-- 斗次郎比文治大一岁，却是文治的师弟。人物页整理了[三人的入行经历](background/characters.md#apprentices)和[师徒、发小之间的关系](background/characters.md#relationships)，涉及后期剧情的段落默认折叠。
-- 搜「熊手年龄」「文治工龄」或「监督真名」，可以直接跳到对应那一行。
+成就 [#1800](collectibles/achievements.md#a1800) 的日期归类已从 D19 更正为 D18。
 
 ### D35 与 GP 功能说明补充「检测到分支」提示 {#branch-detection-notice}
 
