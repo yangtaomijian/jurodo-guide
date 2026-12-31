@@ -335,7 +335,7 @@ function scrollToPart(el){
 function picker(){
  $('directory-body').innerHTML='<div class="mini-cast">'+Object.keys(names).map(k=>'<button data-person="'+k+'" aria-pressed="'+(id===k)+'">'+portraits[k]+names[k]+'</button>').join('')+
   '</div><div class="outline">'+(book.querySelector('.outline')?.innerHTML||'')+'</div>'+
-  '<button class="jump" data-mode>切换到'+(id==='compare'?'人物资料':'人物对读')+' →</button>';
+  '<button class="jump" data-mode>'+(id==='compare'?'人物资料':'人物对读')+' →</button>';
  $('directory').showModal();
 }
 $('picker').onclick=picker;

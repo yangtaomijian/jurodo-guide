@@ -72,7 +72,7 @@
       const retry = document.createElement('button');
       retry.textContent = t('重试','Retry');
       retry.onclick = search;
-      note.replaceChildren(t('暂时无法加载搜索。','Search unavailable. '),retry);
+      note.replaceChildren(t('搜索暂时不可用 ','Search unavailable '),retry);
     } finally {
       if (current === version) clearTimeout(timer);
     }
