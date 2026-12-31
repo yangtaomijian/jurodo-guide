@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="《兽劳动》十二位人物的资料、交情与经历，附熊手师徒、三熊组合及狮子堂、斑与监督的十九则对读。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="nosnippet">
+  <title>兽劳动 · 人物志</title>
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/jd-profiles.css">
+  <script defer src="../assets/jd-profiles-data.js"></script>
+  <script defer src="../assets/jd-profiles.js"></script>
+</head>
+<body>
+<div id="reading-progress" role="progressbar" aria-label="阅读进度" aria-valuenow="0" hidden><span></span></div>
+<header>
+  <div class="mast">
+    <a class="brand" href="../" aria-label="返回兽劳动攻略首页"><img src="../assets/favicon.svg" width="34" height="34" alt="">兽劳动<span>人物志</span></a>
+    <button id="picker" aria-haspopup="dialog" aria-controls="directory"></button>
+    <div class="modes">
+      <button id="profiles" aria-pressed="true">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>人物资料
+      </button>
+      <button id="compare" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>人物对读
+      </button>
+    </div>
+    <div class="tools">
+      <a href="characters.html" class="roster">人物一览</a>
+      <button id="spoilers" role="switch" aria-checked="false">显示剧透<span></span></button>
+      <button class="icon" id="settings" aria-label="阅读设置" aria-controls="options" aria-haspopup="dialog" title="阅读设置">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 18h10m4 0h4M3 12h11m4 0h3"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+  <nav class="cast" aria-label="切换人物">
+    <button class="switch" id="bunji" data-id="bunji">文治</button>
+    <button class="switch" id="tojiro" data-id="tojiro">斗次郎</button>
+    <button class="switch" id="kumade" data-id="kumade">熊手</button>
+    <button class="switch" id="protagonist" data-id="protagonist">主角</button>
+    <button class="switch" id="yukinojo" data-id="yukinojo">雪之丞</button>
+    <button class="switch" id="tanukimaru" data-id="tanukimaru">狸丸</button>
+    <button class="switch" id="shishido" data-id="shishido">狮子堂</button>
+    <button class="switch" id="buchi" data-id="buchi">斑</button>
+    <button class="switch" id="anamori" data-id="anamori">监督</button>
+    <button class="switch" id="sasakichi" data-id="sasakichi">笹吉</button>
+    <button class="switch" id="kitanomon" data-id="kitanomon">北野门</button>
+    <button class="switch" id="tobitaka" data-id="tobitaka">鹞鹰</button>
+  </nav>
+<main id="book"></main>
+<dialog id="notice" aria-labelledby="warning">
+  <h2 id="warning">显示全部剧透？</h2>
+  <p>人物资料和对读会直接显示后续剧情、番外和结局。此设置保存在当前浏览器中，随时可以关闭。</p>
+  <form method="dialog"><button>取消</button><button class="primary" value="confirm">显示剧透</button></form>
+</dialog>
+<dialog id="options" aria-labelledby="settings-title">
+  <div class="row"><h2 id="settings-title">阅读设置</h2><button class="dismiss" aria-label="关闭设置">×</button></div>
+  <fieldset data-setting="theme"><legend>外观</legend><button value="auto">跟随系统</button><button value="default">浅色</button><button value="alternate">深色</button></fieldset>
+  <fieldset data-setting="size"><legend>正文字号</legend><button value="default">标准</button><button value="large">大</button><button value="larger">特大</button></fieldset>
+  <fieldset data-setting="spacing"><legend>行距</legend><button value="default">标准</button><button value="loose">宽松</button></fieldset>
+  <label class="progress-option"><input type="checkbox" id="show-progress" checked>阅读进度条</label>
+  <p class="sample">熊手从十五岁起便做模板木工，出门做工四十多年也没改掉乡音。</p>
+  <a href="characters.html">人物一览 →</a>
+</dialog>
+<dialog id="directory" aria-labelledby="directory-title">
+  <div class="row"><h2 id="directory-title">人物志</h2><button class="dismiss" aria-label="关闭目录">×</button></div>
+  <div id="directory-body"></div>
+</dialog>
+<dialog id="copy" aria-label="分享链接">
+  <div class="row"><h2>分享链接</h2><button class="dismiss" aria-label="关闭链接">×</button></div>
+  <input readonly aria-label="页面链接">
+</dialog>
+<div id="status" role="status"></div>
+<noscript>人物切换和剧透折叠需要 JavaScript，也可阅读<a href="characters.html">人物一览</a>。</noscript>
+</body>
+</html>

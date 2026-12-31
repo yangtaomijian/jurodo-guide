@@ -16,6 +16,10 @@ project:
   resources:
     - assets/cursors/
     - assets/ending-layout.css
+    - background/profiles.html
+    - assets/jd-profiles.css
+    - assets/jd-profiles-data.js
+    - assets/jd-profiles.js
     - save-check/index.html
     - assets/save-data.js
     - assets/save-targets.js
@@ -104,7 +108,9 @@ website:
             href: mechanics/gp.md
       - text: 背景
         menu:
-          - text: 人物资料
+          - text: 人物志
+            href: background/profiles.html
+          - text: 人物一览
             href: background/characters.md
           - text: 工地与建筑
             href: background/construction.md

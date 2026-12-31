@@ -329,6 +329,13 @@ body.nav-fixed:not(.guide-home).jd-workday #quarto-document-content .day-stages 
 }
 
 /* Background essays use a slower serif measure. */
+.profile-entries p { display: flex; flex-wrap: wrap; gap: .65rem; }
+.profile-entries p a {
+  display: flex; align-items: center; justify-content: center; min-height: 46px;
+  padding: .45rem .5rem; flex: 1 1 7em; border: 1px solid currentColor;
+  border-radius: .5rem; font-weight: 600; text-decoration: none;
+}
+.profile-entries p a:is(:hover,:focus-visible) { background: var(--kt-target-bg); }
 .crew-roster { font-family: var(--jd-read-sans); line-height: 1.45; }
 .crew-roster :is(th, td) { vertical-align: middle; }
 .crew-roster :is(th, td):not(:first-child) { white-space: nowrap; text-align: center; }

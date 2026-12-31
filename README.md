@@ -13,7 +13,7 @@
 | 今天选哪一项，午休能去哪里 | [35 天日期目录](https://jurodo.carambi.com/guide/index.html) · [午休日历](https://jurodo.carambi.com/guide/lunch-calendar.html) |
 | 怎样进入结局或番外，漏掉的内容怎么补 | [结局](https://jurodo.carambi.com/guide/endings.html) · [成就和标题页立绘](https://jurodo.carambi.com/collectibles/achievements.html) · [图库](https://jurodo.carambi.com/collectibles/gallery.html) |
 | 怎么回到之前的选择，GP 怎么花 | [时间线](https://jurodo.carambi.com/mechanics/timeline.html) · [GP](https://jurodo.carambi.com/mechanics/gp.html) |
-| 角色之间有什么关系，工地上在做什么 | [人物资料](https://jurodo.carambi.com/background/characters.html) · [工地与建筑](https://jurodo.carambi.com/background/construction.html) |
+| 角色之间有什么关系，工地上在做什么 | [人物志](https://jurodo.carambi.com/background/profiles.html) · [人物一览](https://jurodo.carambi.com/background/characters.html) · [工地与建筑](https://jurodo.carambi.com/background/construction.html) |
 | 小游戏的操作、配件、头目和通关成就 | [《便便跳跃・改便》攻略](https://jurodo.carambi.com/guide/minigame.html)，由玩家硫化氢投稿 |
 
 ## 时间线卡在 98%，怎么查还差什么？

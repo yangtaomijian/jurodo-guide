@@ -150,6 +150,23 @@ def rebuild(output):
     records = [dict(href="save-check/", name="存档体检", context="时间线补收",
                     terms="在浏览器中读取 file1.rmmzsave，查看缺项并同步补收进度。",
                     aliases="存档检测 检查存档 读取存档 导入存档 游戏存档 file1.rmmzsave file1 rmmzsave", day="")]
+    # Only navigation labels belong in search. Details and sources may contain spoilers.
+    profiles = "background/profiles.html"
+    records.append(dict(href=profiles, name="兽劳动人物志", context="人物资料",
+                        terms="十二人的身世、性格和人物关系", aliases="人物志 角色资料", day=""))
+    records.append(dict(href=profiles + "#compare", name="人物对读", context="人物资料",
+                        terms="熊手师徒、三熊组合、狮子堂与斑和监督", aliases="人物对照 角色对读", day=""))
+    names = json.loads(Path("assets/jd-discussion-badges.json").read_text())["characters"]
+    raw = Path("assets/jd-profiles-data.js").read_text().split("const profiles = ", 1)[1]
+    people = json.JSONDecoder().raw_decode(raw)[0]["people"]
+    for key, person in people.items():
+        name = person["name"]
+        short = names[key][0]
+        aliases = " ".join(label + suffix for label in dict.fromkeys((short, name))
+                           for suffix in ("资料", "人物关系", "设定", "性格"))
+        records.append(dict(href=profiles + "#" + key, name=name + " · 人物资料", context="人物关系",
+                            terms=name + "的背景、性格和人物关系",
+                            aliases=aliases, day=""))
     for page in sorted(output.rglob("*.html")):
         href = page.relative_to(output)
         if any((Path.cwd() / href.with_suffix(ext)).is_file() for ext in (".md", ".qmd")):

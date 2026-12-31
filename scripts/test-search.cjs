@@ -14,6 +14,14 @@ let count = 0;
 function top(query, href) {
   assert.equal(context.search(prepared, query)[0]?.entry.href, href, query); count++;
 }
+top('人物一览', 'background/characters.html');
+top('人物志', 'background/profiles.html');
+top('人物对读', 'background/profiles.html#compare');
+top('文治资料', 'background/profiles.html#bunji');
+top('穴盛龙雄资料', 'background/profiles.html#anamori');
+top('北野门左卫门资料', 'background/profiles.html#kitanomon');
+top('斗次郎年龄', 'background/characters.html#tojiro');
+top('D26 笹吉 便当', 'guide/d26.html#before-lunch');
 for (let day = 1; day <= 35; day++) {
   for (const query of [`D${day}`, `d${String(day).padStart(2,'0')}`, `第${day}天`]) top(query, `guide/d${day}.html`);
 }

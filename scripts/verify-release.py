@@ -62,6 +62,8 @@ for name, expected in (*bundles(), *reader_upgrade.bundles(), *community.bundles
         errors.append(f'missing or incorrect reader asset: {name}')
     if path.suffix in ('.js', '.css'):
         versions['reader/' + name] = 'reader/' + name
+profiles = OUT/'background/profiles.html'
+if profiles not in pages: errors.append('missing character profiles')
 checker = OUT/'save-check/index.html'
 timeline = OUT/'collectibles/timeline-completion.html'
 if checker not in pages:errors.append('missing save checker')
@@ -131,6 +133,33 @@ for p,h in pages.items():
             errors.append(f'external script on file reader: {relative}')
     elif any('save-core.' in link or 'save-targets.' in link or 'save-data.' in link for link in h.links):
         errors.append(f'unrelated page loads save reader data: {relative}')
+    if p == profiles:
+        # Standalone reader, with its own navigation and only local, versioned resources.
+        expected_scripts = ['../assets/'+versions[name] for name in ('jd-profiles-data.js', 'jd-profiles.js')]
+        if h.scripts != expected_scripts or '../assets/'+versions['jd-profiles.css'] not in h.links:
+            errors.append('invalid character reader assets')
+        data = catalogue('jd-profiles-data.js', 'profiles')
+        roster = json.loads((ROOT/'assets/jd-discussion-badges.json').read_text())['characters']
+        if len(roster) != 12 or set(data['people']) != set(roster) or not set(roster).union({'compare'}).issubset(h.ids):
+            errors.append('character navigation does not match badge catalogue')
+        for key, person in data['people'].items():
+            targets = [rel['key'] for rel in person['relations']]
+            if len(targets) != len(set(targets)) or key in targets:
+                errors.append(f'duplicate or self relation: {key}')
+            for target in targets:
+                if target == 'home':
+                    continue
+                other = data['people'].get(target)
+                if not other or not any(rel['key'] == key for rel in other['relations']):
+                    errors.append(f'missing reciprocal character relation: {key} -> {target}')
+            for label, href in person['guides']:
+                check(p, '../'+href)
+        for group, public, total in [('crew', 5, 8), ('office', 2, 5), ('friends', 3, 6)]:
+            items = data[group]
+            if len(items) != total or any(len(item[3]) != 3 or
+                    (i >= public and (len(item) < 6 or not item[5])) for i, item in enumerate(items)):
+                errors.append(f'check profile topics and spoilers: {group}')
+        continue
     if p==checker:
         # Share local navigation only. No analytics or remote transports.
         scripts = ['jd-mobile-shell.js', 'save-data.js', 'save-targets.js', 'save-core.js', 'save-check.js']
@@ -192,7 +221,7 @@ for p,h in pages.items():
     if 'window.__jdQuartoStorage =' not in t or 'window.localStorage.' in t:
         errors.append(f'unguarded Quarto storage: {relative}')
 locs = [el.text for el in ElementTree.parse(OUT / "sitemap.xml").findall(".//{*}loc")]
-expected_locs = {SITE if p == OUT / "index.html" else SITE + p.relative_to(OUT).as_posix() for p in pages if p!=checker and p!=OUT/'404.html'}
+expected_locs = {SITE if p == OUT / "index.html" else SITE + p.relative_to(OUT).as_posix() for p in pages if p not in (checker, profiles, OUT/'404.html')}
 if len(locs) != len(expected_locs) or set(locs) != expected_locs:
     errors.append("sitemap URLs must match canonical pages without duplicates")
 for row in json.loads((OUT/'guide-search.json').read_text()):

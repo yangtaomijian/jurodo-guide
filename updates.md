@@ -149,6 +149,20 @@ include-after-body:
 
 ## 攻略与版本 {#guide-versions .update-group}
 
+### 兽劳动人物志 {#character-book}
+
+<time datetime="2026-12-31">2026 年 12 月 31 日</time>
+
+[人物志](background/profiles.html)收录了十二人的身世、性格和交情。读到文治如何照顾斗次郎时，也能翻到斗次郎那一页，看看他眼里的师兄。
+
+[人物对读](background/profiles.html#compare)整理了十九个话题。拿木工出师的标准来说，熊手师徒三人各有各的看法。三熊组合的往事以及狮子堂、斑和监督之间的交情也可以对照着读。
+
+后续剧情和结局默认折叠，开启「显示剧透」后当前浏览器会记住这个选择。人物志和攻略正文共用字号、行距和阅读进度条设置。
+
+原来的「人物资料」改名为[人物一览](background/characters.md)，年龄、工龄和血型仍可在表里查到。文治比斗次郎早几年入行，D4 的进场表和 D12 的对白有出入，[师徒三人的入行经历](background/characters.md#apprentices)里保留了两处说法。
+
+更正了 [D26 午休前](guide/d26.md#before-lunch)的一处人名。主角去买午饭时遇到的是笹吉，原先误写成了斑。
+
 ### D17 归省后的梦境与完成度 {#d17-dream}
 
 <time datetime="2026-12-31">2026 年 12 月 31 日</time>
@@ -160,7 +174,7 @@ include-after-body:
 <time datetime="2026-12-21">2026 年 12 月 21 日</time>
 
 - 顶栏「背景」里新增了[人物资料](background/characters.md)，从 [D4 午休的事务所](guide/d4-lunch.md#office)也能查到十个人的年龄、工龄、血型和学历。
-- 斗次郎比文治大一岁，入行做木工却比他晚了三年。人物页整理了[三人的入行经历](background/characters.md#apprentices)和[师徒、发小之间的关系](background/characters.md#relationships)，涉及后期剧情的段落默认折叠。
+- 斗次郎比文治大一岁，却是文治的师弟。人物页整理了[三人的入行经历](background/characters.md#apprentices)和[师徒、发小之间的关系](background/characters.md#relationships)，涉及后期剧情的段落默认折叠。
 - 搜「熊手年龄」「文治工龄」或「监督真名」，可以直接跳到对应那一行。
 
 ### D35 与 GP 功能说明补充「检测到分支」提示 {#branch-detection-notice}
