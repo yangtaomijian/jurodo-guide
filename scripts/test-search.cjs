@@ -14,6 +14,10 @@ let count = 0;
 function top(query, href) {
   assert.equal(context.search(prepared, query)[0]?.entry.href, href, query); count++;
 }
+const cast = JSON.parse(fs.readFileSync(path.join(root, 'assets/jd-discussion-badges.json'))).characters;
+for (const [id,[name]] of Object.entries(cast)) top(name, 'background/profiles.html#'+id);
+top('穴盛龙雄','background/profiles.html#anamori');
+top('北野门左卫门','background/profiles.html#kitanomon');
 top('人物一览', 'background/characters.html');
 top('人物志', 'background/profiles.html');
 top('人物对读', 'background/profiles.html#compare');
@@ -28,7 +32,7 @@ for (let day = 1; day <= 35; day++) {
 for (const [query,href] of [
   ['GP','mechanics/gp.html'],['gp','mechanics/gp.html'],['ＧＰ','mechanics/gp.html'],
   ['午休','guide/lunch-calendar.html'],['自由午休','guide/lunch-calendar.html'],
-  ['文治','guide/d18.html#with-bunji'],['斗次郎','guide/d18.html#with-tojiro'],['熊手','guide/d18.html#with-kumade'],['笹吉','guide/d18.html#with-sasakichi'],
+  ['D18 文治','guide/d18.html#with-bunji'],['D18 斗次郎','guide/d18.html#with-tojiro'],['D18 熊手','guide/d18.html#with-kumade'],['D18 笹吉','guide/d18.html#with-sasakichi'],
   ['CG','collectibles/gallery.html'],['画廊','collectibles/gallery.html'],['图库','collectibles/gallery.html'],
   ['全成就','collectibles/achievements.html'],['成就','collectibles/achievements.html'],
   ['结局','guide/endings.html'],['时间线','mechanics/timeline.html'],['精翻','/#guide-version'],

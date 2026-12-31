@@ -163,7 +163,7 @@ def rebuild(output):
         name = person["name"]
         short = names[key][0]
         aliases = " ".join(label + suffix for label in dict.fromkeys((short, name))
-                           for suffix in ("资料", "人物关系", "设定", "性格"))
+                           for suffix in ("", "资料", "人物关系", "设定", "性格"))
         records.append(dict(href=profiles + "#" + key, name=name + " · 人物资料", context="人物关系",
                             terms=name + "的背景、性格和人物关系",
                             aliases=aliases, day=""))

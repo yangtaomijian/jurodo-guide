@@ -468,7 +468,8 @@ function findMatches(entries, query) {
     const exactAlias = phrase && (" " + entry.aliases + " ").includes(wholePhrase);
     // An exact directory name or alias is navigation intent, ahead of
     // incidental aliases on individual rewards, scenes and endings.
-    const score = !entry.href.includes("#") && (exactLabel || exactAlias) ? (day || !entry.day ? 10 : 6)
+    const profile = !day && exactAlias && entry.href.startsWith("background/profiles.html#");
+    const score = profile ? 11 : !entry.href.includes("#") && (exactLabel || exactAlias) ? (day || !entry.day ? 10 : 6)
       : entry.achievement && (exactLabel || exactAlias) ? (exactLabel ? 9 : 8)
       : (entry.ending || entry.titleArt) && exactLabel ? 8
       : entry.gallery && exactLabel ? 7

@@ -10,6 +10,14 @@ include-after-body:
 
 ## 搜索与补收 {#collection-updates .update-group}
 
+### 人物志与站内搜索 {#profile-search}
+
+<time datetime="2026-12-31">2026 年 12 月 31 日</time>
+
+[人物志](background/profiles.html)有了独立入口，原来的「小游戏」「人物一览」和「工地与建筑」移到了「参考」菜单。
+
+在人物志里也能搜索全站攻略了。搜「文治」时排在最前面的是他的人物资料，搜「D18 文治」则优先显示当天的攻略。
+
 ### 最近搜索 {#search-history}
 
 <time datetime="2026-12-31">2026 年 12 月 31 日</time>

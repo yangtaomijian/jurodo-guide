@@ -88,8 +88,6 @@ website:
         href: guide/index.md
       - text: 结局
         href: guide/endings.md
-      - text: 小游戏
-        href: guide/minigame.md
       - text: 收集
         menu:
           - text: 成就
@@ -100,20 +98,20 @@ website:
             href: collectibles/timeline-completion.md
           - text: 存档体检
             href: save-check/index.html
-      - text: 机制
+      - text: 参考
         menu:
           - text: 时间线
             href: mechanics/timeline.md
           - text: GP
             href: mechanics/gp.md
-      - text: 背景
-        menu:
-          - text: 人物志
-            href: background/profiles.html
+          - text: 小游戏
+            href: guide/minigame.md
           - text: 人物一览
             href: background/characters.md
           - text: 工地与建筑
             href: background/construction.md
+      - text: 人物志
+        href: background/profiles.html
       - text: 更新记录
         href: updates.md
 format:
