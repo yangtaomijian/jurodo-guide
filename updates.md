@@ -10,6 +10,12 @@ include-after-body:
 
 ## 搜索与补收 {#collection-updates .update-group}
 
+### 最近搜索 {#search-history}
+
+<time datetime="2026-12-31">2026 年 12 月 31 日</time>
+
+「**记住搜索历史**」默认关闭。开启后，点选搜索结果或按回车确认才会保存搜索词。当前浏览器最多保留 8 条，关闭这项功能就会清空记录。
+
 ### 查找结果和存档同步提示更简洁了 {#collection-checks}
 
 <time datetime="2026-12-30">2026 年 12 月 30 日</time>
