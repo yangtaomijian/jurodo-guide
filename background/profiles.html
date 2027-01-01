@@ -37,20 +37,41 @@
   </div>
 </header>
   <nav class="cast" aria-label="切换人物">
-    <button class="switch" id="bunji" data-id="bunji">文治</button>
-    <button class="switch" id="tojiro" data-id="tojiro">斗次郎</button>
-    <button class="switch" id="kumade" data-id="kumade">熊手</button>
-    <button class="switch" id="protagonist" data-id="protagonist">主角</button>
-    <button class="switch" id="yukinojo" data-id="yukinojo">雪之丞</button>
-    <button class="switch" id="tanukimaru" data-id="tanukimaru">狸丸</button>
-    <button class="switch" id="shishido" data-id="shishido">狮子堂</button>
-    <button class="switch" id="buchi" data-id="buchi">斑</button>
-    <button class="switch" id="anamori" data-id="anamori">监督</button>
-    <button class="switch" id="sasakichi" data-id="sasakichi">笹吉</button>
-    <button class="switch" id="kitanomon" data-id="kitanomon">北野门</button>
-    <button class="switch" id="tobitaka" data-id="tobitaka">鹞鹰</button>
+    <a class="switch" href="#bunji" data-id="bunji">文治</a>
+    <a class="switch" href="#tojiro" data-id="tojiro">斗次郎</a>
+    <a class="switch" href="#kumade" data-id="kumade">熊手</a>
+    <a class="switch" href="#protagonist" data-id="protagonist">主角</a>
+    <a class="switch" href="#yukinojo" data-id="yukinojo">雪之丞</a>
+    <a class="switch" href="#tanukimaru" data-id="tanukimaru">狸丸</a>
+    <a class="switch" href="#shishido" data-id="shishido">狮子堂</a>
+    <a class="switch" href="#buchi" data-id="buchi">斑</a>
+    <a class="switch" href="#anamori" data-id="anamori">监督</a>
+    <a class="switch" href="#sasakichi" data-id="sasakichi">笹吉</a>
+    <a class="switch" href="#kitanomon" data-id="kitanomon">北野门</a>
+    <a class="switch" href="#tobitaka" data-id="tobitaka">鹞鹰</a>
   </nav>
-<main id="book"></main>
+<main id="book">
+  <div class="overview">
+    <h1>兽劳动人物志</h1>
+    <p>这里收录了《兽劳动》里十二位人物的简介。年龄、工龄和血型可查阅<a href="characters.html">人物一览</a>。</p>
+    <noscript>启用 JavaScript 后可以阅读完整的人物资料和十九则人物对读，后续剧情和结局默认折叠。</noscript>
+  </div>
+  <details id="cast-index" open>
+    <summary>人物索引</summary>
+    <section id="bunji"><h2><a href="#bunji">文治</a></h2><p>文治是狮子堂建设的模板木工，和斗次郎同为熊手的徒弟。暑假里两人一起教主角做木工，师父不在时由文治安排现场的工作。</p></section>
+    <section id="tojiro"><h2><a href="#tojiro">斗次郎</a></h2><p>斗次郎是狮子堂建设的模板木工，和文治同拜熊手为师。他是渔家的长子，七个弟弟里有六个是他从小照看过的。</p></section>
+    <section id="kumade"><h2><a href="#kumade">熊手</a></h2><p>熊手是狮子堂建设的工长，从十五岁起便做模板木工。</p></section>
+    <section id="protagonist"><h2><a href="#protagonist">主角</a></h2><p>高三暑假，主角应聘到狮子堂建设做暑期工，跟着熊手组在兽之岛学做模板木工。</p></section>
+    <section id="yukinojo"><h2><a href="#yukinojo">雪之丞</a></h2><p>雪之丞是狮子堂建设的卡车司机，平日开车往各处工地送建材，熊手组的人往往得等到下一批材料运来才能见他一面。</p></section>
+    <section id="tanukimaru"><h2><a href="#tanukimaru">狸丸</a></h2><p>狸丸在「先锋兽之岛」工地当保安。</p></section>
+    <section id="shishido"><h2><a href="#shishido">狮子堂</a></h2><p>狮子堂是狮子堂建设的社长，平日亲自跟总包商接洽，替手下的木工揽活。</p></section>
+    <section id="buchi"><h2><a href="#buchi">斑</a></h2><p>斑是狮子堂建设的系长，也是社长狮子堂的女婿。</p></section>
+    <section id="anamori"><h2><a href="#anamori">穴盛龙雄</a></h2><p>穴盛龙雄是云天建设派驻「先锋兽之岛」的现场监督，负责这栋十五层公寓的施工管理。</p></section>
+    <section id="sasakichi"><h2><a href="#sasakichi">笹吉</a></h2><p>笹吉是「先锋兽之岛」工地上的电工，和熊手、北野门在芽吹村一起长大，论年纪他最小。</p></section>
+    <section id="kitanomon"><h2><a href="#kitanomon">北野门左卫门</a></h2><p>北野门左卫门是熊野钢筋的工长，个头高大，一身白毛在人群里格外显眼。</p></section>
+    <section id="tobitaka"><h2><a href="#tobitaka">鹞鹰</a></h2><p>鹞鹰是高海架设的架子工，最喜欢站在高处吹风，觉得自己多半就是为了这点乐趣才选了这一行。</p></section>
+  </details>
+</main>
 <dialog id="cast-find" aria-labelledby="find-title">
   <div class="row"><h2 id="find-title">全站搜索</h2><button class="dismiss" aria-label="关闭搜索">×</button></div>
   <input type="search" aria-label="全站搜索" placeholder="角色、日期、攻略" aria-controls="find-links" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" autofocus>
@@ -80,6 +101,5 @@
   <input readonly aria-label="页面链接">
 </dialog>
 <div id="status" role="status"></div>
-<noscript>人物切换和剧透折叠需要 JavaScript，也可阅读<a href="characters.html">人物一览</a>。</noscript>
 </body>
 </html>

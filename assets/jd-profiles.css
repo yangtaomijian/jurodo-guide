@@ -224,6 +224,14 @@ p{overflow-wrap:anywhere}
 .cast .switch[aria-pressed=true] {border-color:currentColor;color:var(--a)}
 /* Native fragment navigation must leave the mode switch and full roster in view. */
 .cast .switch, #compare {scroll-margin-top:100vh}
+:root:not([data-char]) :is(.modes,.tools) {display:none}
+:root:not([data-char]) #book {display:block;max-width:760px}
+.cast a.switch {color:var(--a);min-height:44px;text-underline-offset:4px}
+#cast-index {border-top:1px solid var(--line);margin-top:18px}
+#cast-index summary {cursor:pointer;color:var(--a);font-weight:600;line-height:1.5;padding:12px 0}
+#cast-index section {scroll-margin-top:90px;padding:12px 0}
+#cast-index h2 {font-size:20px;margin-bottom:4px}
+#cast-index section:target h2 {color:var(--a)}
 .cast .avatar {width:26px;height:26px}
 :root[data-gr-size=large] main {font-size:1.125em}
 :root[data-gr-size=larger] main {font-size:1.25em}

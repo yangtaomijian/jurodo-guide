@@ -12,6 +12,8 @@ const portraits=Object.fromEntries(Object.keys(people).map(k=>[k,'<span class="a
 const root=document.documentElement;
 const $=id=>document.getElementById(id);
 const book=$('book');
+const bookTitle=document.title;
+const castIndex=$('cast-index');
 const progress=$('reading-progress');
 const showProgress=$('show-progress');
 const cast=document.querySelector('.cast');
@@ -359,7 +361,6 @@ function picker(){
  $('directory').showModal();
 }
 $('picker').onclick=picker;
-for(const b of cast.children)b.insertAdjacentHTML('afterbegin',portraits[b.dataset.id]);
 
 // A fragment identifies public content only. A copied link never grants consent.
 function resolve(fragment){
@@ -396,7 +397,7 @@ function show(fragment,restore){
  $('compare').setAttribute('aria-pressed',comparing);
  for(const b of cast.children)b.setAttribute('aria-pressed',b.dataset.id===id);
  $('picker').innerHTML=(comparing?'人物对读':portraits[id]+names[id])+' <span>⌄</span>';
- document.title=(comparing?'人物对读':people[id].name)+' · 兽劳动人物志';
+ document.title=fragment?(comparing?'人物对读':people[id].name)+' · 兽劳动人物志':bookTitle;
  if(comparing){
   group=lastGroup=next.set;
   index=next.i;
@@ -405,6 +406,7 @@ function show(fragment,restore){
   lastPerson=id;
   profile(next.relation);
  }
+ book.querySelector('footer').before(castIndex);
  previous.set(comparing?group:id,route());
  if(restore){
   for(const key of restore.extra||[]){
@@ -517,4 +519,16 @@ window.addEventListener('pagehide',()=>{
  for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();
 });
 load();
+// Native links target the summaries until the reader can handle deep links.
+castIndex.open=false;
+for(const link of [...cast.children]){
+ const key=link.dataset.id;
+ const button=document.createElement('button');
+ $(key).removeAttribute('id');
+ button.id=button.dataset.id=key;
+ button.className='switch';
+ button.setAttribute('aria-pressed',key===id);
+ button.innerHTML=portraits[key]+names[key];
+ link.replaceWith(button);
+}
 })();

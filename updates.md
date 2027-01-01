@@ -10,6 +10,12 @@ include-after-body:
 
 ## 人物资料 {#people-updates .update-group}
 
+### 人物索引 {#cast-directory}
+
+<time datetime="2027-01-01">2027 年 1 月 1 日</time>
+
+[人物志](background/profiles.html)页尾新增「人物索引」，收录了十二位角色的简介，点选姓名即可查看详细资料。
+
 ### 人物志的剧透设置 {#profile-controls}
 
 <time datetime="2027-01-01">2027 年 1 月 1 日</time>

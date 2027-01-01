@@ -15,9 +15,10 @@ HOME_ALIAS = SITE + "index.html"
 PRIVATE_PATH = re.compile(r'(?:/(?:Users|home|tmp)/|/private/var/|file://|[A-Za-z]:[\\/](?:Users|Documents and Settings|Temp)[\\/])', re.IGNORECASE)
 class Page(HTMLParser):
     def __init__(self,text):
-        super().__init__(); self.ids=[]; self.links=[]; self.canonical=[]; self.policies=[]; self.scripts=[]; self.feed(text)
+        super().__init__(); self.ids=[]; self.links=[]; self.canonical=[]; self.policies=[]; self.scripts=[]; self.robots=[]; self.feed(text)
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag=='meta' and a.get('name','').lower()=='robots':self.robots.append(a.get('content',''))
         if tag=='meta' and a.get('http-equiv','').lower()=='content-security-policy':
             self.policies.append(a.get('content',''))
         if tag=='script':self.scripts.append(a.get('src') or '')
@@ -139,6 +140,17 @@ for p,h in pages.items():
         if h.scripts != expected_scripts or '../assets/'+versions['jd-profiles.css'] not in h.links:
             errors.append('invalid character reader assets')
         data = catalogue('jd-profiles-data.js', 'profiles')
+        if h.robots != ['nosnippet'] or '<h1>兽劳动人物志</h1>' not in t:
+            errors.append('check character reader title and snippet protection')
+        index = re.search(r'<details id="cast-index" open>(.*?)</details>', t, re.S)
+        summaries = re.findall(r'<section id="(\w+)"><h2><a href="([^"]+)">([^<]+)</a></h2><p>([^<]+)</p></section>', index[1] if index else '')
+        if [key for key, _, _, _ in summaries] != list(data['people']):
+            errors.append('missing or incomplete static character index')
+        for key, href, name, excerpt in summaries:
+            person = data['people'].get(key)
+            if (not person or name != person['name'] or not person['intro'].startswith(excerpt)
+                    or not excerpt.endswith('。') or href != '#'+key or f'href="#{key}" data-id="{key}"' not in t):
+                errors.append(f'check public character introduction or link: {key}')
         roster = json.loads((ROOT/'assets/jd-discussion-badges.json').read_text())['characters']
         if len(roster) != 12 or set(data['people']) != set(roster) or not set(roster).union({'compare'}).issubset(h.ids):
             errors.append('character navigation does not match badge catalogue')
@@ -221,7 +233,7 @@ for p,h in pages.items():
     if 'window.__jdQuartoStorage =' not in t or 'window.localStorage.' in t:
         errors.append(f'unguarded Quarto storage: {relative}')
 locs = [el.text for el in ElementTree.parse(OUT / "sitemap.xml").findall(".//{*}loc")]
-expected_locs = {SITE if p == OUT / "index.html" else SITE + p.relative_to(OUT).as_posix() for p in pages if p not in (checker, profiles, OUT/'404.html')}
+expected_locs = {SITE if p == OUT / "index.html" else SITE + p.relative_to(OUT).as_posix() for p in pages if p not in (checker, OUT/'404.html')}
 if len(locs) != len(expected_locs) or set(locs) != expected_locs:
     errors.append("sitemap URLs must match canonical pages without duplicates")
 for row in json.loads((OUT/'guide-search.json').read_text()):
