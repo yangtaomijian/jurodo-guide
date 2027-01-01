@@ -2083,7 +2083,7 @@
     },{rootMargin:'0px 0px 160px 0px'});
     tail.observe(more);
   }
-  if (wantsDiscussion() || !('IntersectionObserver' in window)) begin();
+  if (document.currentScript?.dataset?.requested || wantsDiscussion() || !('IntersectionObserver' in window)) begin();
   else {
     tools.hidden=true;
     refresh.disabled=true;

@@ -1,0 +1,204 @@
+{
+  "browser": {
+    "background/profiles.html desktop light": {
+      "gzip": 269309,
+      "loaded": [],
+      "raw": 540704,
+      "requests": 16
+    },
+    "background/profiles.html phone light": {
+      "gzip": 269309,
+      "loaded": [],
+      "raw": 540704,
+      "requests": 16
+    },
+    "background/world.html desktop light": {
+      "gzip": 270076,
+      "loaded": [],
+      "raw": 541836,
+      "requests": 16
+    },
+    "background/world.html phone light": {
+      "gzip": 270076,
+      "loaded": [],
+      "raw": 541836,
+      "requests": 16
+    },
+    "collectibles/timeline-completion.html desktop light": {
+      "gzip": 328702,
+      "loaded": [],
+      "raw": 1302891,
+      "requests": 48
+    },
+    "collectibles/timeline-completion.html phone light": {
+      "gzip": 324934,
+      "loaded": [],
+      "raw": 1299123,
+      "requests": 45
+    },
+    "discussions.html desktop light": {
+      "gzip": 275358,
+      "loaded": [
+        "jd-discussion-hub",
+        "visits-hub"
+      ],
+      "raw": 1124981,
+      "requests": 42
+    },
+    "discussions.html phone light": {
+      "gzip": 271590,
+      "loaded": [
+        "jd-discussion-hub",
+        "visits-hub"
+      ],
+      "raw": 1121213,
+      "requests": 39
+    },
+    "guide/d18.html desktop light": {
+      "gzip": 406840,
+      "loaded": [],
+      "raw": 1259662,
+      "requests": 43
+    },
+    "guide/d18.html phone light": {
+      "gzip": 403017,
+      "loaded": [],
+      "raw": 1255510,
+      "requests": 40
+    },
+    "index.html desktop dark": {
+      "gzip": 1053334,
+      "loaded": [],
+      "raw": 2359609,
+      "requests": 54
+    },
+    "index.html desktop light": {
+      "gzip": 983370,
+      "loaded": [],
+      "raw": 1845949,
+      "requests": 52
+    },
+    "index.html phone dark": {
+      "gzip": 710312,
+      "loaded": [],
+      "raw": 2016587,
+      "requests": 46
+    },
+    "index.html phone light": {
+      "gzip": 640348,
+      "loaded": [],
+      "raw": 1502927,
+      "requests": 44
+    },
+    "save-check/index.html desktop light": {
+      "gzip": 61576,
+      "loaded": [],
+      "raw": 226913,
+      "requests": 11
+    },
+    "save-check/index.html phone light": {
+      "gzip": 61576,
+      "loaded": [],
+      "raw": 226913,
+      "requests": 11
+    }
+  },
+  "static": {
+    "assets/fonts/bootstrap-icons-1.13.1-guide.woff": {
+      "gzip": 2884,
+      "raw": 2884
+    },
+    "assets/fonts/newsreader-guide-v1.woff2": {
+      "gzip": 19272,
+      "raw": 19272
+    },
+    "assets/home-visual/crew-approved-composite.webp": {
+      "gzip": 1210916,
+      "raw": 1210916
+    },
+    "assets/home-visual/crew-home-v1.webp": {
+      "gzip": 228072,
+      "raw": 228072
+    },
+    "assets/home-visual/worksite-empty-v13.webp": {
+      "gzip": 1691524,
+      "raw": 1691524
+    },
+    "assets/home-visual/worksite-hero-v13.webp": {
+      "gzip": 217080,
+      "raw": 217080
+    },
+    "assets/home-visual/worksite-phone-v13.webp": {
+      "gzip": 108966,
+      "raw": 108966
+    },
+    "assets/home-visual/worksite-title-v13.webp": {
+      "gzip": 129072,
+      "raw": 129072
+    },
+    "assets/jd-discussion-article.js": {
+      "gzip": 44162,
+      "raw": 156631
+    },
+    "assets/jd-discussion-hub.js": {
+      "gzip": 10441,
+      "raw": 29789
+    },
+    "assets/save-targets.js": {
+      "gzip": 20572,
+      "raw": 87545
+    },
+    "assets/social/jurodo-guide-zh.png": {
+      "gzip": 1035103,
+      "raw": 1035103
+    },
+    "background/profiles.html": {
+      "gzip": 129654,
+      "raw": 391875
+    },
+    "background/world.html": {
+      "gzip": 130421,
+      "raw": 393007
+    },
+    "collectibles/timeline-completion.html": {
+      "gzip": 302778,
+      "raw": 1276967
+    },
+    "discussions.html": {
+      "gzip": 238993,
+      "raw": 1069268
+    },
+    "guide-search.json": {
+      "gzip": 192966,
+      "raw": 895307
+    },
+    "guide/d18.html": {
+      "gzip": 251789,
+      "raw": 1104282
+    },
+    "index.html": {
+      "gzip": 253838,
+      "raw": 1116417
+    },
+    "peak.css": {
+      "gzip": 112860,
+      "raw": 685566
+    },
+    "peak.html": {
+      "gzip": 62294,
+      "raw": 226679
+    },
+    "peak.js": {
+      "gzip": 130622,
+      "raw": 385196
+    },
+    "profile-search.json": {
+      "gzip": 91965,
+      "raw": 310771
+    },
+    "save-check/index.html": {
+      "gzip": 61576,
+      "raw": 226913
+    }
+  }
+}

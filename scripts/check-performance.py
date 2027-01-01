@@ -1,34 +1,42 @@
-"""Report growth against the reviewed build, independently of network speed."""
+"""Compare the rendered site with reviewed size and cold-visit budgets.
+
+Quarto runs static checks after rendering. Page totals include the document
+and its direct CSS/JS dependencies, counting each file once. For cold visits
+use --browser-only with playwright-core on NODE_PATH and Chrome on CHROME_BIN.
+The browser chooses the actual requests. Sum their local response sizes,
+excluding headers, third-party traffic and API data. Gzip is an estimate.
+
+Initial baseline: 0eca532, Quarto 1.9.38. Review --snapshot output separately
+before replacing performance-budget.json. Normal builds never update it.
+"""
+import argparse
+from functools import lru_cache
+import gzip
+import json
+import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
-import re
+import sys
 
 OUT = Path(__file__).resolve().parents[1] / '_site'
-# Raw bytes, one copy per URL. Update intentionally after visual and mobile QA.
-BASELINE = {
-    'assets/fonts/bootstrap-icons-1.13.1-guide.woff': 2884,
-    'assets/fonts/newsreader-guide-v1.woff2': 19272,
-    'assets/home-visual/crew-approved-composite.webp': 1210916,
-    'assets/home-visual/crew-home-v1.webp': 384830,
-    'assets/home-visual/worksite-empty-v13.webp': 1691524,
-    'assets/home-visual/worksite-hero-v13.webp': 360478,
-    'assets/home-visual/worksite-phone-v13.webp': 184466,
-    'assets/home-visual/worksite-title-v13.webp': 129072,
-    'assets/jd-discussion-article.js': 131163,
-    'assets/jd-discussion-hub.js': 28228,
-    'assets/save-targets.js': 87545,
-    'assets/social/jurodo-guide-zh.png': 1035103,
-    'collectibles/timeline-completion.html': 1267314,
-    'discussions.html': 961382,
-    'guide-search.json': 836899,
-    'guide/d18.html': 994428,
-    'index.html': 1008923,
-    'peak.css': 681995,
-    'peak.html': 208226,
-    'peak.js': 389722,
-    'save-check/index.html': 225530,
-}
+BUDGET = Path(__file__).with_name('performance-budget.json')
+PAGES = ('index.html', 'guide/d18.html', 'discussions.html', 'save-check/index.html',
+         'collectibles/timeline-completion.html', 'background/profiles.html', 'background/world.html')
+TEXT = {'.html', '.js', '.css', '.json', '.svg', '.txt'}
+
+
+@lru_cache(maxsize=None)
+def sizes(file):
+    # Compress each response independently. Keep precompressed media at file size.
+    raw = file.stat().st_size
+    packed = len(gzip.compress(file.read_bytes(), compresslevel=6, mtime=0)) if file.suffix in TEXT else raw
+    return raw, packed
+
+
+def total(files):
+    pairs = [sizes(p) for p in files]
+    return {'raw': sum(r for r, _ in pairs), 'gzip': sum(g for _, g in pairs)}
 
 
 class InitialAssets(HTMLParser):
@@ -57,56 +65,94 @@ class InitialAssets(HTMLParser):
                 self.paths.add(p)
 
 
-def measure():
+def measure(tracked, warnings):
     values = {}
-    for page in OUT.rglob('*.html'):
+    for page in sorted(OUT.rglob('*.html')):
         paths = InitialAssets(page).paths
         rel = page.relative_to(OUT).as_posix()
-        for ext in ('.css', '.js'):
-            size = sum(p.stat().st_size for p in paths if p.suffix == ext)
-            key = 'peak' + ext
-            values[key] = max(values.get(key, 0), size)
+        for ext in ('.html', '.css', '.js'):
+            group = [page] if ext == '.html' else [p for p in paths if p.suffix == ext]
+            peak = values.setdefault('peak' + ext, {})
+            for metric, value in total(group).items():
+                peak[metric] = max(value, peak.get(metric, 0))
         for p in paths:
-            if (p.name == 'guide-search.json' or p.name.startswith(('jd-discussion-article.', 'jd-discussion-hub.'))
-                or p.name.startswith('t2cn.')):
-                print(f'::warning::Review eager loading of {p.name} on {rel}')
-        values['peak.html'] = max(values.get('peak.html', 0), page.stat().st_size)
-        if rel in ('index.html', 'guide/d18.html', 'discussions.html', 'save-check/index.html',
-                   'collectibles/timeline-completion.html'):
-            # Include inline scripts and markup. Track images separately because
-            # responsive preloads and CSS backgrounds depend on the viewport.
-            values[rel] = page.stat().st_size + sum(
-                p.stat().st_size for p in paths if p.suffix in ('.css', '.js'))
-    for name in ('guide-search.json', 'assets/fonts/newsreader-guide-v1.woff2',
+            if p.name in ('guide-search.json', 'profile-search.json') or p.name.startswith(
+                    ('jd-discussion-article.', 'jd-discussion-hub.', 't2cn.', 'shelf.')):
+                warnings.append(f'Review eager loading of {p.name} on {rel}')
+        if rel in PAGES:
+            values[rel] = total([page] + [p for p in paths if p.suffix in ('.css', '.js')])
+    for name in ('guide-search.json', 'profile-search.json', 'assets/fonts/newsreader-guide-v1.woff2',
                  'assets/fonts/bootstrap-icons-1.13.1-guide.woff', 'assets/jd-discussion-hub.js',
                  'assets/jd-discussion-article.js', 'assets/save-targets.js'):
         if (OUT / name).is_file():
-            values[name] = (OUT / name).stat().st_size
+            values[name] = total([OUT / name])
     for image in (OUT / 'assets').rglob('*'):
         if image.suffix.lower() in {'.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif', '.svg'}:
             name = image.relative_to(OUT).as_posix()
-            if name in BASELINE or image.stat().st_size >= 100 * 1024:
-                values[name] = image.stat().st_size
+            if name in tracked or image.stat().st_size >= 100 * 1024:
+                values[name] = total([image])
     return values
 
 
-def report(values):
-    alerts = 0
-    for missing in sorted(BASELINE.keys() - values.keys()):
-        print(f'::warning::Check missing performance baseline target {missing}')
-        alerts += 1
-    for name, size in sorted(values.items()):
-        previous = BASELINE.get(name)
-        if previous is None:
-            print(f'::warning::Unbudgeted {name} ({size:,} bytes)')
-        elif size >= previous * 1.1:
-            level = 'Priority review' if size >= previous * 1.2 else 'Review'
-            print(f'::warning::{level} {name} +{size / previous - 1:.1%} ({previous:,} to {size:,} bytes)')
-        else:
+def visits():
+    script = Path(__file__).with_name('measure-first-screen.cjs')
+    samples = json.loads(subprocess.check_output(['node', str(script), *PAGES]))
+    values = {}
+    for name, paths in samples.items():
+        files = [OUT / p for p in paths]
+        # Preserve repeat requests, including those initiated by JS or CSS.
+        loaded = sorted({p.name.split('.')[0] for p in files if p.name.startswith(
+            ('jd-discussion-article.', 'jd-discussion-hub.', 'visits-thread.', 'visits-hub.',
+             'shelf.', 't2cn.', 'guide-search.', 'profile-search.', 'controls-panel.'))})
+        values[name] = dict(total(files), requests=len(files), loaded=loaded)
+    return values
+
+
+def report(values, baseline, warnings):
+    for name in sorted(baseline.keys() - values.keys()):
+        warnings.append(f'Missing budget target {name}')
+    for name, sample in sorted(values.items()):
+        old = baseline.get(name)
+        info = ' '.join(f'{m}={v:,}' for m, v in sample.items() if m != 'loaded')
+        print(f'{name} {info}')
+        if old is None:
+            warnings.append(f'Unbudgeted {name} ({info})')
             continue
-        alerts += 1
-    print(f'Performance budgets: {len(values)} size checks, {alerts} size alerts (advisory).')
+        for metric, value in sample.items():
+            if metric == 'loaded':
+                for item in sorted(set(value) - set(old[metric])):
+                    warnings.append(f'Review earlier loading of {item} on {name}')
+                continue
+            previous = old[metric]
+            if value * 10 >= previous * 11 and value > previous:
+                level = 'Priority review' if value * 10 >= previous * 12 else 'Review'
+                growth = f'+{value / previous - 1:.1%}' if previous else 'new'
+                warnings.append(f'{level} {name} {metric} {growth} ({previous:,} to {value:,})')
+    for message in warnings:
+        print('::warning::' + message)
+    print(f'Performance budgets: {len(values)} targets, {len(warnings)} alerts (advisory).')
 
 
 if __name__ == '__main__':
-    report(measure())
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--browser-only', action='store_true', help='Measure cold Chromium visits')
+    mode.add_argument('--snapshot', action='store_true', help='Print a candidate baseline, without saving it')
+    args = parser.parse_args()
+    if not (OUT / 'index.html').is_file():
+        parser.error('Run quarto render first')
+    reviewed = json.loads(BUDGET.read_text())
+    data, warnings = {}, []
+    if not args.browser_only:
+        data['static'] = measure(reviewed['static'], warnings)
+    if args.browser_only or args.snapshot:
+        data['browser'] = visits()
+    if args.snapshot:
+        for warning in warnings:
+            print(warning, file=sys.stderr)
+        if any(set(old) - data[group].keys() for group, old in reviewed.items()):
+            parser.error('Missing targets. Review the report before changing the budget.')
+        print(json.dumps(data, indent=2, sort_keys=True))
+    else:
+        for group, results in data.items():
+            report(results, reviewed[group], warnings)

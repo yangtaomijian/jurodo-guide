@@ -29,6 +29,20 @@ jobs:
       - name: Render and validate publication
         run: quarto render
 
+      - name: Measure first-screen requests
+        id: first-screen
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          npm install --prefix "$RUNNER_TEMP/first-screen" --no-audit --no-fund --ignore-scripts playwright-core@1.66.0
+          export NODE_PATH="$RUNNER_TEMP/first-screen/node_modules"
+          export CHROME_BIN="$(command -v google-chrome)"
+          python3 -B scripts/check-performance.py --browser-only
+
+      - name: Report unavailable browser measurements
+        if: steps.first-screen.outcome == 'failure'
+        run: echo "::warning::First-screen measurements unavailable. Check the browser step."
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
 
