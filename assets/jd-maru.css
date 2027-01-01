@@ -1,0 +1,87 @@
+/* 舵丸创作史 · 首页与工地页 */
+.jd-maru {
+  container-type: inline-size;
+  margin-block: 1.25rem;
+  color: var(--kt-text);
+}
+.jd-maru-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .85rem;
+}
+.jd-maru-part {
+  display: grid;
+  align-content: start;
+  gap: .5rem;
+  border-radius: .5rem;
+}
+.jd-maru img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: .5rem;
+  border: 1px solid var(--kt-border);
+}
+.jd-maru-copy {
+  display: grid;
+  gap: .18rem;
+  color: var(--kt-text-muted);
+  font-size: .85rem;
+  line-height: 1.55;
+}
+.jd-maru strong {
+  display: block;
+  color: var(--kt-heading);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+#quarto-document-content .jd-maru a.jd-maru-part[href] { text-decoration: none; }
+.jd-maru a:focus-visible { outline: 2px solid var(--kt-link); outline-offset: 3px; }
+.jd-maru a:is(:focus-visible,:hover) img { border-color: var(--kt-accent); }
+.jd-maru a:is(:focus-visible,:hover) strong { color: var(--kt-link); text-decoration: underline; text-underline-offset: .2em; }
+.jd-maru-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+  margin-top: .9rem;
+  font-size: .94rem;
+}
+.jd-maru-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-height: 44px;
+  font-weight: 600;
+}
+.jd-maru-links a:first-child::before {
+  content: "";
+  border-left: .56em solid var(--kt-link);
+  border-block: .35em solid transparent;
+}
+.jd-maru-feature {
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 1.15rem;
+  background: var(--kt-surface);
+  border: 1px solid var(--kt-border);
+  border-radius: .65rem;
+}
+.jd-maru-series { color: var(--kt-accent); font-size: .83rem; font-weight: 650; letter-spacing: .06em; }
+.jd-maru-feature strong { margin-block: .2rem .45rem; font-size: 1.3rem; }
+#quarto-document-content .jd-maru-feature p { margin: 0; }
+.jd-maru-feature small { color: var(--kt-text-muted); font-size: .8rem; }
+.jd-maru-feature .jd-maru-links { margin: .25rem 0; }
+@container (max-width: 52rem) {
+  .jd-maru-grid { grid-template-columns: 1fr; gap: .75rem; }
+  .jd-maru-part { grid-template-columns: min(40%,10rem) 1fr; align-items: center; gap: .85rem; }
+}
+@container (max-width: 21rem) {
+  .jd-maru-links { column-gap: .8rem; }
+  .jd-maru-part { gap: .6rem; }
+}
+@media (max-width: 767px) {
+  .jd-maru-feature { grid-template-columns: minmax(0, 1fr); padding: 1rem; }
+}

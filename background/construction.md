@@ -1,6 +1,7 @@
 ---
 title: "《兽劳动》里的工地"
 subtitle: "游戏背景 · 无剧透"
+css: ../assets/jd-maru.css
 description: "主角做的模板木工是什么？从《兽劳动》的加工场、弹墨线、拆模、上料和预埋件，看日本工地上不同班组怎么配合。"
 ---
 
@@ -72,3 +73,24 @@ D9 朝会，穴盛请狮子堂建设、熊野钢筋和高海架设分别报当�
 ## D24 · 台风前为什么要收脚手架围护网？ {#scaffold data-lookup="台风 鹞鹰 架子工 脚手架 足場 围护网 防护网 网布 防风"}
 
 这天朝会，穴盛宣布次日停工，提醒大家在收工前固定好容易被吹走的材料。午休去现场上层，鹞鹰会说起脚手架上的网布，好不容易挂上去，台风前又得拆下来，等风过去再挂回去。网布铺开会增大脚手架的受风面积，日本厚生劳动省的脚手架安全指引也把收拢网布或隔音布列为强风停工期间减少脚手架倒塌风险的措施之一。 [日本厚生劳动省的脚手架安全指引](https://www.mhlw.go.jp/web/t_doc?dataId=00tc8166&dataType=1)
+
+## 延伸阅读 {#maru-work data-lookup="舵丸创作史 共同劳动 小狗上工 虎狩 便太郎"}
+
+```{=html}
+<div class="jd-maru jd-maru-feature">
+  <a class="jd-maru-cover" href="https://www.bilibili.com/video/BV18EUczfEzP/" target="_blank" rel="noopener noreferrer" aria-label="在 B 站观看共同劳动：属于自己的生活">
+    <img src="../assets/home-visual/maru-02.webp" alt="" width="640" height="360" loading="lazy">
+  </a>
+  <div>
+    <span class="jd-maru-series">舵丸创作史　02</span>
+    <strong>共同劳动</strong>
+    <p>熊手和笹吉谈起的虎狩和犬饲，早在十多年前就出现在舵丸的漫画《小狗上工》里。虎狩教犬饲便太郎加固模板时一眼就认出了哪一堆是四米长的钢管，头一天上工的便太郎则躺在钢管旁边拿自己的身长比划。</p>
+    <div class="jd-maru-links">
+      <a href="https://www.bilibili.com/video/BV18EUczfEzP/" target="_blank" rel="noopener noreferrer">B 站视频 <span aria-hidden="true">↗</span></a>
+      <a href="https://carambi.com/zh/read/maru-02/" target="_blank" rel="noopener noreferrer">文字稿 <span aria-hidden="true">↗</span></a>
+      <a href="https://carambi.com/zh/read/beyond-maru-02/" target="_blank" rel="noopener noreferrer">视频之外 <span aria-hidden="true">↗</span></a>
+    </div>
+    <small>含《小狗上工》全四话剧透</small>
+  </div>
+</div>
+```

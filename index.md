@@ -11,7 +11,9 @@ open-graph:
   title: "兽劳动 1.3.1 攻略与资料"
 twitter-card:
   title: "兽劳动 1.3.1 攻略与资料"
-css: assets/jd-home.css
+css:
+  - assets/jd-home.css
+  - assets/jd-maru.css
 include-in-header:
   - text: |
       <link rel="preload" as="image" href="assets/home-visual/worksite-phone-v13.webp" media="(max-width: 480px)" fetchpriority="low">
@@ -95,6 +97,41 @@ D14 文治路线能看到哪些剧情、时间线是否显示日期完成度和�
 [人物一览](./background/characters.html) · 十位现场人员的年龄、工龄和血型，以及熊手、文治和斗次郎的入行经历。
 
 [《兽劳动》里的工地](./background/construction.html) · 从主角的工种说起，讲讲文治为什么要给钢筋工留位置，鹞鹰又为什么在台风前收网（无剧透）。
+
+## 舵丸创作史 {#maru data-lookup="常识之外 共同劳动 思想归零 小狗上工 视频之外"}
+
+早在《兽劳动》问世十多年前，舵丸就画过一部讲工地生活的漫画《小狗上工》。我在这组视频里从《人们所遗忘的兽道》讲到《零的思想线》，借这三部漫画回顾舵丸十五年来的创作。
+
+```{=html}
+<div class="jd-maru">
+  <div class="jd-maru-grid">
+    <a class="jd-maru-part" href="https://www.bilibili.com/video/BV1FVkfzoEUp/" target="_blank" rel="noopener noreferrer" aria-label="在 B 站观看常识之外：不同的人，同一个世界">
+      <img src="assets/home-visual/maru-01.webp" alt="" width="640" height="360" loading="lazy">
+      <span class="jd-maru-copy"><strong>常识之外</strong><span>不同的人，同一个世界</span></span>
+    </a>
+    <a class="jd-maru-part" href="https://www.bilibili.com/video/BV18EUczfEzP/" target="_blank" rel="noopener noreferrer" aria-label="在 B 站观看共同劳动：属于自己的生活">
+      <img src="assets/home-visual/maru-02.webp" alt="" width="640" height="360" loading="lazy">
+      <span class="jd-maru-copy"><strong>共同劳动</strong><span>属于自己的生活</span></span>
+    </a>
+    <a class="jd-maru-part" href="https://www.bilibili.com/video/BV1yrSwzdE95/" target="_blank" rel="noopener noreferrer" aria-label="在 B 站观看思想归零（上）：一个人的自由">
+      <img src="assets/home-visual/maru-03-1.webp" alt="" width="640" height="360" loading="lazy">
+      <span class="jd-maru-copy"><strong>思想归零（上）</strong><span>一个人的自由</span></span>
+    </a>
+    <a class="jd-maru-part" href="https://www.bilibili.com/video/BV16DSwzSEf1/" target="_blank" rel="noopener noreferrer" aria-label="在 B 站观看思想归零（中）：从未有人见过的世界">
+      <img src="assets/home-visual/maru-03-2.webp" alt="" width="640" height="360" loading="lazy">
+      <span class="jd-maru-copy"><strong>思想归零（中）</strong><span>从未有人见过的世界</span></span>
+    </a>
+    <a class="jd-maru-part" href="https://www.bilibili.com/video/BV1RHSwzzE29/" target="_blank" rel="noopener noreferrer" aria-label="在 B 站观看思想归零（下）：让思想拥有形状">
+      <img src="assets/home-visual/maru-03-3.webp" alt="" width="640" height="360" loading="lazy">
+      <span class="jd-maru-copy"><strong>思想归零（下）</strong><span>让思想拥有形状</span></span>
+    </a>
+  </div>
+  <div class="jd-maru-links">
+    <a href="https://space.bilibili.com/348946100/lists/9754262?type=season" target="_blank" rel="noopener noreferrer">B 站合集 <span aria-hidden="true">↗</span></a>
+    <a href="https://carambi.com/zh/read/?series=maru" target="_blank" rel="noopener noreferrer">文字稿与研究文章 <span aria-hidden="true">↗</span></a>
+  </div>
+</div>
+```
 
 ## 官方入口 {#official-links}
 
