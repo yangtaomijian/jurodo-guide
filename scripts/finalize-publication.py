@@ -94,6 +94,16 @@ for path in ('quarto-html/tabsets/tabsets.js', 'quarto-html/quarto.js', 'quarto-
     script = re.sub(r'\b(?:window\.)?localStorage\.', 'window.__jdQuartoStorage.', source.read_text())
     if path == 'quarto-html/quarto.js':
         script = script.replace('./tabsets/tabsets.js', './tabsets/' + versions['site_libs/quarto-html/tabsets/tabsets.js'])
+        version(source, script.encode())  # Keep the previous URL for cached pages.
+        # Avoid forcing another WebKit layout during ResizeObserver delivery
+        # when a discussion changes height. Quarto observes only the body here.
+        width_check = ('throttle(() => {\n        layoutMarginEls();\n        if (\n'
+                       '          window.document.body.getBoundingClientRect().width < 990')
+        observed_width = ('throttle(([entry]) => {\n        layoutMarginEls();\n        if (\n'
+                          '          (entry.borderBoxSize?.[0]?.inlineSize ?? window.document.body.getBoundingClientRect().width) < 990')
+        if script.count(width_check) != 1:
+            raise ValueError('Check body resize handling after a Quarto change')
+        script = script.replace(width_check, observed_width)
     versions[source.relative_to(root).as_posix()] = version(source, script.encode())
 
 resource = re.compile(r"""(["'](?:[./]*))((?:assets|site_libs)/[\w./-]+\.(?:css|js))(?=["'])""")
