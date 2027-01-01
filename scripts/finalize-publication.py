@@ -78,7 +78,11 @@ critical += discussion[footer:discussion.index('/* Optional player badges.', foo
 # Bind this edition to the existing guide index without loading it on first paint.
 adapter = (Path(__file__).parent / 'reader/profile-search.js').read_text()
 adapter = adapter.replace('INDEX_VERSION', digest((root/'guide-search.json').read_bytes()))
-(assets / 'jd-profiles.js').write_text(adapter + '\n' + (sources / 'jd-profiles.js').read_text())
+# Both standalone readers forbid inline scripts. Bundle the same host-checked
+# loader as the guide without granting an inline script exception.
+analytics, = re.findall(r'<script data-jd-analytics>(.*?)</script>',
+                        (sources / 'cloudflare-web-analytics.html').read_text(), re.S)
+(assets / 'jd-profiles.js').write_text(adapter + '\n' + (sources / 'jd-profiles.js').read_text() + '\n;' + analytics)
 
 versions = {}
 for source in assets.rglob('*'):

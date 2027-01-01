@@ -68,6 +68,9 @@ profiles = OUT/'background/profiles.html'
 world = OUT/'background/world.html'
 if profiles not in pages: errors.append('missing character profiles')
 if world not in pages: errors.append('missing world reader')
+reader_script = (OUT/'assets/jd-profiles.js').read_text()
+if reader_script.count('https://static.cloudflareinsights.com/beacon.min.js') != 1:
+    errors.append('missing or duplicate reader analytics loader')
 world_data = json.JSONDecoder().raw_decode((OUT/'assets/jd-world-data.js').read_text().split('const WORLD=',1)[1])[0]
 if len(world_data) != 9 or sum(len(b['rows']) for b in world_data.values()) < 140:
     errors.append('incomplete world catalogue')
@@ -142,7 +145,10 @@ for p,h in pages.items():
     elif any('save-core.' in link or 'save-targets.' in link or 'save-data.' in link for link in h.links):
         errors.append(f'unrelated page loads save reader data: {relative}')
     if p in (profiles, world):
-        # Standalone reader, with its own navigation and only local, versioned resources.
+        # Only local, versioned script tags. The production loader runs from the reader bundle.
+        if (len(h.policies) != 1 or "script-src 'self' https://static.cloudflareinsights.com/beacon.min.js;" not in h.policies[0]
+                or "connect-src 'self' https://cloudflareinsights.com;" not in h.policies[0]):
+            errors.append(f'invalid reader analytics policy: {relative}')
         expected_scripts = ['../assets/'+versions[name] for name in ('jd-profiles-data.js', 'jd-world-data.js', 'jd-profiles.js')]
         if h.scripts != expected_scripts or '../assets/'+versions['jd-profiles.css'] not in h.links:
             errors.append('invalid character reader assets')
