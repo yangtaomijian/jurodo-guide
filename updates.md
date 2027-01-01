@@ -10,6 +10,12 @@ include-after-body:
 
 ## 人物与世界 {#people-updates .update-group}
 
+### 分享人物志和世界志条目 {#profile-sharing}
+
+<time datetime="2027-01-02">2027 年 1 月 2 日</time>
+
+[人物志](background/profiles.html)和[世界志](background/world.html)可以分享整篇条目，也可以单独分享其中一节。分享「人际关系」时，打开链接就能看到你选中的那位角色。
+
 ### 兽劳动世界志 {#world-guide}
 
 <time datetime="2027-01-01">2027 年 1 月 1 日</time>
