@@ -276,7 +276,12 @@ function loadGuide(){
  if(pending||catalog||!FOLIO.guide)return
  pending=Promise.resolve().then(()=>FOLIO.guide()).then(rows=>{
   catalog=rows.filter(r=>r.href&&!/^(?:javascript|data):/i.test(r.href)).map(r=>({to:r.href,label:uniq([r.title,r.section].filter(Boolean)).join(' · '),hay:canon([r.title,r.section,r.text].join(' '))}))
-  if(modal.open&&$('#results'))results()
+  const box=$('#results')
+  if(modal.open&&box){
+   const offset=box.scrollTop
+   results()
+   box.scrollTop=offset
+  }
  }).catch(()=>{pending=null})
 }
 function results(){
