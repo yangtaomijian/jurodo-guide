@@ -27,8 +27,7 @@
     "assets/reader/locate.js": "ac1ded150fd3f2724daa0158a014acb8300e2e9541a5c33a98b127abe3040e3b",
     "assets/reader/locate16.f04086525550.js": "f040865255502699b5454ce1cd5d65fdd137ab2b696dc4038b563993e2005733",
     "assets/reader/locations.631913f331d0.zh.json": "631913f331d0e51fb9b4749097acc1e7cbdc6c6ef705e55e8c828b9daa92da41",
-    "assets/reader/navigation.d76d5fb1949a.js": "d76d5fb1949a8d161cf8dceecd5995a3d829d2128863f6ebb3b89bcaa0287fc6",
-    "assets/reader/navigation.js": "d76d5fb1949a8d161cf8dceecd5995a3d829d2128863f6ebb3b89bcaa0287fc6",
+    "assets/reader/navigation.js": "e028b190310abd038f658b2048d36a503eaf58c42e6bb438a1c985742ac5f6ca",
     "assets/reader/privacy.4b87e6c7627d.css": "4b87e6c7627df9e0aa4347718296d198d625364ede2488450170d2d0585f02bd",
     "assets/reader/search.5800c62245b6.js": "5800c62245b679825a2ac750846973697c4fb10fb150f57b500e4bfdd9a6244e",
     "assets/reader/search.a7ed396a7ee8.css": "a7ed396a7ee8270e96db0efb2c712e9f26cabc9c9d8c81df3be2daabea387efc",
@@ -37,7 +36,8 @@
     "assets/reader/shelf.998da6fc12a1.js": "998da6fc12a16132c9114c474da1c2b84987c2edc2923f795c4a6fbaa4b8a934",
     "assets/reader/shelf.ed50c1072bf2.js": "ed50c1072bf2fe765cfae6a3dfa31e49b98762d260da9d9a2c5d3aa8913dde2e",
     "assets/reader/visits.038eaadb9161.js": "038eaadb916199c597e4e65c5cf9c7501891f602250f24e7a7efdd4b062fd5a8",
-    "assets/reader/visits.ba52965a007e.css": "ba52965a007e81f7795f5268c555354ed97827cd0aac10427f9a9cac5f21a7b3"
+    "assets/reader/visits.ba52965a007e.css": "ba52965a007e81f7795f5268c555354ed97827cd0aac10427f9a9cac5f21a7b3",
+    "assets/reader/navigation.e028b190310a.js": "e028b190310abd038f658b2048d36a503eaf58c42e6bb438a1c985742ac5f6ca"
   },
   "retained": {
     "assets/completion-finder.41ee525a8257.js": "41ee525a825759298f42d5f754a7e718dc206e4bce88ba33a69585f8d0c3ae53",
@@ -70,6 +70,7 @@
     "assets/reader/search.2ece548fcf72.js": "2ece548fcf7224fd858bdfbbecc8917943cbca250d04ede6436b27c934a27120",
     "assets/reader/search.4de3a1a9221f.js": "4de3a1a9221f8a35d1ed0a25e118a23a2fbf356ecdb6be9f53d9535d155ff54b",
     "assets/reader/search.c960f0f60107.css": "c960f0f6010700d81b519d2b2cce91071cec00b5902506391b0fafc5ed9e807e",
-    "assets/reader/visits.d7c63a0903a4.js": "d7c63a0903a4ddcfec039cffb7eae3268a214917d024283239876feeec603b82"
+    "assets/reader/visits.d7c63a0903a4.js": "d7c63a0903a4ddcfec039cffb7eae3268a214917d024283239876feeec603b82",
+    "assets/reader/navigation.d76d5fb1949a.js": "d76d5fb1949a8d161cf8dceecd5995a3d829d2128863f6ebb3b89bcaa0287fc6"
   }
 }
