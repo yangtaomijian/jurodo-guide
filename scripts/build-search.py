@@ -145,38 +145,51 @@ def page_records(page, href):
     yield from entries(article)
 
 
+def profile_records():
+    # The reader and global search share stable paragraph links, including relatives.
+    raw = Path("assets/jd-profiles-data.js").read_text().split("const [DATA,NAMES,HEAD]=", 1)[1]
+    data, names, heads = json.JSONDecoder().raw_decode(raw)[0]
+    for key, rows in data.items():
+        _, alias, intro, source, facts, name, note = heads[key]
+        base = "background/profiles.html#" + key
+        labels = dict.fromkeys(filter(None, (name, names[key], alias, key)))
+        aliases = " ".join(label + suffix for label in labels
+                           for suffix in ("", "资料", "人物关系", "设定", "性格"))
+        summary = " ".join([intro, note, " ".join(" ".join(fact) for fact in facts), source])
+        yield dict(href=base, name=name + " · 人物资料", context="人物志", terms=summary,
+                   aliases=aliases, day="", profile="name")
+        for row in rows:
+            other = row.get("other")
+            target = base + "/r" + str(row["id"]) + ("/" + other if other else "")
+            body = " ".join([row["body"], row["src"]])
+            context = " · ".join(filter(None, (row["sec"], row["opt"])))
+            yield dict(href=target, name=name + " · " + row["title"], context=context,
+                       terms=body, aliases=" ".join(labels) + " " + names.get(other, ""),
+                       day="", profile="row")
+
+
 def rebuild(output):
     # The isolated checker is static HTML, outside Quarto's article renderer.
     records = [dict(href="save-check/", name="存档体检", context="时间线补收",
                     terms="在浏览器中读取 file1.rmmzsave，查看缺项并同步补收进度。",
                     aliases="存档检测 检查存档 读取存档 导入存档 游戏存档 file1.rmmzsave file1 rmmzsave", day="")]
-    # Only navigation labels belong in search. Details and sources may contain spoilers.
-    profiles = "background/profiles.html"
-    records.append(dict(href=profiles, name="兽劳动人物志", context="人物资料",
-                        terms="十二人的身世、性格和人物关系", aliases="人物志 角色资料", day=""))
-    records.append(dict(href=profiles + "#compare", name="人物对读", context="人物资料",
-                        terms="熊手师徒、三熊组合、狮子堂与斑和监督", aliases="人物对照 角色对读", day=""))
-    names = json.loads(Path("assets/jd-discussion-badges.json").read_text())["characters"]
-    raw = Path("assets/jd-profiles-data.js").read_text().split("const profiles = ", 1)[1]
-    people = json.JSONDecoder().raw_decode(raw)[0]["people"]
-    for key, person in people.items():
-        name = person["name"]
-        short = names[key][0]
-        aliases = " ".join(label + suffix for label in dict.fromkeys((short, name))
-                           for suffix in ("", "资料", "人物关系", "设定", "性格"))
-        records.append(dict(href=profiles + "#" + key, name=name + " · 人物资料", context="人物关系",
-                            terms=name + "的背景、性格和人物关系",
-                            aliases=aliases, day=""))
+    records.append(dict(href="background/profiles.html", name="兽劳动人物志", context="人物资料",
+                        terms="十二人的身世、性格和人物关系", aliases="人物志 角色资料 人物对读", day=""))
     for page in sorted(output.rglob("*.html")):
         href = page.relative_to(output)
         if any((Path.cwd() / href.with_suffix(ext)).is_file() for ext in (".md", ".qmd")):
             records.extend(page_records(page, "/" if href == Path("index.html") else href.as_posix()))
 
-    index = output / "guide-search.json"
+    # Achievement previews only load the guide. Search also requests the profiles.
+    write_index(output / "guide-search.json", records)
+    write_index(output / "profile-search.json", list(profile_records()))
+
+
+def write_index(index, records):
     data = json.dumps(records, ensure_ascii=False, separators=(",", ":")) + "\n"
     if index.exists() and index.read_text(encoding="utf-8") == data:
         return
-    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=output, delete=False) as temporary:
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=index.parent, delete=False) as temporary:
         temporary.write(data)
     temporary_path = Path(temporary.name)
     temporary_path.chmod(0o644)

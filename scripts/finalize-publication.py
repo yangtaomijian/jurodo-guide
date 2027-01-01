@@ -75,34 +75,10 @@ critical = discussion[:article] + next(line for line in discussion.splitlines() 
 critical += discussion[footer:discussion.index('/* Optional player badges.', footer)]
 
 
-# The standalone reader loads the guide's matching code only on demand.
-reader = Path(__file__).parent / 'reader'
-lookup = (sources / 'guide-lookup.js').read_text()
-core = lookup[lookup.index('const foldSearchScript ='):lookup.index('async function updateResults()')]
-engine = (reader / 'search.js').read_text() + """
-;(() => {
-const guideIndexURL = new URL('../guide-search.json', location.href);
-guideIndexURL.searchParams.set('v','INDEX_VERSION');
-const converterURL = '/assets/vendor/opencc-js/t2cn.js';
-""" + core + """
-let titles;
-window.castLookup = async raw => {
-  const entries = await loadIndex();
-  titles ??= new Map(entries.filter(e => !e.href.includes('#')).map(e => [e.href,e.name]));
-  const query = normalize(window.guide7.query(foldSearchScript(raw)));
-  return findMatches(entries,query).map(({entry}) => {
-    const page = entry.href.split('#')[0];
-    const section = page === 'background/profiles.html' && entry.href.includes('#')
-      ? entry.name.split(' · ')[0] : '';
-    return {href:entry.href,title:titles.get(page) || '兽劳动攻略首页',section};
-  });
-};
-})();
-"""
-engine = engine.replace('INDEX_VERSION',digest((root/'guide-search.json').read_bytes()))
-lookup_name = version(assets / 'jd-profile-lookup.js', engine.encode())
-(assets / 'jd-profiles.js').write_text((sources / 'jd-profiles.js').read_text() + '\n' +
-    (reader / 'profile-search.js').read_text().replace('LOOKUP_URL','/assets/'+lookup_name))
+# Bind this edition to the existing guide index without loading it on first paint.
+adapter = (Path(__file__).parent / 'reader/profile-search.js').read_text()
+adapter = adapter.replace('INDEX_VERSION', digest((root/'guide-search.json').read_bytes()))
+(assets / 'jd-profiles.js').write_text(adapter + '\n' + (sources / 'jd-profiles.js').read_text())
 
 versions = {}
 for source in assets.rglob('*'):
@@ -130,6 +106,7 @@ def version_link(match):
 
 index_version = digest((root/'guide-search.json').read_bytes())
 # Inline the badge catalogue before the synchronous discussion UI starts.
+profile_version = digest((root/'profile-search.json').read_bytes())
 badges = json.loads((root.parent/'assets/jd-discussion-badges.json').read_text())
 catalog = json.dumps(badges, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
 for page in root.rglob('*.html'):
@@ -153,7 +130,8 @@ for page in root.rglob('*.html'):
     # System colors may have changed while a manual override was active.
     text = text.replace('return storageValue != null ? storageValue : localAlternateSentinel;',
                         "return storageValue ?? (queryPrefersDark.matches ? 'alternate' : 'default');")
-    text = re.sub(r'data-guide-index="[^"]*"', f'data-guide-index="{index_version}"', text)
+    text = re.sub(r'data-guide-index="[^"]*"(?: data-profile-index="[^"]*")?',
+                  f'data-guide-index="{index_version}" data-profile-index="{profile_version}"', text)
     relative = page.relative_to(root).as_posix()
     # This guide also accepts local files. Keep the normal discussion UI,
     # but don't inject the production analytics loader on the reader.

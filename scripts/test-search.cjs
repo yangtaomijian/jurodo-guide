@@ -8,8 +8,11 @@ const source = fs.readFileSync(path.join(root, 'assets/guide-lookup.js'), 'utf8'
 const context = { OpenCC: require("../assets/vendor/opencc-js/t2cn.js") };
 vm.createContext(context);
 vm.runInContext(source.slice(source.indexOf('const foldSearchScript ='), source.indexOf('async function updateResults()')) + '\nthis.search=(rows,q)=>findMatches(rows,normalize(q));', context);
-const rows = JSON.parse(fs.readFileSync(process.env.GUIDE_SEARCH_INDEX || path.join(root, '_site/guide-search.json')));
-const prepared = context.prepareIndex(rows);
+const guideFile = process.env.GUIDE_SEARCH_INDEX || path.join(root, '_site/guide-search.json');
+const rows = JSON.parse(fs.readFileSync(guideFile));
+const profiles = JSON.parse(fs.readFileSync(process.env.PROFILE_SEARCH_INDEX || path.join(path.dirname(guideFile), 'profile-search.json')));
+const allRows = rows.concat(profiles);
+const prepared = context.prepareIndex(allRows);
 let count = 0;
 function top(query, href) {
   assert.equal(context.search(prepared, query)[0]?.entry.href, href, query); count++;
@@ -20,7 +23,17 @@ top('穴盛龙雄','background/profiles.html#anamori');
 top('北野门左卫门','background/profiles.html#kitanomon');
 top('人物一览', 'background/characters.html');
 top('人物志', 'background/profiles.html');
-top('人物对读', 'background/profiles.html#compare');
+top('人物对读', 'background/profiles.html');
+for (const [query, fragment] of [
+  ['飞立', 'bunji/r15'], ['任凭主角一再', 'buchi/r23/protagonist'],
+  ['两人在一起时家里的食材', 'kumade/r37/kumade-f0'], ['六项前置条件', 'kumade/r26'],
+  ['文治进公司时就有心留下', 'kumade/r28/bunji']
+]) {
+  const result = context.search(prepared, query).find(({entry}) => entry.href === 'background/profiles.html#' + fragment);
+  assert.ok(result, query);
+  assert.ok((result.entry.context + context.profileExcerpt(result.entry, query)).includes(query), query);
+  count++;
+}
 top('文治资料', 'background/profiles.html#bunji');
 top('穴盛龙雄资料', 'background/profiles.html#anamori');
 top('北野门左卫门资料', 'background/profiles.html#kitanomon');
@@ -179,6 +192,6 @@ for (const row of rows.filter(x => x.achievement || x.gallery || x.ending || x.t
   assert(context.search(prepared,row.name).slice(0,5).some(x=>x.entry.href===row.href), row.name);
   count++;
 }
-assert.equal(new Set(rows.map(x=>x.href)).size,rows.length,'duplicate targets');
-assert(!JSON.stringify(rows).match(/\/Users\/|\.csv|\.rpy|\.save|\.persistent|\.\.\/research\//),'private material');
-console.log(`PASS ${count} query assertions; ${rows.length} unique public targets; private-path scan`);
+assert.equal(new Set(allRows.map(x=>x.href)).size,allRows.length,'duplicate targets');
+assert(!JSON.stringify(allRows).match(/\/Users\/|\.csv|\.rpy|\.save|\.persistent|\.\.\/research\//),'private material');
+console.log(`PASS ${count} query assertions; ${allRows.length} unique public targets; private-path scan`);

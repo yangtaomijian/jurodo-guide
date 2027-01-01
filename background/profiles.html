@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="《兽劳动》十二位人物的资料、交情与经历，附熊手师徒、三熊组合及狮子堂、斑与监督的十九则对读。">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="《兽劳动》十二人的身世、性格与交情，包括熊手师徒各自看重的手艺和三位老朋友在芽吹村的往事。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="nosnippet">
   <title>兽劳动 · 人物志</title>
   <link rel="icon" href="../assets/favicon.svg">
@@ -13,93 +13,48 @@
   <script defer src="../assets/jd-profiles.js"></script>
 </head>
 <body>
-<div id="reading-progress" role="progressbar" aria-label="阅读进度" aria-valuenow="0" hidden><span></span></div>
+<svg width="0" height="0" aria-hidden="true"><defs><symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="compass" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="20" stroke-dasharray="1 3"/><path d="M11 11L37 37M37 11L11 37"/><path d="M24 1L29 19L46 24L29 29L24 47L19 29L2 24L19 19Z" fill="var(--bg)"/><path d="M24 2V24L29 19M46 24H24L29 29M24 46V24L19 29M2 24H24L19 19" fill="currentColor" stroke="none"/></symbol>
+
+
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.4"/><path d="M15.5 15.5L22 22"/></symbol>
+<symbol id="sliders" viewBox="0 0 24 24"><path d="M2 5h4m4 0h12M2 12h12m4 0h4M2 19h6m4 0h10"/><circle cx="8" cy="5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="19" r="2"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></symbol></defs></svg>
 <header>
-  <div class="mast">
-    <div class="guide-nav"><a class="guide-home" href="../" aria-label="返回兽劳动攻略首页"><span class="back-home"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>首页</span><span class="brand"><img src="../assets/favicon.svg" width="34" height="34" alt="">兽劳动<span>人物志</span></span></a>
-    <button id="picker" aria-haspopup="dialog" aria-controls="directory"></button></div>
-    <div class="modes">
-      <button id="profiles" aria-pressed="true">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg>人物资料
-      </button>
-      <button id="compare" aria-pressed="false">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>人物对读
-      </button>
-    </div>
-    <div class="tools">
-      <a href="characters.html" class="roster">人物一览</a>
-      <button id="spoilers" role="switch" aria-checked="false">显示剧透<span></span></button>
-      <button id="cast-search" disabled class="icon" data-site="jd" aria-label="全站搜索" title="全站搜索" aria-haspopup="dialog" aria-controls="cast-find"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
-      <button class="icon" id="settings" aria-label="阅读设置" aria-controls="options" aria-haspopup="dialog" title="阅读设置">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 18h10m4 0h4M3 12h11m4 0h3"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg>
-      </button>
-    </div>
-  </div>
-</header>
-  <nav class="cast" aria-label="切换人物">
-    <a class="switch" href="#bunji" data-id="bunji">文治</a>
-    <a class="switch" href="#tojiro" data-id="tojiro">斗次郎</a>
-    <a class="switch" href="#kumade" data-id="kumade">熊手</a>
-    <a class="switch" href="#protagonist" data-id="protagonist">主角</a>
-    <a class="switch" href="#yukinojo" data-id="yukinojo">雪之丞</a>
-    <a class="switch" href="#tanukimaru" data-id="tanukimaru">狸丸</a>
-    <a class="switch" href="#shishido" data-id="shishido">狮子堂</a>
-    <a class="switch" href="#buchi" data-id="buchi">斑</a>
-    <a class="switch" href="#anamori" data-id="anamori">监督</a>
-    <a class="switch" href="#sasakichi" data-id="sasakichi">笹吉</a>
-    <a class="switch" href="#kitanomon" data-id="kitanomon">北野门</a>
-    <a class="switch" href="#tobitaka" data-id="tobitaka">鹞鹰</a>
+ <div class="bar" id="progress"></div>
+ <div class="navwrap">
+  <a class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#compass"/></svg><span class="wordmark"></span><span class="home"></span></a>
+  <nav id="cast">
+   <button class="step" id="earlier"><svg class="icon"><use href="#down"/></svg></button>
+   <div id="roster"></div>
+   <button class="step" id="later"><svg class="icon"><use href="#down"/></svg></button>
   </nav>
-<main id="book">
-  <div class="overview">
-    <h1>兽劳动人物志</h1>
-    <p>这里收录了《兽劳动》里十二位人物的简介。年龄、工龄和血型可查阅<a href="characters.html">人物一览</a>。</p>
-    <noscript>启用 JavaScript 后可以阅读完整的人物资料和十九则人物对读，后续剧情和结局默认折叠。</noscript>
-  </div>
-  <details id="cast-index" open>
-    <summary>人物索引</summary>
-    <section id="bunji"><h2><a href="#bunji">文治</a></h2><p>文治是狮子堂建设的模板木工，和斗次郎同为熊手的徒弟。暑假里两人一起教主角做木工，师父不在时由文治安排现场的工作。</p></section>
-    <section id="tojiro"><h2><a href="#tojiro">斗次郎</a></h2><p>斗次郎是狮子堂建设的模板木工，和文治同拜熊手为师。他是渔家的长子，七个弟弟里有六个是他从小照看过的。</p></section>
-    <section id="kumade"><h2><a href="#kumade">熊手</a></h2><p>熊手是狮子堂建设的工长，从十五岁起便做模板木工。</p></section>
-    <section id="protagonist"><h2><a href="#protagonist">主角</a></h2><p>高三暑假，主角应聘到狮子堂建设做暑期工，跟着熊手组在兽之岛学做模板木工。</p></section>
-    <section id="yukinojo"><h2><a href="#yukinojo">雪之丞</a></h2><p>雪之丞是狮子堂建设的卡车司机，平日开车往各处工地送建材，熊手组的人往往得等到下一批材料运来才能见他一面。</p></section>
-    <section id="tanukimaru"><h2><a href="#tanukimaru">狸丸</a></h2><p>狸丸在「先锋兽之岛」工地当保安。</p></section>
-    <section id="shishido"><h2><a href="#shishido">狮子堂</a></h2><p>狮子堂是狮子堂建设的社长，平日亲自跟总包商接洽，替手下的木工揽活。</p></section>
-    <section id="buchi"><h2><a href="#buchi">斑</a></h2><p>斑是狮子堂建设的系长，也是社长狮子堂的女婿。</p></section>
-    <section id="anamori"><h2><a href="#anamori">穴盛龙雄</a></h2><p>穴盛龙雄是云天建设派驻「先锋兽之岛」的现场监督，负责这栋十五层公寓的施工管理。</p></section>
-    <section id="sasakichi"><h2><a href="#sasakichi">笹吉</a></h2><p>笹吉是「先锋兽之岛」工地上的电工，和熊手、北野门在芽吹村一起长大，论年纪他最小。</p></section>
-    <section id="kitanomon"><h2><a href="#kitanomon">北野门左卫门</a></h2><p>北野门左卫门是熊野钢筋的工长，个头高大，一身白毛在人群里格外显眼。</p></section>
-    <section id="tobitaka"><h2><a href="#tobitaka">鹞鹰</a></h2><p>鹞鹰是高海架设的架子工，最喜欢站在高处吹风，觉得自己多半就是为了这点乐趣才选了这一行。</p></section>
-  </details>
+  <button id="people" aria-haspopup="dialog">
+   <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>
+   <span></span><svg class="icon caret" aria-hidden="true"><use href="#down"/></svg>
+  </button>
+  <div id="actions"></div>
+ </div>
+</header>
+<div id="app">
+<main id="cast-index"><h1 id="compare">兽劳动人物志</h1>
+<p><a href="../">攻略首页</a> · <a href="characters.html">人物一览</a></p>
+<noscript><p>完整条目与站内搜索需要 JavaScript。</p></noscript>
+<section id="bunji"><h2><a href="#bunji">文治</a></h2><p>文治是狮子堂建设的模板木工，十八岁入行，与斗次郎同拜熊手为师。</p></section>
+<section id="tojiro"><h2><a href="#tojiro">斗次郎</a></h2><p>斗次郎是狮子堂建设的模板木工，二十二岁入行，师从工长熊手。</p></section>
+<section id="kumade"><h2><a href="#kumade">熊手</a></h2><p>熊手是狮子堂建设的工长，十五岁起做模板木工，至今已有四十二年工龄。</p></section>
+<section id="protagonist"><h2><a href="#protagonist">主角</a></h2><p>主角是狮子堂建设招来的暑期工，十八岁那年利用高三暑假到兽之岛学做模板木工，跟着熊手组的文治和斗次郎干活。</p></section>
+<section id="yukinojo"><h2><a href="#yukinojo">雪之丞</a></h2><p>雪之丞是狮子堂建设的卡车司机，平日开车往各处工地送建材，熊手组的人往往得等到下一批材料运来才能见他一面。</p></section>
+<section id="tanukimaru"><h2><a href="#tanukimaru">狸丸</a></h2><p>狸丸是「先锋兽之岛」工地的保安，工人们多半称他为「保安先生」。</p></section>
+<section id="shishido"><h2><a href="#shishido">狮子堂</a></h2><p>狮子堂是狮子堂建设的社长，出身于世代为兽神祭筹备供品的狮子一族。</p></section>
+<section id="buchi"><h2><a href="#buchi">斑</a></h2><p>斑是狮子堂建设的系长，也是社长狮子堂的女婿。</p></section>
+<section id="anamori"><h2><a href="#anamori">监督</a></h2><p>穴盛龙雄是云天建设派驻「先锋兽之岛」的现场监督，负责这栋十五层公寓的施工管理。</p></section>
+<section id="sasakichi"><h2><a href="#sasakichi">笹吉</a></h2><p>笹吉是「先锋兽之岛」工地上的电工，独自承担笹笹电工在这幢公寓的电气施工。</p></section>
+<section id="kitanomon"><h2><a href="#kitanomon">北野门</a></h2><p>北野门左卫门是熊野钢筋的工长，个头高大，一身白毛在人群里格外显眼。</p></section>
+<section id="tobitaka"><h2><a href="#tobitaka">鹞鹰</a></h2><p>鹞鹰是高海架设的架子工，最喜欢站在高处吹风，觉得自己多半就是为了这点乐趣才选了这一行。</p></section>
 </main>
-<dialog id="cast-find" aria-labelledby="find-title">
-  <div class="row"><h2 id="find-title">全站搜索</h2><button class="dismiss" aria-label="关闭搜索">×</button></div>
-  <input type="search" aria-label="全站搜索" placeholder="角色、日期、攻略" aria-controls="find-links" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" autofocus>
-  <div role="status"></div>
-  <nav id="find-links" aria-label="搜索结果"></nav>
-</dialog>
-<dialog id="notice" aria-labelledby="warning">
-  <h2 id="warning">显示全部剧透？</h2>
-  <p>人物资料和对读将显示后续剧情、番外和结局。当前浏览器会记住这项设置，你可以随时关闭。</p>
-  <form method="dialog"><button>取消</button><button class="primary" value="confirm">显示剧透</button></form>
-</dialog>
-<dialog id="options" aria-labelledby="settings-title">
-  <div class="row"><h2 id="settings-title">阅读设置</h2><button class="dismiss" aria-label="关闭设置">×</button></div>
-  <fieldset data-setting="theme"><legend>外观</legend><button value="auto">跟随系统</button><button value="default">浅色</button><button value="alternate">深色</button></fieldset>
-  <fieldset data-setting="size"><legend>正文字号</legend><button value="default">标准</button><button value="large">大</button><button value="larger">特大</button></fieldset>
-  <fieldset data-setting="spacing"><legend>行距</legend><button value="default">标准</button><button value="loose">宽松</button></fieldset>
-  <label class="progress-option"><input type="checkbox" id="show-progress" checked>阅读进度条</label>
-  <p class="sample">熊手从十五岁起便做模板木工，出门做工四十多年也没改掉乡音。</p>
-  <a href="characters.html">人物一览 →</a>
-</dialog>
-<dialog id="directory" aria-labelledby="directory-title">
-  <div class="row"><h2 id="directory-title">人物志</h2><button class="dismiss" aria-label="关闭目录">×</button></div>
-  <div id="directory-body"></div>
-</dialog>
-<dialog id="copy" aria-label="分享链接">
-  <div class="row"><h2>分享链接</h2><button class="dismiss" aria-label="关闭链接">×</button></div>
-  <input readonly aria-label="页面链接">
-</dialog>
-<div id="status" role="status"></div>
+</div>
+<footer><span></span><button id="directory"></button></footer>
+<dialog aria-labelledby="dtitle"><div class="dbar"><h2 id="dtitle"></h2><button id="close">×</button></div><div id="drawer"></div></dialog>
 </body>
 </html>

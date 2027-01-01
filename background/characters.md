@@ -6,7 +6,7 @@ hide-description: true
 ---
 
 ::: {.profile-entries}
-[人物志　→](profiles.html) [人物对读　→](profiles.html#compare)
+[人物志　→](profiles.html)
 :::
 
 ## 现场人员 {#roster data-page-lookup="人物资料 角色资料 角色设定 人物设定 人物档案 角色档案 角色年龄 人物年龄 角色介绍 人物介绍 人物关系表" data-lookup="年龄 工龄 血型 学历 日文名 职业 人员名单 进场资料 新进场人员教育实施书 新进人员安全教育实施表"}

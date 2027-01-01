@@ -9,6 +9,7 @@
       ['雪之丞','Yukinojo','ユキノジョウ','Yukinojō'], ['笹吉','Sasakichi','ササキチ'],
       ['北野门左卫门','Kitanomon','キタノモンザエモン'], ['鹞鹰','Tobitaka','トビタカ'],
       ['狸丸','Tanukimaru','タヌキマル'], ['穴盛龙雄','Anamori'],
+      ['狮子堂','Shishido','シシドウ'], ['斑','Buchi','ブチ'], ['主角','Protagonist'],
       ['人物资料','characters'], ['存档体检','save check'], ['时间线','timeline'],
       ['年龄','age'], ['午休','lunch break']
     ]
@@ -296,7 +297,7 @@
   const forms = {
     jd: [
       ['人物志','Character Profiles','人物资料','profiles','cast'],
-      ['人物对读','Compare','side by side','character comparisons','compare characters'],
+      ['人物关系','Relationships','character relationships'],
       ['时间线','timeline','时间缐'],['画廊','gallery']
     ]
   };

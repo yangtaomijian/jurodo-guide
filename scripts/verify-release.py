@@ -46,6 +46,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
 index_version = digest(OUT/'guide-search.json')
+profile_version = digest(OUT/'profile-search.json')
 versions = {}
 for source in (OUT/'assets').rglob('*'):
     if source.suffix not in ('.css', '.js') or re.search(r'\.[a-f0-9]{12}\.', source.name):
@@ -139,38 +140,57 @@ for p,h in pages.items():
         expected_scripts = ['../assets/'+versions[name] for name in ('jd-profiles-data.js', 'jd-profiles.js')]
         if h.scripts != expected_scripts or '../assets/'+versions['jd-profiles.css'] not in h.links:
             errors.append('invalid character reader assets')
-        data = catalogue('jd-profiles-data.js', 'profiles')
-        if h.robots != ['nosnippet'] or '<h1>兽劳动人物志</h1>' not in t:
+        source = (OUT/'assets/jd-profiles-data.js').read_text()
+        data, names, heads = json.JSONDecoder().raw_decode(source.split('const [DATA,NAMES,HEAD]=',1)[1])[0]
+        _, edition, art = json.JSONDecoder().raw_decode(source.split('const [SITE,VERSION,ART]=',1)[1])[0]
+        if h.robots != ['nosnippet'] or '<h1 id="compare">兽劳动人物志</h1>' not in t or not h.policies:
             errors.append('check character reader title and snippet protection')
-        index = re.search(r'<details id="cast-index" open>(.*?)</details>', t, re.S)
-        summaries = re.findall(r'<section id="(\w+)"><h2><a href="([^"]+)">([^<]+)</a></h2><p>([^<]+)</p></section>', index[1] if index else '')
-        if [key for key, _, _, _ in summaries] != list(data['people']):
+        if index_version not in (OUT/'assets/jd-profiles.js').read_text():
+            errors.append('stale character reader guide index')
+        summaries = re.findall(r'<section id="(\w+)"><h2><a href="([^"]+)">([^<]+)</a></h2><p>([^<]+)</p></section>', t)
+        if [key for key, _, _, _ in summaries] != list(data):
             errors.append('missing or incomplete static character index')
         for key, href, name, excerpt in summaries:
-            person = data['people'].get(key)
-            if (not person or name != person['name'] or not person['intro'].startswith(excerpt)
-                    or not excerpt.endswith('。') or href != '#'+key or f'href="#{key}" data-id="{key}"' not in t):
+            if (key not in heads or name != heads[key][5] or not heads[key][2].startswith(excerpt)
+                    or not excerpt.endswith('。') or href != '#'+key):
                 errors.append(f'check public character introduction or link: {key}')
         roster = json.loads((ROOT/'assets/jd-discussion-badges.json').read_text())['characters']
-        if len(roster) != 12 or set(data['people']) != set(roster) or not set(roster).union({'compare'}).issubset(h.ids):
+        if (len(roster) != 12 or set(data) != set(roster) or set(data) != set(art) or
+                set(data) != set(heads) or not set(roster).issubset(h.ids)):
             errors.append('character navigation does not match badge catalogue')
-        for key, person in data['people'].items():
-            targets = [rel['key'] for rel in person['relations']]
-            if len(targets) != len(set(targets)) or key in targets:
-                errors.append(f'duplicate or self relation: {key}')
-            for target in targets:
-                if target == 'home':
+        expected = {}
+        relations = set()
+        for key, rows in data.items():
+            prefix = 'background/profiles.html#'+key
+            expected[prefix] = (heads[key][2], heads[key][3])
+            if not art[key].startswith('data:image/') or not names.get(key):
+                errors.append(f'check character portrait and label: {key}')
+            for i, row in enumerate(rows):
+                other = row.get('other')
+                route = prefix+'/r'+str(i)+('/'+other if other else '')
+                expected[route] = (row['body'], row['src'])
+                if (i != row['id'] or not all(row.get(field) for field in ('sec','title','body','src'))
+                        or bool(other) != (row['sec']=='人际关系')):
+                    errors.append(f'check character entry: {route}')
+                if not other:
                     continue
-                other = data['people'].get(target)
-                if not other or not any(rel['key'] == key for rel in other['relations']):
-                    errors.append(f'missing reciprocal character relation: {key} -> {target}')
-            for label, href in person['guides']:
-                check(p, '../'+href)
-        for group, public, total in [('crew', 5, 8), ('office', 2, 5), ('friends', 3, 6)]:
-            items = data[group]
-            if len(items) != total or any(len(item[3]) != 3 or
-                    (i >= public and (len(item) < 6 or not item[5])) for i, item in enumerate(items)):
-                errors.append(f'check profile topics and spoilers: {group}')
+                if other not in names or other == key:
+                    errors.append(f'check relation title: {route}')
+                if other not in data and not other.startswith(key+'-f'):
+                    errors.append(f'unknown character relation: {route}')
+                if other in data:
+                    relations.add((key,other))
+        for key,other in relations:
+            if (other,key) not in relations:
+                errors.append(f'missing reciprocal character relation: {key} -> {other}')
+        if edition != '1.3.1' or len(relations)<86 or len(expected)<393:
+            errors.append('incomplete 1.3.1 character catalogue')
+        records = json.loads((OUT/'profile-search.json').read_text())
+        if [r['href'] for r in records] != list(expected):
+            errors.append('inconsistent character search destinations')
+        for r in records:
+            if not all(part in r['terms'] for part in expected.get(r['href'], ())):
+                errors.append('missing character text or source: '+r['href'])
         continue
     if p==checker:
         # Share local navigation only. No analytics or remote transports.
@@ -230,6 +250,7 @@ for p,h in pages.items():
         if name not in versions or f"'/assets/{versions[name]}'" not in t:
             errors.append(f'missing lazy discussion bundle {name}: {relative}')
     if f'data-guide-index="{index_version}"' not in t:errors.append(f'stale search index: {relative}')
+    if f'data-profile-index="{profile_version}"' not in t:errors.append(f'stale profile index: {relative}')
     if 'window.__jdQuartoStorage =' not in t or 'window.localStorage.' in t:
         errors.append(f'unguarded Quarto storage: {relative}')
 locs = [el.text for el in ElementTree.parse(OUT / "sitemap.xml").findall(".//{*}loc")]

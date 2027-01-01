@@ -89,7 +89,7 @@ D14 文治路线能看到哪些剧情、时间线是否显示日期完成度和�
 
 ## 游戏背景 {#game-background}
 
-[人物志](./background/profiles.html) · [人物对读](./background/profiles.html#compare)　除了十二人的身世和交情，还能对照着读师徒三人对木工手艺的看法，或听三位老朋友各自讲起家乡的事。
+[人物志](./background/profiles.html)　十二人的身世、性格与交情，包括熊手师徒各自看重的手艺和三位老朋友在芽吹村的往事。
 
 [人物一览](./background/characters.html) · 十位现场人员的年龄、工龄和血型，以及熊手、文治和斗次郎的入行经历。
 

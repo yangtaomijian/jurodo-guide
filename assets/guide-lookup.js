@@ -6,6 +6,8 @@ const siteRoot = new URL("./", home.href);
 const guideIndexURL = new URL("guide-search.json", siteRoot);
 const converterURL = document.currentScript.dataset.converter;
 if (document.currentScript.dataset.guideIndex) guideIndexURL.searchParams.set("v", document.currentScript.dataset.guideIndex);
+const profileIndexURL = new URL("profile-search.json", siteRoot);
+if (document.currentScript.dataset.profileIndex) profileIndexURL.searchParams.set("v", document.currentScript.dataset.profileIndex);
 const navTools = header.querySelector(".quarto-navbar-tools");
 
 const themeToggle = navTools.querySelector(".quarto-color-scheme-toggle");
@@ -311,8 +313,8 @@ function loadEntries() {
 }
 
 function loadIndex() {
-  indexPromise ??= Promise.all([loadEntries(), loadConverter()])
-    .then(([entries]) => prepareIndex(entries))
+  indexPromise ??= Promise.all([loadEntries(), window.guide7.json(profileIndexURL).catch(() => []), loadConverter()])
+    .then(([entries, profiles]) => prepareIndex(entries.concat(profiles)))
     .catch((error) => {
       indexPromise = undefined;
       throw error;
@@ -468,8 +470,10 @@ function findMatches(entries, query) {
     const exactAlias = phrase && (" " + entry.aliases + " ").includes(wholePhrase);
     // An exact directory name or alias is navigation intent, ahead of
     // incidental aliases on individual rewards, scenes and endings.
-    const profile = !day && exactAlias && entry.href.startsWith("background/profiles.html#");
-    const score = profile ? 11 : !entry.href.includes("#") && (exactLabel || exactAlias) ? (day || !entry.day ? 10 : 6)
+    const profile = !day && exactAlias && entry.profile === "name";
+    const score = profile ? 11 : entry.profile && day ? 0
+      : entry.profile && phrase && entry.label.endsWith("· " + phrase) ? 2
+      : !entry.href.includes("#") && (exactLabel || exactAlias) ? (day || !entry.day ? 10 : 6)
       : entry.achievement && (exactLabel || exactAlias) ? (exactLabel ? 9 : 8)
       : (entry.ending || entry.titleArt) && exactLabel ? 8
       : entry.gallery && exactLabel ? 7
@@ -478,12 +482,20 @@ function findMatches(entries, query) {
       : exactLabel ? 5
       : entry.choice && exactAlias ? (day ? 5 : 4)
       : displayRule ? 4
-      : exactAlias ? 3
+      : exactAlias && !entry.profile ? 3
       : phrase && entry.label.includes(phrase) ? 2
       : contains(entry.locator) ? 1 : 0;
     matches.push({ entry, score });
   }
   return matches.sort((a, b) => b.score - a.score);
+}
+
+function profileExcerpt(entry, query) {
+  const body = entry.terms.replace(/\s+/g, " ").trim();
+  const normalized = normalize(body);
+  const word = query.split(" ").sort((a,b) => b.length - a.length).find(part => normalized.includes(part));
+  const start = word ? Math.max(0, normalized.indexOf(word) - 18) : 0;
+  return (start ? "…" : "") + body.slice(start, start + 68) + (start + 68 < body.length ? "…" : "");
 }
 
 async function updateResults() {
@@ -510,7 +522,7 @@ async function updateResults() {
       link.append(name);
       if (entry.context) {
         const context = document.createElement("small");
-        context.textContent = entry.context;
+        context.textContent = entry.profile ? entry.context + " · " + profileExcerpt(entry, query) : entry.context;
         link.append(context);
       }
       item.append(link);
