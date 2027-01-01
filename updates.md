@@ -10,6 +10,12 @@ include-after-body:
 
 ## 人物资料 {#people-updates .update-group}
 
+### 人物志的剧透设置 {#profile-controls}
+
+<time datetime="2027-01-01">2027 年 1 月 1 日</time>
+
+[人物志](background/profiles.html)页尾的「恢复剧透保护」会关闭「显示剧透」并收起单独展开的段落，切换人物后也会继续隐藏后续剧情。
+
 ### 兽劳动人物志 {#character-book}
 
 <time datetime="2026-12-31">2026 年 12 月 31 日</time>

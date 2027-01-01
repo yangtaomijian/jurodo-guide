@@ -105,15 +105,28 @@ const context=key=>{
 function updateSwitch(){
  $('spoilers').setAttribute('aria-checked',String(reveal));
 }
-function setSpoilers(on){
- if(reveal===on)return;
+function setSpoilers(on,reset=false){
+ if(reveal===on&&!reset)return;
+ // Keep the current passage in place when earlier sections change height.
+ const top=document.querySelector('header').getBoundingClientRect().bottom;
+ const anchor=[...book.querySelectorAll('.row, .part > p, .line, .cite, footer')].find(el=>{
+  if(!on&&el.closest('.panelcopy'))return false;
+  const r=el.getBoundingClientRect();
+  return r.bottom>top&&r.top<innerHeight;
+ });
+ const before=anchor?.getBoundingClientRect().top;
  reveal=on;
  exceptions.clear();
  views.clear();
  updateSwitch();
  // The warning remains on each section, including when expanded by default.
- for(const b of book.querySelectorAll('.line'))disclose(b,on);
+ for(const b of book.querySelectorAll('.line')){
+  if(b.getAttribute('aria-expanded')===String(on))continue;
+  if(!on&&$(b.getAttribute('aria-controls')).contains(document.activeElement))b.focus({preventScroll:true});
+  disclose(b,on);
+ }
  markLocks();
+ if(anchor)window.scrollBy(0,anchor.getBoundingClientRect().top-before);
 }
 $('spoilers').onclick=()=>{
  if(!reveal&&!read(spoilerKey)){
@@ -166,7 +179,7 @@ function opposite(){
 function mirror(){
  return opposite()?'<div class="reverse"><button aria-expanded="false" aria-controls="reverse">从'+selected.name+'这边看</button><div id="reverse" class="asidecopy"></div></div>':'';
 }
-const footer='<footer><a href="characters.html">人物一览</a><button id="close">全部收起</button><button id="top">返回页首 ↑</button></footer>';
+const footer='<footer><a href="characters.html">人物一览</a><button id="close">恢复剧透保护</button><button id="top">返回页首 ↑</button></footer>';
 function jump(key,i=0,caption=labels[key]){
  return '<a class="jump" href="#compare/'+key+'/'+topics[key][i]+'">人物对读<span>'+caption+' →</span></a>';
 }
@@ -332,6 +345,13 @@ function scrollToPart(el){
  const height=document.querySelector('header').offsetHeight;
  window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+scrollY-height-14));
 }
+function showResult(el){
+ if(!narrow.matches)return;
+ const y=el.getBoundingClientRect().top;
+ const limit=innerHeight-150;
+ if(y>limit)window.scrollBy(0,y-limit);
+ else if(y<document.querySelector('header').offsetHeight)scrollToPart(el);
+}
 function picker(){
  $('directory-body').innerHTML='<div class="mini-cast">'+Object.keys(names).map(k=>'<button data-person="'+k+'" aria-pressed="'+(id===k)+'">'+portraits[k]+names[k]+'</button>').join('')+
   '</div><div class="outline">'+(book.querySelector('.outline')?.innerHTML||'')+'</div>'+
@@ -398,7 +418,11 @@ function show(fragment,restore){
  position();
 }
 function go(fragment,resume=false){
- if(fragment===route()||fragment===id){window.scrollTo(0,0);return}
+ if(fragment===location.hash.slice(1)){
+  if(resolve(fragment).focus)scrollToPart($('relations'));
+  else window.scrollTo(0,0);
+  return;
+ }
  checkpoint();
  history.pushState(null,'','#'+fragment);
  show(fragment,resume?views.get(fragment):null);
@@ -410,10 +434,14 @@ function switchTo(key){
 function selectPart(button){
  const target=button.dataset.rel;
  const isGroup=button.dataset.set;
- if(button.getAttribute('aria-pressed')==='true')return;
+ const active=button.getAttribute('aria-pressed')==='true';
+ if(active&&(!target||location.hash==='#'+route())){
+  if(!isGroup)showResult($(target?'connection':'view'));
+  return;
+ }
  checkpoint();
  if(target){
-  relation(people[id].relations.find(r=>r.key===target));
+  if(!active)relation(people[id].relations.find(r=>r.key===target));
  }else if(isGroup){
   group=lastGroup=isGroup;
   index=resolve(previous.get(group)||'compare/'+group).i;
@@ -422,6 +450,7 @@ function selectPart(button){
  }else theme(Number(button.dataset.theme));
  previous.set(target?id:group,route());
  history.pushState(null,'','#'+route());
+ if(!isGroup)showResult($(target?'connection':'view'));
  schedule();
 }
 async function copyLink(b){
@@ -456,7 +485,9 @@ document.addEventListener('click',e=>{
  else if(b.matches('.share'))copyLink(b);
  else if(b.id==='top')window.scrollTo(0,0);
  else if(b.id==='close'){
-  book.querySelectorAll('[aria-expanded=true]').forEach(item=>{if(item.isConnected)toggle(item,false)});
+  if(read(spoilerKey))save(spoilerKey,'off');
+  setSpoilers(false,true);
+  notify('已恢复剧透保护');
  }else if(b.hasAttribute('data-echo')){
   for(const el of b.parentElement.children)el.setAttribute('aria-pressed',el===b);
   $(b.getAttribute('aria-controls')).textContent=replies[b.dataset.echo];

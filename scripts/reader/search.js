@@ -294,7 +294,11 @@
   const site = document.currentScript.dataset.guide;
   const en = document.documentElement.lang.startsWith('en');
   const forms = {
-    jd: [['时间线','timeline','时间缐'],['画廊','gallery']]
+    jd: [
+      ['人物志','Character Profiles','人物资料','profiles','cast'],
+      ['人物对读','Compare','side by side','character comparisons','compare characters'],
+      ['时间线','timeline','时间缐'],['画廊','gallery']
+    ]
   };
   const aliases = new Map();
   for (const group of forms[site]) {
