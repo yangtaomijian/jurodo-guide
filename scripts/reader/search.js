@@ -346,6 +346,15 @@
   window.guide7 = {json, query, words: () => forms[site].map(row => row.slice(0,2))};
 })();
 
+// Native dialog backdrops report the dialog itself as the click target.
+document.getElementById('kt-search-dialog')?.addEventListener('click', event => {
+  const dialog = event.currentTarget;
+  if (event.target !== dialog) return;
+  const rect = dialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+});
+
 // Search history is opt-in. A missing key means off, an empty array means on.
 // Keep terms separate from the bookshelf, its exports and discussion searches.
 ;(() => {

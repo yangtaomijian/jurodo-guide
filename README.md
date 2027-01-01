@@ -1,6 +1,6 @@
-# 兽劳动 中文玩家攻略
+# 兽劳动 攻略与资料
 
-[阅读中文攻略](https://jurodo.carambi.com/) · [存档体检](https://jurodo.carambi.com/save-check/) · [时间线补收](https://jurodo.carambi.com/collectibles/timeline-completion.html#completion-progress) · [更新记录](https://jurodo.carambi.com/updates.html)
+[阅读中文攻略](https://jurodo.carambi.com/) · [人物志](https://jurodo.carambi.com/background/profiles.html) · [存档体检](https://jurodo.carambi.com/save-check/) · [时间线补收](https://jurodo.carambi.com/collectibles/timeline-completion.html#completion-progress) · [更新记录](https://jurodo.carambi.com/updates.html)
 
 《兽劳动》（獣労働）由舵丸创作、雲天堂发行。本项目是面向游戏 **1.3.1** 的非官方中文玩家攻略，由 [Carambi](https://carambi.com/zh/)（[@yangtaomijian](https://github.com/yangtaomijian)）整理维护。
 
@@ -37,7 +37,7 @@
 
 每日剧情与午休按周共享讨论。想找之前读过的一条留言？打开[全站讨论](https://jurodo.carambi.com/discussions.html)，输入关键词搜索主评论和回复。展开「更多筛选」可以按昵称、攻略来源和日期查找，也可以排除已标记剧透的发言。点搜索结果会回到攻略页里的那条留言。
 
-站顶搜索查攻略正文，全站讨论查玩家发言。玩家留言可能包含剧透或未经核实的推测。想帮其他玩家解答问题，可以切换到「待解答」。
+站内搜索涵盖攻略和人物志全文，人物资料及搜索摘要可能涉及后续剧情和结局。全站讨论里的玩家留言可能包含剧透或未经核实的推测。想帮其他玩家解答问题，可以切换到「待解答」。
 
 发现某段攻略有误，可以点该段的「反馈此处」，把位置一并发给维护者。遇到链接失效或其他页面问题，也可以使用攻略页底部的「私下反馈」或 [GitHub Issues](https://github.com/yangtaomijian/jurodo-guide/issues)。请勿在公开留言里附上个人存档或联系方式。
 

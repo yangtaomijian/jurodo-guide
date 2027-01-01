@@ -10,27 +10,25 @@ include-after-body:
 
 ## 人物资料 {#people-updates .update-group}
 
-### 人物索引 {#cast-directory}
+### 人物志的编排与检索 {#profile-controls}
 
 <time datetime="2027-01-01">2027 年 1 月 1 日</time>
 
-[人物志](background/profiles.html)页尾新增「人物索引」，收录了十二位角色的简介，点选姓名即可查看详细资料。
+[人物志](background/profiles.html)原先单列的十九个话题已分别编入各人的「生平」「能力与特长」「人际关系」等章节。后续剧情和结局不再折叠，站内搜索可以查到人物志全文。
 
-### 人物志的剧透设置 {#profile-controls}
+### 在人物志里切换角色 {#cast-directory}
 
 <time datetime="2027-01-01">2027 年 1 月 1 日</time>
 
-[人物志](background/profiles.html)页尾的「恢复剧透保护」会关闭「显示剧透」并收起单独展开的段落，切换人物后也会继续隐藏后续剧情。
+[人物志](background/profiles.html)的页首和页尾都能打开「人物一览」，按姓名或头像切换角色。
 
 ### 兽劳动人物志 {#character-book}
 
 <time datetime="2026-12-31">2026 年 12 月 31 日</time>
 
-[人物志](background/profiles.html)收录了十二人的身世、性格和交情。读到文治如何照顾斗次郎时，也能翻到斗次郎那一页，看看他眼里的师兄。
+[人物志](background/profiles.html)收录了十二人的身世、性格和交情，也记下了熊手、文治和[斗次郎](background/profiles.html#tojiro)对木工出师标准的不同看法。
 
-[人物对读](background/profiles.html#compare)整理了十九个话题。拿木工出师的标准来说，熊手师徒三人各有各的看法。三熊组合的往事以及狮子堂、斑和监督之间的交情也可以对照着读。
-
-后续剧情和结局默认折叠，开启「显示剧透」后当前浏览器会记住这个选择。人物志和攻略正文共用字号、行距和阅读进度条设置。
+人物志和攻略正文共用字号、行距和阅读进度条设置。
 
 原来的「人物资料」改名为[人物一览](background/characters.md)，年龄、工龄和血型仍可在表里查到。文治比斗次郎早几年入行，D4 的进场表和 D12 的对白有出入，[师徒三人的入行经历](background/characters.md#apprentices)里保留了两处说法。
 

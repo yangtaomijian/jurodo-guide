@@ -13,13 +13,14 @@ const FOLIO = {
     }
     for (const e of entries) {
       const page = pages.get(e.href.split('#')[0]);
-      if (!page || ['updates.html#profile-controls','updates.html#character-book'].includes(e.href)) continue;
+      if (!page) continue;
       page.text += [e.day, e.name, e.context, e.aliases, e.terms].join(' ') + ' ';
     }
     return [...pages.values()];
   },
   legacy(hash) {
     const [person, group, topic] = hash.split('/');
+    if (hash === 'compare') return 'bunji';
     if (person === 'compare') {
       const links = {
         crew: {pay:'tojiro/r4', tools:'bunji/r15', teaching:'bunji/r19', craft:'tojiro/r15',
