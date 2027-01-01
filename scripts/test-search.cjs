@@ -23,6 +23,13 @@ top('穴盛龙雄','background/profiles.html#anamori');
 top('北野门左卫门','background/profiles.html#kitanomon');
 top('人物一览', 'background/characters.html');
 top('人物志', 'background/profiles.html');
+top('世界志', 'background/world.html');
+for (const entry of profiles.filter(r => r.profile === 'name' && r.href.startsWith('background/world.html#'))) {
+  top(entry.name, entry.href);
+}
+top('獸神祭', 'background/world.html#festival');
+top('十米外', 'background/world.html#heart/r17');
+top('公司高层取消了行程', 'background/world.html#diet/r9');
 top('人物对读', 'background/profiles.html');
 for (const [query, fragment] of [
   ['飞立', 'bunji/r15'], ['任凭主角一再', 'buchi/r23/protagonist'],

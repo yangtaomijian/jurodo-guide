@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
+<defs>
+<radialGradient id="night" cx=".5" cy=".67" r=".7"><stop stop-color="#508b8a"/><stop offset=".5" stop-color="#26465b"/><stop offset="1" stop-color="#191e38"/></radialGradient>
+<path id="star" fill="#ffdc94" d="M0-12Q1-1 9 0 1 1 0 12-1 1-9 0-1-1 0-12"/>
+<pattern id="sparks" width="93" height="61" patternUnits="userSpaceOnUse"><path stroke="#ffefcb" stroke-linecap="round" d="M18 4h.9M34 53h.1M50 37h.4M76 14h.3M3 23h.1"/></pattern>
+</defs>
+<path fill="url(#night)" d="M0 0h400v250H0z"/>
+<path fill="url(#sparks)" d="M0 0h400v250H0z"/>
+<g fill="none" stroke="#90c7ba"><circle cx="200" cy="113" r="93" opacity=".45"/><circle cx="200" cy="113" r="78" stroke-dasharray="1 6" stroke-width="3"/>
+<path d="M0 72C81 66 103 150 188 112S323 2 400 60M0 212C94 208 116 50 201 110S344 190 400 120"/>
+<path d="M200 251C183 162 101 186 95 109S56 33 0 52M201 251C210 157 302 193 304 91S375 31 400 26" stroke-width="3"/>
+<path d="M0 127C76 192 125 65 200 113S288 148 353 44M0 221Q79 71 200 113T400 94" stroke="#ffc98b" stroke-width="2"/>
+<path d="M200 250C186 205 137 150 200 113S261 46 200 20C133 54 145 77 200 113S220 167 200 250" stroke="#ffdf9f" stroke-width="3"/></g>
+<circle cx="200" cy="113" r="25" fill="#1b3649" stroke="#f2b877"/><use href="#star" transform="translate(200 113) scale(1.7)"/>
+<use href="#star" x="141" y="64"/><use href="#star" x="286" y="117"/><use href="#star" x="200" y="20"/><use href="#star" x="95" y="109"/><use href="#star" x="304" y="91"/>
+<path fill="#122938" d="M0 183l66 20 22-10 42 20 44 7 20 30H0zm400 3-77-21-41 31-32-6-43 60h193"/>
+<path fill="#0d1d2b" d="M0 201l39-4 111 53H0zm400-8-93 27-67 30h160"/>
+</svg>

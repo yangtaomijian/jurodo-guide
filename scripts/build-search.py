@@ -168,6 +168,22 @@ def profile_records():
                        day="", profile="row")
 
 
+def world_records():
+    raw = Path("assets/jd-world-data.js").read_text().split("const WORLD=", 1)[1]
+    for key, entry in json.JSONDecoder().raw_decode(raw)[0].items():
+        base = "background/world.html#" + key
+        title = entry["title"]
+        aliases = " ".join([title, *entry["aliases"]])
+        facts = " ".join(" ".join(pair) for pair in entry["facts"])
+        yield dict(href=base, name=title, context="世界志 · " + entry["group"],
+                   terms=" ".join([entry["intro"], facts, entry["source"]]),
+                   aliases=aliases, day="", profile="name")
+        for r in entry["rows"]:
+            yield dict(href=base + "/r" + str(r["id"]), name=title + " · " + r["sec"],
+                       context="世界志" + (" · " + r["opt"] if r["opt"] else ""),
+                       terms=r["body"] + " " + r["source"], aliases=aliases, day="", profile="row")
+
+
 def rebuild(output):
     # The isolated checker is static HTML, outside Quarto's article renderer.
     records = [dict(href="save-check/", name="存档体检", context="时间线补收",
@@ -175,6 +191,8 @@ def rebuild(output):
                     aliases="存档检测 检查存档 读取存档 导入存档 游戏存档 file1.rmmzsave file1 rmmzsave", day="")]
     records.append(dict(href="background/profiles.html", name="兽劳动人物志", context="人物资料",
                         terms="十二人的身世、性格和人物关系", aliases="人物志 角色资料 人物对读", day=""))
+    records.append(dict(href="background/world.html", name="兽劳动世界志", context="世界志",
+                        terms="兽之岛的风土、兽人的生活与信仰", aliases="世界志 世界观 世界设定", day=""))
     for page in sorted(output.rglob("*.html")):
         href = page.relative_to(output)
         if any((Path.cwd() / href.with_suffix(ext)).is_file() for ext in (".md", ".qmd")):
@@ -182,7 +200,7 @@ def rebuild(output):
 
     # Achievement previews only load the guide. Search also requests the profiles.
     write_index(output / "guide-search.json", records)
-    write_index(output / "profile-search.json", list(profile_records()))
+    write_index(output / "profile-search.json", [*profile_records(), *world_records()])
 
 
 def write_index(index, records):

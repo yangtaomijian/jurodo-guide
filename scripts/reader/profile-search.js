@@ -1,4 +1,4 @@
-// Keep guide previews at page level. Only the profiles expose full paragraphs.
+// Keep guide previews at page level. Both reference readers index their own paragraphs.
 const FOLIO = {
   site: 'jd', lang: 'zh', home: '../',
   async guide() {
@@ -8,7 +8,7 @@ const FOLIO = {
     const entries = await response.json();
     const pages = new Map();
     for (const e of entries) {
-      if (e.href.includes('#') || e.href === 'background/profiles.html') continue;
+      if (e.href.includes('#') || ['background/profiles.html','background/world.html'].includes(e.href)) continue;
       pages.set(e.href, {title:e.name, section:'', href:new URL(e.href, root).href, text:''});
     }
     for (const e of entries) {

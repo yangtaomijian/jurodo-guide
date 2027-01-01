@@ -8,7 +8,21 @@ include-after-body:
 
 游戏补丁请到[《兽劳动》官网](https://www.untendo.com/jurodo)下载。
 
-## 人物资料 {#people-updates .update-group}
+## 人物与世界 {#people-updates .update-group}
+
+### 兽劳动世界志 {#world-guide}
+
+<time datetime="2027-01-01">2027 年 1 月 1 日</time>
+
+[世界志](background/world.html)收录了九个条目，介绍[兽之岛](background/world.html#island)的风土、[狮子堂建设](background/world.html#company)的沿革和[兽神祭](background/world.html#festival)的习俗，也整理了文治、熊手和监督等人对[兽心与思想线](background/world.html#heart)的不同看法。
+
+[人物志](background/profiles.html)和世界志的相关段落可以互相跳转，站内搜索也能查到世界志全文。
+
+### 舵丸创作史 {#maru-series}
+
+<time datetime="2027-01-01">2027 年 1 月 1 日</time>
+
+首页新增了[《舵丸创作史》](index.md#maru)栏目，收录五期视频，附有[文字稿和研究文章](https://carambi.com/zh/read/?series=maru)的链接。讲工地生活的那期《共同劳动》也收在[《兽劳动》里的工地](background/construction.md#maru-work)一文末尾。
 
 ### 人物志的编排与检索 {#profile-controls}
 

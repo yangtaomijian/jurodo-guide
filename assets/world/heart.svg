@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
+<defs><radialGradient id="d"><stop stop-color="#436a6c"/><stop offset="1" stop-color="#1a343b"/></radialGradient>
+<path id="t" d="M-10 145C86 285 127 3 192 112S303 253 414 86" fill="none"/>
+<path id="star" d="M0-11Q1-1 8 0 1 1 0 11-1 1-8 0-1-1 0-11" fill="#fff1bd"/></defs>
+<path fill="url(#d)" d="M0 0h400v250H0z"/>
+<g stroke="#fadc9c" fill="none"><circle cx="200" cy="125" r="94" stroke-dasharray="2 6"/><circle cx="200" cy="125" r="81" opacity=".42"/><circle cx="200" cy="125" r="55" opacity=".3"/></g>
+<g stroke="#eeba74"><use href="#t" stroke-width="3"/><use href="#t" y="-10"/><use href="#t" y="-19" opacity=".45"/><use href="#t" y="10"/><use href="#t" y="19" opacity=".45"/></g>
+<g stroke="#9ddfd2" transform="translate(0 250) scale(1 -1)"><use href="#t" stroke-width="3"/><use href="#t" y="-10"/><use href="#t" y="-19" opacity=".45"/><use href="#t" y="10"/><use href="#t" y="19" opacity=".45"/></g>
+<circle cx="200" cy="125" r="21" fill="#21464a" stroke="#ffe1a0"/><use href="#star" transform="translate(200 125) scale(1.5)"/><use href="#star" x="200" y="31"/><use href="#star" x="200" y="219"/><use href="#star" x="67" y="56"/><use href="#star" x="332" y="185"/>
+</svg>

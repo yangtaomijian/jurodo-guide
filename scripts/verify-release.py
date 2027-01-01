@@ -65,7 +65,13 @@ for name, expected in (*bundles(), *reader_upgrade.bundles(), *community.bundles
     if path.suffix in ('.js', '.css'):
         versions['reader/' + name] = 'reader/' + name
 profiles = OUT/'background/profiles.html'
+world = OUT/'background/world.html'
 if profiles not in pages: errors.append('missing character profiles')
+if world not in pages: errors.append('missing world reader')
+world_data = json.JSONDecoder().raw_decode((OUT/'assets/jd-world-data.js').read_text().split('const WORLD=',1)[1])[0]
+if len(world_data) != 9 or sum(len(b['rows']) for b in world_data.values()) < 140:
+    errors.append('incomplete world catalogue')
+
 checker = OUT/'save-check/index.html'
 timeline = OUT/'collectibles/timeline-completion.html'
 if checker not in pages:errors.append('missing save checker')
@@ -135,14 +141,29 @@ for p,h in pages.items():
             errors.append(f'external script on file reader: {relative}')
     elif any('save-core.' in link or 'save-targets.' in link or 'save-data.' in link for link in h.links):
         errors.append(f'unrelated page loads save reader data: {relative}')
-    if p == profiles:
+    if p in (profiles, world):
         # Standalone reader, with its own navigation and only local, versioned resources.
-        expected_scripts = ['../assets/'+versions[name] for name in ('jd-profiles-data.js', 'jd-profiles.js')]
+        expected_scripts = ['../assets/'+versions[name] for name in ('jd-profiles-data.js', 'jd-world-data.js', 'jd-profiles.js')]
         if h.scripts != expected_scripts or '../assets/'+versions['jd-profiles.css'] not in h.links:
             errors.append('invalid character reader assets')
         source = (OUT/'assets/jd-profiles-data.js').read_text()
         data, names, heads = json.JSONDecoder().raw_decode(source.split('const [DATA,NAMES,HEAD]=',1)[1])[0]
         _, edition, art = json.JSONDecoder().raw_decode(source.split('const [SITE,VERSION,ART]=',1)[1])[0]
+        if p == world:
+            if h.robots != ['nosnippet'] or '<h1>兽劳动世界志</h1>' not in t or not h.policies:
+                errors.append('check world reader title and snippet protection')
+            for k,b in world_data.items():
+                if k not in h.ids or b['intro'] not in t or not (OUT/'assets/world'/(k+'.svg')).is_file():
+                    errors.append('missing world entry or illustration: '+k)
+                if set(b['see']) - world_data.keys() or any(k not in world_data[v]['see'] for v in b['see']):
+                    errors.append('check world crosslinks: '+k)
+                ids = {r['id'] for r in b['rows']}
+                if len(ids)!=len(b['rows']) or any(not r['body'] or not r['source'] or not r['sec'] for r in b['rows']):
+                    errors.append('invalid world paragraphs: '+k)
+                for member,(i,j) in b['peers'].items():
+                    if j not in ids or not any(r['id']==i and not r.get('other') for r in data.get(member,[])):
+                        errors.append('invalid world/profile pair: '+k+' / '+member)
+            continue
         if h.robots != ['nosnippet'] or '<h1 id="compare">兽劳动人物志</h1>' not in t or not h.policies:
             errors.append('check character reader title and snippet protection')
         if index_version not in (OUT/'assets/jd-profiles.js').read_text():
@@ -185,6 +206,11 @@ for p,h in pages.items():
                 errors.append(f'missing reciprocal character relation: {key} -> {other}')
         if edition != '1.3.1' or len(relations)<86 or len(expected)<393:
             errors.append('incomplete 1.3.1 character catalogue')
+        for k,b in world_data.items():
+            prefix = 'background/world.html#'+k
+            expected[prefix] = (b['intro'], b['source'])
+            for r in b['rows']:
+                expected[prefix+'/r'+str(r['id'])] = (r['body'], r['source'])
         records = json.loads((OUT/'profile-search.json').read_text())
         if [r['href'] for r in records] != list(expected):
             errors.append('inconsistent character search destinations')

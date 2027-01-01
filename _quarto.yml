@@ -17,6 +17,9 @@ project:
     - assets/cursors/
     - assets/ending-layout.css
     - background/profiles.html
+    - background/world.html
+    - assets/world/
+    - assets/jd-world-data.js
     - assets/jd-profiles.css
     - assets/jd-profiles-data.js
     - assets/jd-profiles.js
@@ -112,6 +115,8 @@ website:
             href: background/construction.md
       - text: 人物志
         href: background/profiles.html
+      - text: 世界志
+        href: background/world.html
       - text: 更新记录
         href: updates.md
 format:

@@ -1,7 +1,7 @@
 ---
 title: "兽劳动"
 subtitle: "攻略与资料 · 1.3.1"
-description: "查阅《兽劳动》1.3.1 的人物志、35 天的剧情选项与自由午休安排，以及结局、成就和 CG 的解锁条件。"
+description: "查阅《兽劳动》1.3.1 的人物志、世界志、35 天的剧情选项与自由午休安排，以及结局、成就和 CG 的解锁条件。"
 body-classes: guide-home
 toc: false
 toc-location: right
@@ -91,6 +91,8 @@ D14 文治路线能看到哪些剧情、时间线是否显示日期完成度和�
 默认简中和繁中会跳过 D14 文治出行时的进店剧情。官方「表现规制解除」补丁在当前存档中生效后，可以补看这段剧情，也能在时间线查看各日完成度。两篇番外还要分别满足解锁条件才会出现。[D14 的语言与补丁](./guide/d14.html#d14-language) · [日期完成度](./mechanics/timeline.html#percent)
 
 ## 游戏背景 {#game-background}
+
+[世界志](./background/world.html)　[兽之岛](./background/world.html#island)的风土、[狮子堂建设](./background/world.html#company)的沿革，以及兽人眼中的[兽心与思想线](./background/world.html#heart)。
 
 [人物志](./background/profiles.html)　十二人的身世、性格与交情，包括熊手师徒各自看重的手艺和三位老朋友在芽吹村的往事。
 

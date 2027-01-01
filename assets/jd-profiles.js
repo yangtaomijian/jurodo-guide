@@ -1,12 +1,29 @@
 ;(() => {
 'use strict';
 const en=FOLIO.lang==='en', tr=(zh,eng)=>en?eng:zh
-const directoryLabel=tr('人物一览','Characters'),tocLabel=tr('本页目录','Contents'),settingsLabel=tr('阅读设置','Reading settings'),searchLabel=tr('站内搜索','Search')
+const isWorld=document.body.classList.contains('world')
+const people=Object.keys(DATA),topics=Object.keys(WORLD),divisions={}
+for(const [k,b] of Object.entries(WORLD)){
+ ;(divisions[b.group]??=[]).push(k)
+ DATA[k]=b.rows.map(r=>({...r,title:'',src:r.source}))
+ HEAD[k]=['世界志','',b.intro,b.source,b.facts]
+ NAMES[k]=b.title
+ ART[k]='../assets/world/'+k+'.svg'
+}
+function destination(k,path=''){
+ const world=Object.hasOwn(WORLD,k)
+ return (world===isWorld?'':world?'world.html':'profiles.html')+'#'+k+path
+}
+function readingLink(k){
+ const pair=isWorld?WORLD[key].peers[k]:WORLD[k]?.peers[key]
+ return destination(k,pair?'/r'+pair[isWorld?0:1]:'')
+}
+const directoryLabel=isWorld?'全部条目':tr('人物一览','Characters'),tocLabel=tr('本页目录','Contents'),settingsLabel=tr('阅读设置','Reading settings'),searchLabel=tr('站内搜索','Search')
 const relationLabel=tr('人际关系','Relationships')
 
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),root=document.documentElement,modal=$('dialog')
 const icon=k=>'<svg class="icon" aria-hidden="true"><use href="#'+k+'"/></svg>', art=k=>'<img class="face" alt="" src="'+ART[k]+'">'
-const text=HEAD,people=Object.keys(DATA)
+const text=HEAD
 root.dataset.site=FOLIO.site
 $('.brand').href=FOLIO.home
 $('.wordmark').textContent=SITE
@@ -18,7 +35,7 @@ for(const [id,label] of Object.entries({cast:tr('切换人物','Select a charact
  document.getElementById(id).setAttribute('aria-label',label)
 }
 
-const linkNames=new Map(people.flatMap(k=>[NAMES[k],text[k][1],text[k][5]].filter(Boolean).map(n=>[n,k])))
+const linkNames=new Map([...people,...topics].flatMap(k=>[NAMES[k],text[k][1],text[k][5]].filter(Boolean).map(n=>[n,k])))
 const namePattern=new RegExp([...linkNames.keys()].sort((a,b)=>b.length-a.length).map(n=>{
  const literal=n.replace(/[.*+?^$()|[\]\\]/g,'\\$&')
  return /^[A-Za-z]/.test(n)?'\\b'+literal+'(?![a-zA-Z])':literal
@@ -60,7 +77,7 @@ let key,refs,links,selected,contents,sections
 const meta=k=>text[k][0]
 const uniq=a=>Array.from(new Set(a))
 const rail=$('#roster'),cast=$('#cast')
-rail.innerHTML=people.map(k=>'<a href="#'+k+'">'+art(k)+NAMES[k]+'</a>').join('')
+if(!isWorld)rail.innerHTML=people.map(k=>'<a href="#'+k+'">'+art(k)+NAMES[k]+'</a>').join('')
 const reduce=matchMedia('(prefers-reduced-motion:reduce)')
 function railEdges(){
  const left=rail.scrollLeft, max=rail.scrollWidth-rail.clientWidth
@@ -79,6 +96,7 @@ function revealPerson(current,smooth){
  railEdges()
 }
 function selectPerson(){
+ if(isWorld)return useGroups()
  const old=rail.querySelector('[aria-current]')
  const current=rail.querySelector('a[href="#'+key+'"]')
  if(current===old)return
@@ -87,6 +105,7 @@ function selectPerson(){
  revealPerson(current,!!old)
 }
 function sizeRail(){
+ if(isWorld)return
  const span=()=>rail.lastElementChild.getBoundingClientRect().right-rail.firstElementChild.getBoundingClientRect().left
  cast.classList.remove('compact')
  if(span()>cast.clientWidth)cast.classList.add('compact')
@@ -103,8 +122,76 @@ rail.addEventListener('focusin',e=>{if(e.target.matches('a:focus-visible'))revea
 for(const [id,dir] of [['earlier',-1],['later',1]]){
  $('#'+id).onclick=()=>rail.scrollBy({left:dir*rail.clientWidth*.78,behavior:reduce.matches?'instant':'smooth'})
 }
-function directory(){
- dialog(directoryLabel, '<div class="library">'+people.map(k=>'<a href="#'+k+'" '+(key===k?'aria-current="page"':'')+'>'+art(k)+NAMES[k]+'</a>').join('')+'</div>','shelf')
+const groupBar=$('#groups')
+function openGroup(btn){
+ for(const b of toggles){
+  b.setAttribute('aria-expanded',b===btn?'true':'false')
+  b.nextElementSibling.hidden=b!==btn
+ }
+}
+let toggles=[]
+if(isWorld){
+ groupBar.innerHTML=Object.entries(divisions).map(([label,ids],i)=>{
+  const name=['社会','岛屿','信仰'][i]
+  return '<div class="topic"><button type="button" aria-expanded="false" aria-controls="group-'+i+'"><span>'+label+'</span><span>'+name+'</span>'+icon('down')+'</button><div class="choicesList" id="group-'+i+'" hidden>'+ids.map(id=>'<a href="#'+id+'">'+art(id)+NAMES[id]+'</a>').join('')+'</div></div>'
+ }).join('')
+ toggles=[...groupBar.querySelectorAll('button')]
+ function dismissOutside(e){if(!groupBar.contains(e.target))openGroup(null)}
+ document.addEventListener('pointerdown',dismissOutside)
+ document.addEventListener('focusin',dismissOutside)
+ groupBar.addEventListener('click',e=>{
+  const b=e.target.closest('button')
+  openGroup(b&&b.getAttribute('aria-expanded')==='false'?b:null)
+ })
+ document.addEventListener('keydown',e=>{
+  const active=groupBar.querySelector('button[aria-expanded=true]')
+  if(active&&e.key==='Escape'){e.preventDefault();openGroup(null);active.focus({preventScroll:true});return}
+  const group=e.target.closest('#groups .topic')
+  if(!group)return
+  const b=group.querySelector('button')
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+   e.preventDefault()
+   const next=toggles[(toggles.indexOf(b)+(e.key==='ArrowRight'?1:-1)+toggles.length)%toggles.length]
+   openGroup(active?next:null)
+   next.focus({preventScroll:true})
+  }
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault();openGroup(b)
+   const items=[...b.nextElementSibling.children],i=items.indexOf(e.target)
+   items[(e.key==='ArrowDown'?i+1:i<1?items.length-1:i-1)%items.length].focus()
+  }
+ })
+}
+function useGroups(){
+ openGroup(null)
+ for(const a of groupBar.querySelectorAll('a')){
+  if(a.hash==='#'+key)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+ }
+ toggles.forEach(b=>b.classList.toggle('current',!!b.nextElementSibling.querySelector('[aria-current]')))
+
+}
+
+function directory(onlyCast=false){
+ const tile=k=>'<a href="'+destination(k)+'" '+(key===k?'aria-current="page"':'')+'>'+art(k)+NAMES[k]+'</a>'
+ const portraits='<div class="library">'+people.map(tile).join('')+'</div>'
+ if(onlyCast)return dialog('人物志',portraits,'shelf')
+ const sections=Object.entries(divisions).map(([title,keys])=>'<section><h3>'+title+'</h3><div class="library topics">'+keys.map(tile).join('')+'</div></section>').join('')
+ const shelf=isWorld?sections+'<h3>人物志</h3>'+portraits:portraits+'<h3><a href="world.html">世界志 '+icon('arrow')+'</a></h3>'+sections
+ dialog(directoryLabel,shelf,'shelf')
+}
+function worldCard(){
+ const b=WORLD[key]
+ const card='<div class="info"><img class="scene" src="'+ART[key]+'" alt=""><div class="facts"><dl>'+b.facts.map(([t,v])=>'<div><dt>'+t+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></div></div>'
+ const featured=Object.entries(b.peers).slice(0,3).map(([k,[id]])=>'<a class="crosslink" href="'+readingLink(k)+'">'+art(k)+NAMES[k]+'<small>'+DATA[k].find(r=>r.id===id).title+'</small>'+icon('arrow')+'</a>').join('')
+ return '<aside class="entry">'+card+'<div class="listcap">人物志</div><nav class="more">'+featured+'</nav></aside>'
+}
+function readings(){
+ function list(title,ids,faces=false){
+  if(!ids.length)return ''
+  return '<nav class="readings"><b>'+title+'</b>'+ids.map(k=>'<a href="'+readingLink(k)+'">'+(faces?art(k):'')+NAMES[k]+icon('arrow')+'</a>').join('')+'</nav>'
+ }
+ return list('相关人物',Object.keys(WORLD[key].peers).slice(3),true)+list('相关条目',WORLD[key].see)
 }
 function related(){
  return uniq(DATA[key].map(r=>r.other).filter(k=>DATA[k])).slice(0,3)
@@ -113,28 +200,45 @@ function wheel(){
  let ticks=Array.from({length:48},(_,i)=>'<path transform="rotate('+i*7.5+' 100 100)" d="M100 4v'+(i%6===0?10:4)+'"/>').join('')
  return '<svg viewBox="0 0 200 200" class="wheel" fill="none" stroke="currentColor"><circle cx="100" cy="100" r="85" opacity=".8"/><circle cx="100" cy="100" r="79" opacity=".25"/>'+ticks+'<path fill="currentColor" stroke="none" d="M100 0l4 10-4 12-4-12zM0 100l10-4 12 4-12 4zM200 100l-10 4-12-4 12-4zM100 200l4-10-4-12-4 12z"/></svg>'
 }
+function worldsForCharacter(){
+ const featured={
+  bunji:['society','heart','festival','causality'],tojiro:['wild','diet','company','festival'],
+  kumade:['wild','company','family','heart'],protagonist:['island','company','heart','causality'],
+  buchi:['company','festival','family','island'],shishido:['company','festival','family','society'],
+  anamori:['society','heart','diet','wild'],sasakichi:['society','family','company','diet'],
+  kitanomon:['company','diet','festival','wild']
+ }
+ const list=uniq([...(featured[key]||[]),...topics.filter(k=>WORLD[k].peers[key])])
+ const entries=items=>'<nav class="more worldLinks">'+items.map(k=>'<a class="crosslink" href="'+readingLink(k)+'">'+art(k)+NAMES[k]+icon('arrow')+'</a>').join('')+'</nav>'
+ return '<div class="listcap"><a href="world.html">世界志 ↗</a></div>'+entries(list.slice(0,4))+
+  (list.length>4?'<details class="moreWorld"><summary>'+icon('down')+'更多相关条目</summary>'+entries(list.slice(4))+'</details>':'')
+}
 function sidebar(){
+ if(isWorld)return worldCard()
  let facts=text[key][4]
  const image=wheel()+art(key)
- return '<aside class="'+key+'"><div class="info"><div class="art">'+image+'</div><div class="facts"><div class="name">'+NAMES[key]+'</div><dl>'+facts.map(([t,v])=>'<div><dt>'+t+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></div></div>'+(text[key][6]?'<div class="note">'+text[key][6]+'</div>':'')+'<div class="listcap">'+tr('相关条目','Related profiles')+'</div><nav class="more">'+related().map(k=>'<a class="crosslink" href="#'+k+'">'+art(k)+NAMES[k]+icon('arrow')+'</a>').join('')+'</nav></aside>'
+ return '<aside class="'+key+'"><div class="info"><div class="art">'+image+'</div><div class="facts"><div class="name">'+NAMES[key]+'</div><dl>'+facts.map(([t,v])=>'<div><dt>'+t+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></div></div>'+(text[key][6]?'<div class="note">'+text[key][6]+'</div>':'')+'<div class="listcap">'+tr('相关人物','Related profiles')+'</div><nav class="more">'+related().map(k=>'<a class="crosslink" href="#'+k+'">'+art(k)+NAMES[k]+icon('arrow')+'</a>').join('')+'</nav>'+worldsForCharacter()+'</aside>'
 }
-function ref(src){
+function cited(html,src){
  let n=refs.push(src)
- return '&NoBreak;<sup><button data-ref="'+n+'" id="cite'+n+'" aria-label="'+tr('出处','Source')+' '+n+'">['+n+']</button></sup>'
+ const tail=html.match(/[^<>\s][。！？」）]+$/u)?.[0]||''
+ const note='<sup><button data-ref="'+n+'" id="cite'+n+'" aria-label="'+tr('出处','Source')+' '+n+'">['+n+']</button></sup>'
+ return tail?html.slice(0,-tail.length)+'<span class="endnote">'+tail+note+'</span>':html+note
 }
 function linkText(t){
  return t.replace(namePattern,(v,i)=>{
   if((v==='狮子堂'&&t.slice(i+3,i+5)==='建设')||(v==='斑'&&'点纹驳'.includes(t[i+1]||' '))||v==='监督'&&t[i+2]==='员')return v
+  if((v==='兽之岛'&&t.slice(0,i).endsWith('先锋'))||(v==='监督'&&t.slice(i+2,i+4)==='穴盛'))return v
   const k=linkNames.get(v)
   if(!k||k===key||links.has(k))return v
   links.add(k)
-  return '<a class="inline" href="#'+k+'">'+v+'</a>'
+  return '<a class="inline" href="'+readingLink(k)+'">'+v+'</a>'
  }).replaceAll('\n','<br>')
 }
 function paragraph(r,reverse=false){
  const badge=r.opt?'<div class="route">'+r.opt+'</div>':''
  const b=r.other?r.body.replaceAll('\n','</p><p>'):linkText(r.body)
- return '<div class="segment" id="'+(reverse?'v':'r')+r.id+'">'+badge+'<p>'+b+ref(r.src)+'</p></div>'
+ return '<div class="segment" id="'+(reverse?'v':'r')+r.id+'">'+badge+'<p>'+cited(b,r.src)+'</p></div>'
 }
 function renderRows(rows,idx){
  let prev=''
@@ -181,7 +285,7 @@ function render(){
  if(!$('#find'))$('#actions').innerHTML='<button id="navpick" aria-label="'+tocLabel+'">'+icon('list')+'</button><button id="find" aria-label="'+searchLabel+'">'+icon('search')+'</button><button id="settings" aria-label="'+settingsLabel+'">'+icon('sliders')+'</button>'
  let sec=uniq(DATA[key].map(r=>r.sec)),t=text[key]
  links=new Set();refs=[];contents=[['start',tr('概述','Overview')]];sections=[]
- let intro='<div class="crumb"><i></i>'+meta(key)+'<span>'+VERSION+'</span><span>'+tr('含剧情内容','Contains spoilers')+'</span></div><h1>'+(t[5]||NAMES[key])+(t[1]?'<small>'+t[1]+'</small>':'')+'</h1><p class="intro">'+linkText(t[2])+ref(t[3])+'</p>'
+ let intro='<div class="crumb"><i></i>'+meta(key)+'<span>'+VERSION+'</span><span>'+tr('含剧情内容','Contains spoilers')+'</span></div><h1>'+(t[5]||NAMES[key])+(t[1]?'<small>'+t[1]+'</small>':'')+'</h1><p class="intro">'+cited(linkText(t[2]),t[3])+'</p>'
  function head(id,title){sections.push(id);contents.push([id,title]);return '<h2 id="'+id+'"><em>'+String(sections.length).padStart(2,'0')+'</em>'+title+'</h2>'}
  let body=sec.map((s,i)=>{
   const rows=DATA[key].filter(r=>r.sec===s),isRel=s===relationLabel,notes=/^Killigan.*(?:笔记|notes)$/i.test(s),id=isRel?'bond':notes?'notes':'s'+i
@@ -189,6 +293,7 @@ function render(){
   let c=isRel?relation(rows,id):renderRows(rows,id)
   return '<section>'+h+(notes?'<div class="journal">'+c+'</div>':c)+'</section>'
  }).join('')
+ if(isWorld)body+=readings()
  body+=head('sources',tr('参考资料','Sources'))+'<ol class="refs">'+refs.map((s,i)=>'<li><button data-back="'+(i+1)+'">'+s+' ↩</button></li>').join('')+'</ol>'
  $('#app').innerHTML='<nav id="outline" aria-label="'+tocLabel+'" class="toc"><div class="meta">'+icon('list')+tocLabel+'</div>'+nav()+'</nav><main><article id="start">'+intro+'<div id="mobileCard"></div>'+body+'</article></main>'+sidebar()
  placeCard();progress()
@@ -217,7 +322,7 @@ function route(){
  try{path=FOLIO.legacy?.(hash)||hash}catch{}
  let [k,id,person,mode]=path.split('/')
  if(id&&!/^(?:start|sources|notes|bond|[rsvt][0-9]+)$/.test(id))id=''
- if(!Object.hasOwn(DATA,k))k=people[0]
+ if(!(isWorld?topics:people).includes(k))k=isWorld?topics[0]:people[0]
  if(key!==k){selected=null;key=k;links=new Set()}
  if(person&&DATA[k].some(r=>r.other===person))selected=person
  if(id==='bond'&&!person)selected=null
@@ -251,23 +356,23 @@ function buildIndex(){
  full=[]
 for(const [k,rows] of Object.entries(DATA)){
  const [,alias,lead,src,facts,name,note]=text[k]
- const titles=[NAMES[k],name,alias,...facts.filter(([t])=>['本名','别名','称号','Name','Full name','Alias','Also known as','Title'].includes(t)).map(([,v])=>v)].filter(Boolean).map(canon)
+ const titles=[NAMES[k],name,alias,WORLD[k]?"世界志":"人物志",WORLD[k]?.group,...(WORLD[k]?.aliases||[]),...facts.filter(([t])=>['本名','别名','称号','Name','Full name','Alias','Also known as','Title'].includes(t)).map(([,v])=>v)].filter(Boolean).map(canon)
  const add=(to,label,context,rank,uid)=>{
   const body=plain(context)
   full.push({k,to,label,body,rank,titles,uid:uid||to,hay:canon([label,body].join(' '))})
  }
- add('#'+k,name||NAMES[k],[alias,lead,facts.map(([a,b])=>a+' '+b).join(' · '),note,src].join(' '),0)
+ add(destination(k),name||NAMES[k],[alias,lead,facts.map(([a,b])=>a+' '+b).join(' · '),note,src].join(' '),0)
  for(const r of rows){
-  const to='#'+k+'/r'+r.id+(r.other?'/'+r.other:'')
+  const to=destination(k)+'/r'+r.id+(r.other?'/'+r.other:'')
   const peer=r.other&&NAMES[r.other]
   const subject=peer&&!r.title.includes(peer)?peer+' · '+r.title:r.title
-  const label=NAMES[k]+' · '+r.sec+' · '+subject
+  const label=NAMES[k]+' · '+r.sec+(subject?' · '+subject:'')
   const body=[r.opt,r.body,r.src].filter(Boolean).join(' · ')
   add(to,label,body,1)
   if(r.other&&DATA[r.other]?.some(v=>v.other===k)){
-   const url='#'+r.other+'/v'+r.id+'/'+k+'/reverse'
+   const url=destination(r.other)+'/v'+r.id+'/'+k+'/reverse'
    full.push({k:r.other,to:url,label:NAMES[r.other]+' · '+NAMES[k]+tr(' 的视角','’s perspective'),body,rank:2,titles:[canon(NAMES[r.other])],uid:to,hay:canon([NAMES[k],r.title,body].join(' '))})
-  }else if(r.reverse)add('#'+k+'/v'+r.id+'/'+r.other+'/reverse',label+tr(' · 补充',' · Further details'),r.reverse,2)
+  }else if(r.reverse)add(destination(k)+'/v'+r.id+'/'+r.other+'/reverse',label+tr(' · 补充',' · Further details'),r.reverse,2)
  }
 }
 }
@@ -322,13 +427,15 @@ function results(){
    guides=(catalog||[]).filter(r=>parts.every(p=>r.hay.includes(p))).sort((a,b)=>Number(canon(b.label).includes(q))-Number(canon(a.label).includes(q))).slice(0,10)
  }
  const matches=[...dedup.values()]
- const rows=show(matches,tr('人物志','Profiles')),guide=show(guides,tr('攻略','Guide'))
+ const worldFirst=q?!!WORLD[matches[0]?.k]:isWorld
+ const rows=[worldFirst,!worldFirst].map(w=>show(matches.filter(m=>!!WORLD[m.k]===w),w?'世界志':'人物志')).join('')
+ const guide=show(guides,tr('攻略','Guide'))
  box.innerHTML=(rows+guide)||tr('未找到相关条目','No results found')
  box.scrollTop=0
 }
 function search(){
  if(!full)buildIndex()
- dialog(searchLabel,'<input type="search" autocomplete="off" placeholder="'+tr('搜索人物、经历和攻略','Search profiles and guides')+'" aria-label="'+searchLabel+'"><div id="results"></div>','finder')
+ dialog(searchLabel,'<input type="search" autocomplete="off" placeholder="'+tr('搜索人物、世界志和攻略','Search profiles and guides')+'" aria-label="'+searchLabel+'"><div id="results"></div>','finder')
  results();const input=$('#drawer input');input.oninput=results;input.focus({preventScroll:true})
 }
 
@@ -352,12 +459,13 @@ function navigate(h){if(modal.open)modal.close();if(location.hash===h)route();el
 document.addEventListener('click',e=>{
  const a=e.target.closest('a')
  if(a&&a.getAttribute('href').startsWith('#')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){e.preventDefault()
-  if(a.closest('.library')&&a.hash==='#'+key){modal.close();revealPerson(rail.querySelector('[aria-current]'),true);return}
+  if(a.closest('.library')&&a.hash==='#'+key){modal.close();if(!isWorld)revealPerson(rail.querySelector('[aria-current]'),true);return}
   navigate(a.hash);return}
  if(onBackdrop(e)&&(!modal.classList.contains('finder')||backdropTap))modal.close()
  const b=e.target.closest('button');if(!b)return
  let d=b.dataset
  if(b.id==='people'||b.id==='directory')directory()
+ if(b.id==='bios')directory(true)
  if(b.id==='close')modal.close()
  if(b.id==='settings')settings()
  if(b.id==='navpick')dialog(tocLabel,'<nav class="toc">'+nav()+'</nav>')

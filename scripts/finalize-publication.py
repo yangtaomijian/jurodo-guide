@@ -163,8 +163,9 @@ for page in root.rglob('*.html'):
 sitemap = root / "sitemap.xml"
 xml = sitemap.read_text().replace(f"<loc>{HOME_ALIAS}</loc>", f"<loc>{SITE}</loc>")
 # Quarto copies the standalone reader as a resource, outside its rendered pages.
-profiles_loc = f"<loc>{SITE}background/profiles.html</loc>"
-if profiles_loc not in xml:
-    xml = xml.replace("</urlset>", f"  <url>\n    {profiles_loc}\n  </url>\n</urlset>")
+for name in ("profiles", "world"):
+    loc = f"<loc>{SITE}background/{name}.html</loc>"
+    if loc not in xml:
+        xml = xml.replace("</urlset>", f"  <url>\n    {loc}\n  </url>\n</urlset>")
 sitemap.write_text(xml)
 (root/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: https://jurodo.carambi.com/sitemap.xml\n')
