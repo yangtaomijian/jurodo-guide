@@ -101,13 +101,11 @@ if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward' &&
 </script>
 </head>""")
     if is_home:
-        # Reserve the two-row header only during the initial narrow layout.
-        # Quarto takes over with its own measured inline padding.
+        # Keep the homepage masthead stable while the mobile shell mounts.
         marker='</head>'
         assert text.count(marker)==1
         text=text.replace(marker,'''<style>
 @media (max-width:991.98px) and (scripting:enabled){
-  html body.guide-home.nav-fixed { padding-top:115px }
   html:not(.jd-mobile-shell) body.guide-home #quarto-header .navbar {padding:0}
   html:not(.jd-mobile-shell) body.guide-home #quarto-header .navbar-container {min-height:114px;align-items:flex-start;padding-top:7px}
 }

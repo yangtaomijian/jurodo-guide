@@ -54,3 +54,7 @@
     padding-bottom: calc(var(--drawer-bleed) + 1.2rem + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+/* Reserve the fixed header until Quarto measures it and sets inline padding. */
+@media (scripting: enabled) { html body.nav-fixed { padding-top: 72px; } }
+@media (scripting: enabled) and (max-width: 991.98px) { html body.nav-fixed { padding-top: 115px; } }
