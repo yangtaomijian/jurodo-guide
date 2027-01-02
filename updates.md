@@ -176,6 +176,12 @@ include-after-body:
 
 ## 讨论区 {#discussion-updates .update-group}
 
+### 私下反馈可以附上章节链接 {#private-feedback-location}
+
+<time datetime="2027-01-02">2027 年 1 月 2 日</time>
+
+在人物志和世界志的目录里选择「私下反馈」时，表单会附上当前章节的链接。发送前可以移除位置。
+
 ### 角色徽章换上了像素头像 {#character-badges}
 
 <time datetime="2026-12-30">2026 年 12 月 30 日</time>

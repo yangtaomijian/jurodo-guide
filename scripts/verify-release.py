@@ -146,10 +146,17 @@ for p,h in pages.items():
         errors.append(f'unrelated page loads save reader data: {relative}')
     if p in (profiles, world):
         # Only local, versioned script tags. The production loader runs from the reader bundle.
-        if (len(h.policies) != 1 or "script-src 'self' https://static.cloudflareinsights.com/beacon.min.js;" not in h.policies[0]
-                or "connect-src 'self' https://cloudflareinsights.com;" not in h.policies[0]):
+        if (len(h.policies) != 1 or "script-src 'self' https://static.cloudflareinsights.com/beacon.min.js https://challenges.cloudflare.com;" not in h.policies[0]
+                or "connect-src 'self' https://cloudflareinsights.com https://discussion.carambi.com; frame-src https://challenges.cloudflare.com;" not in h.policies[0]):
             errors.append(f'invalid reader analytics policy: {relative}')
         expected_scripts = ['../assets/'+versions[name] for name in ('jd-profiles-data.js', 'jd-world-data.js', 'jd-profiles.js')]
+        for ext, links in [('js', expected_scripts), ('css', [])]:
+            candidates = list((OUT / 'assets/reader').glob(f'reference-feedback.*.{ext}'))
+            valid = [f for f in candidates if f.name == 'reference-feedback.' + hashlib.sha256(f.read_bytes()).hexdigest()[:12] + '.' + ext and '/' + f.relative_to(OUT).as_posix() in h.scripts + h.links]
+            if len(valid) != 1:
+                errors.append(f'invalid feedback {ext} on {relative}')
+            elif ext == 'js':
+                links.append('/' + valid[0].relative_to(OUT).as_posix())
         if h.scripts != expected_scripts or '../assets/'+versions['jd-profiles.css'] not in h.links:
             errors.append('invalid character reader assets')
         source = (OUT/'assets/jd-profiles-data.js').read_text()
